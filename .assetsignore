@@ -2,6 +2,7 @@
 .assetsignore
 .gitattributes
 .git
+.wrangler/
 .github
 wrangler.jsonc
 htt-weibo2/weibo_50k_hotlist_visual_filtered.csv

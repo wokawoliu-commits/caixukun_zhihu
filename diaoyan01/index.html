@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加拿大“中国供应链 + 本地收发转寄” 2C 团购模式深度调研报告</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 48px 24px 44px;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0e7ff;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 820px;
+      font-size: 15.5px;
+      color: #dbeafe;
+      line-height: 1.8;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li {
+      margin-bottom: 6px;
+    }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toc a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toc .toc-sub {
+      padding-left: 14px;
+      margin-top: 4px;
+    }
+
+    .toc .toc-sub a {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 24px 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: var(--surface-soft);
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Pipeline Flowchart */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+
+    .pipe-step {
+      position: relative;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .pipe-step.highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .pipe-step .step-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-bottom: 6px;
+    }
+
+    .pipe-step .step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pipe-step .step-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .last-mile-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .split-box {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #115e59;
+    }
+
+    .split-box strong {
+      color: #0f766e;
+    }
+
+    /* Callout Alerts */
+    .callout {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+      border-left: 4px solid;
+      font-size: 14.5px;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout.info {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #1e3a8a;
+    }
+
+    .callout.warn {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .callout p {
+      color: inherit;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Track Header */
+    .track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 22px 0 16px;
+    }
+
+    .track-header h3 {
+      margin: 0;
+      font-size: 16.5px;
+    }
+
+    .track-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .track-pill.green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    /* Category Cards */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .cat-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .cat-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 14px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .cat-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .cat-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 680px;
+    }
+
+    thead {
+      background: var(--surface-soft);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Advice Cards */
+    .advice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .advice-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      background: #fcfdff;
+    }
+
+    .advice-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .advice-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .advice-box li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: static;
+      }
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+      .last-mile-split {
+        grid-template-columns: 1fr;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toc {
+        display: none;
+      }
+      .layout {
+        display: block;
+        padding: 0;
+      }
+      .section-card, .cat-card, .advice-box {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="hero-badge">市场深度调研</span>
+        <span class="hero-badge">加拿大 2C 团购 × 本地履约</span>
+        <span class="hero-badge">2025–2026 市场格局</span>
+      </div>
+      <h1>加拿大“中国供应链 + 本地收发转寄” 2C 团购模式深度调研报告</h1>
+      <p>
+        基于“依托中国市场认知优势，在加拿大正规公司下雇佣 1–2 名员工（收大货、拆包分拣、转寄个体），形成真实主动经营业务并获取税收优惠”的核心诉求，全面盘点加拿大存量市场已跑通的两大生态（西人主流 Group Buy 与华人私域反向海淘）、7 大成熟品类及合规税务倒推建议。
+      </p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目录导航">
+      <div class="toc-title">目录导航</div>
+      <ul>
+        <li><a href="#sec-1">一、业务运作链路全景图</a></li>
+        <li>
+          <a href="#sec-2">二、7 大成熟品类盘点</a>
+          <ul class="toc-sub">
+            <li><a href="#track-a">赛道 A：西人主流 Group Buy</a></li>
+            <li><a href="#track-b">赛道 B：华人私域反向海淘</a></li>
+          </ul>
+        </li>
+        <li><a href="#sec-3">三、七大品类综合对比表</a></li>
+        <li><a href="#sec-4">四、雇人拿税优的四大倒推建议</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <!-- Section 1 -->
+      <section id="sec-1" class="section-card">
+        <h2 class="section-title"><span class="section-num">1</span>业务运作链路全景图</h2>
+        <p>目前在加拿大跑通“1–2 人小团队本地履约”的标准链路如下：</p>
+
+        <div class="pipeline">
+          <div class="pipe-step">
+            <span class="step-tag">STEP 1</span>
+            <div class="step-title">中国源头集采</div>
+            <div class="step-desc">工厂直采 / 1688 批量拿货</div>
+          </div>
+          <div class="pipe-step">
+            <span class="step-tag">STEP 2</span>
+            <div class="step-title">国内集运仓</div>
+            <div class="step-desc">广州 / 深圳 / 义乌合并质检</div>
+          </div>
+          <div class="pipe-step">
+            <span class="step-tag">STEP 3</span>
+            <div class="step-title">头程大货运输</div>
+            <div class="step-desc">海运拼箱 LCL / 空派专线</div>
+          </div>
+          <div class="pipe-step">
+            <span class="step-tag">STEP 4</span>
+            <div class="step-title">加拿大正规清关</div>
+            <div class="step-desc">CBSA CARM 商业清关</div>
+          </div>
+          <div class="pipe-step highlight">
+            <span class="step-tag">STEP 5</span>
+            <div class="step-title">本地小仓（1–2人）</div>
+            <div class="step-desc">收货、拆包分拣、贴单发货</div>
+          </div>
+        </div>
+
+        <div class="last-mile-split">
+          <div class="split-box">
+            <strong>尾程路径 A（同城低价派送 / 自提）：</strong>对接 <code>UniUni</code>、<code>FleetOptics</code> 或社区自提点，单票成本低至 CAD 5–8。
+          </div>
+          <div class="split-box">
+            <strong>尾程路径 B（跨省折扣转寄个体）：</strong>对接 <code>Chit Chats</code>、<code>Stallion Express</code> 或 <code>Canada Post</code>，覆盖全加拿大个体买家。
+          </div>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-title">核心判断：2025–2026 年 Temu 半托管冲击下的“生死分水岭”</div>
+          <p>
+            过去从 1688 进普通日用百货、手机壳、廉价收纳盒、白牌服饰做微信群团购的模式，已被 Temu 包邮彻底碾压。<strong>现在依然活得滋润且适合“大货进加 + 本地人工转寄”的商品，必然具备以下至少一个特征：</strong>① 预售定制 / 工厂排产；② 跨境直邮单件运费极贵（重货 / 泡货）；③ 有中文版权或 IP 圈层壁垒；④ 需人工拆盒分拣（如端盒拆单）；⑤ 需北美合规改装（110V）与本地售后背书。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="sec-2" class="section-card">
+        <h2 class="section-title"><span class="section-num">2</span>目前已在用该模式运作的 7 大成熟品类盘点</h2>
+        <p>
+          按<strong>目标客群（西人主流圈 vs 华人私域圈）</strong>以及与“雇 1–2 人转寄个体”模型的匹配度，拆解目前加拿大已验证的 7 个成熟赛道。
+        </p>
+
+        <div id="track-a" class="track-header">
+          <h3>赛道 A：加拿大主流 / 西人圈 Group Buy（Regional Vendor 模式）</h3>
+          <span class="track-pill">正规化最高 · 极适合公司化运作</span>
+        </div>
+        <p>通常通过 <strong>Shopify 独立站（Pre-order 预售插件）+ Discord / Facebook Groups / Reddit / RedFlagDeals</strong> 收单，大货到加拿大后由 1–2 名员工拆箱贴单转寄全加。</p>
+
+        <div class="cat-grid">
+          <article class="cat-card">
+            <div class="cat-head">
+              <h4 class="cat-title">1. 客制化机械键盘、键帽与桌面外设（Custom Keyboards &amp; Deskmat）</h4>
+              <span class="stars">★★★★★</span>
+            </div>
+            <ul class="cat-list">
+              <li><strong>代表玩家：</strong><code>Deskhero</code>（加西）、<code>Ashkeebs</code>（BC省）、<code>ApexKeyboards</code>（多伦多），均是典型 1–3 人加拿大本土小公司。</li>
+              <li><strong>运作方式：</strong>作为珠三角工厂（如 Wuque Studio、Owlab、Keykobo 等）的加拿大区团购代理，开团收单 2–4 周 → 向中国工厂下总单排产 → 整批空派 / 海运至加拿大仓 → 1–2 名员工质检分装贴单 → 通过 Chit Chats 或 Canada Post 转寄全加买家。</li>
+              <li><strong>跑通逻辑：</strong>客单价高（CAD 150–600）、轻小高值（0.5kg–3kg）、无食品/强电安规红线（USB 低压供电）、买家习惯先付全款等待 1–3 个月，零库存压力。</li>
+            </ul>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-head">
+              <h4 class="cat-title">2. 手作定制耗材与半成品团购（Craft Blanks / Custom Fabric / 3D 打印耗材）</h4>
+              <span class="stars">★★★★★</span>
+            </div>
+            <ul class="cat-list">
+              <li><strong>代表玩家：</strong><code>West Coast Craft</code>（BC）、<code>Design Blanks Canada</code> 及 Facebook 上大量加拿大手作人 <code>Buy-In / Pre-Order Groups</code>。</li>
+              <li><strong>运作方式：</strong>面向加拿大庞大的家庭手作群体（Etsy 卖家、Cricut 玩家、裁缝爱好者），拼团从中国定制特殊印花竹纤维布料（Bamboo Lycra）、热转印涂装杯（Sublimation Tumblers）、亚克力胚件、硅胶模具与特种 3D 打印耗材。整托盘海运到加后，1–2 人按码数 / 个数分装转寄。</li>
+              <li><strong>跑通逻辑：</strong>半 B2C / 微 B2B 耗材属性，复购率极高，完全合规纯普货，非常适合固定排班的 1–2 名分拣员持续稳定作业。</li>
+            </ul>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-head">
+              <h4 class="cat-title">3. 垂类发烧友硬核装备（精品咖啡器具 / 户外露营 / 桑拿冰浴 / 电车配件）</h4>
+              <span class="stars">★★★☆☆</span>
+            </div>
+            <ul class="cat-list">
+              <li><strong>代表场景：</strong>加拿大省钱论坛 <strong>RedFlagDeals (RFD)</strong>、Tesla 车主俱乐部及独立站预售团。</li>
+              <li><strong>已验证单品：</strong>国产高性价比磨豆机（DF64 / Turin / Timemore 系列）及咖啡配件、红雪松桶式桑拿房（Barrel Sauna）、不锈钢冷水浴缸（Cold Plunge）、铝合金模拟赛车支架、车顶帐篷、Tesla / Rivian 专车脚垫与锻造轮毂。</li>
+              <li><strong>物流注意：</strong>磨豆机、咖啡与车内配件适合普通快递转寄；桑拿房、车顶帐篷属超大件，需走 LTL 货运或同城自提。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div id="track-b" class="track-header">
+          <h3>赛道 B：加拿大华人圈私域团购（微信群 / 快团团 / 小红书 / 本地论坛）</h3>
+          <span class="track-pill green">集中于大多伦多 GTA &amp; 大温哥华 GVA</span>
+        </div>
+        <p>以万锦（Markham）/ 列治文山、列治文（Richmond）/ 本拿比为据点，向卡尔加里、蒙特利尔、渥太华、埃德蒙顿等外省华人辐射转寄。</p>
+
+        <div class="cat-grid">
+          <article class="cat-card">
+            <div class="cat-head">
+              <h4 class="cat-title">4. 二次元“谷子”（动漫游戏周边）、潮玩盲盒与穿戴甲拼团</h4>
+              <span class="stars">★★★★☆</span>
+            </div>
+            <ul class="cat-list">
+              <li><strong>运作方式：</strong>小红书与微信群极其活跃。针对《原神》《崩坏：星穹铁道》《恋与深空》官方周边、泡泡玛特端盒拆盒、BJD 棉花娃娃、手工穿戴甲开团。大箱空运 / 海运到加后，本地人员按角色“分谷配货”，同城自提或轻小件快递转寄全加留学生。</li>
+              <li><strong>跑通逻辑：</strong>① 天然需要本地人工拆盒分角色，国内无法直接一件代发；② 包裹极轻（100g–500g），加拿大境内折扣快递仅需 CAD 5–9，毛利丰厚。</li>
+            </ul>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-head">
+              <h4 class="cat-title">5. 中文童书绘本、分级阅读与早教硬件</h4>
+              <span class="stars">★★★★☆</span>
+            </div>
+            <ul class="cat-list">
+              <li><strong>运作方式：</strong>除 <code>igroupbuy.ca</code> 这类纯电子账号平台外，实体书团长按主题（如暑期中文桥梁书、牛津树、小达人 / 毛毛虫点读笔、学而思 / 小度学习机）集单，海运拼箱到加后拆包分发。</li>
+              <li><strong>跑通逻辑：</strong>纸质书属重货，个人直邮运费比书贵，海运整托盘均摊成本极低；正版成体系中文童书 Temu 难以覆盖，宝妈群复购与信任粘性高。</li>
+            </ul>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-head">
+              <h4 class="cat-title">6. 高颜值宠物用品与母婴大件</h4>
+              <span class="stars">★★★★☆</span>
+            </div>
+            <ul class="cat-list">
+              <li><strong>已验证单品：</strong>国内实木太空舱猫爬架、智能猫砂盆 / 宠物烘干箱、无味婴儿爬爬垫、儿童围栏、国潮童装 / 汉服。</li>
+              <li><strong>跑通逻辑：</strong>本地 PetSmart / Amazon 猫爬架款式老旧且动辄 CAD 200–400，国内源头设计感强、差价达 3–5 倍；属标准普货，清关顺畅。</li>
+            </ul>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-head">
+              <h4 class="cat-title">7. 独立屋（House）庭院设施与特色家电</h4>
+              <span class="stars">★★☆☆☆</span>
+            </div>
+            <ul class="cat-list">
+              <li><strong>已验证单品：</strong>铝合金电动百叶凉亭（Pergola）、防腐镀锌钢种菜床（Raised Garden Bed）、餐麻两用静音麻将机、110V 北美版智能马桶、自动炒菜机（添可 / 美的等）、养生壶。</li>
+              <li><strong>局限提示：</strong>平板包装种菜床尚可走商业快递；麻将机、Pergola、佛山家具依赖同城自提或卡车派送，不适合纯靠快递低成本转寄外省个体。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-title">高危劝退品类：网红短保鲜食 / 零食空运团（如鲍师傅、泸溪河、肉类卤味）</div>
+          <p>
+            虽然小红书上多伦多 / 温哥华鲜食空运团很火，但 95% 依赖个人包裹灰色冲关。若以<strong>加拿大正规公司主体</strong>进口食品，必须向加拿大食品检验局（CFIA）申请 <strong>SFCR 食品进口牌照</strong>、建立预防性控制计划（PCP）、加贴英法双语营养标签，且含肉蛋奶成分极易被海关扣没罚款。为了公司税务合规与长期安全，切勿将非标食品作为起步业务。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="sec-3" class="section-card">
+        <h2 class="section-title"><span class="section-num">3</span>七大品类综合对比评估表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>品类方向</th>
+                <th>目标客群</th>
+                <th>头程方式</th>
+                <th>本地 1–2 人核心工作</th>
+                <th>境内转寄可行性</th>
+                <th>合规清关难度</th>
+                <th>推荐度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 客制化键盘 / 数码外设</strong></td>
+                <td>西人 + 华人青年</td>
+                <td>空派 / 海运拼箱</td>
+                <td>拆箱质检、套件分装、贴单</td>
+                <td>极高（轻小高值）</td>
+                <td>低（低压电子普货）</td>
+                <td><span class="stars">★★★★★</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. 手作耗材 / 布料 / 杯胚</strong></td>
+                <td>西人手作圈 / 宝妈</td>
+                <td>海运整托盘</td>
+                <td>点数分装、裁剪打包、贴单</td>
+                <td>高（标准包裹）</td>
+                <td>极低（纯普货）</td>
+                <td><span class="stars">★★★★★</span></td>
+              </tr>
+              <tr>
+                <td><strong>3. 中文绘本 / 点读笔 / 教具</strong></td>
+                <td>华人宝妈群体</td>
+                <td>海运拼箱</td>
+                <td>按书单配货、防潮打包、贴单</td>
+                <td>高（重货走区域快递）</td>
+                <td>低（注意正版授权）</td>
+                <td><span class="stars">★★★★☆</span></td>
+              </tr>
+              <tr>
+                <td><strong>4. 二次元谷子 / 潮玩 / 穿戴甲</strong></td>
+                <td>留学生 / Z 世代</td>
+                <td>空派大包</td>
+                <td>拆盒分角色核对、精细打包</td>
+                <td>极高（超轻小件）</td>
+                <td>低（需正版防侵权）</td>
+                <td><span class="stars">★★★★☆</span></td>
+              </tr>
+              <tr>
+                <td><strong>5. 猫爬架 / 种菜床（平板装）</strong></td>
+                <td>华人 + 西人家庭</td>
+                <td>海运拼箱 / 整柜</td>
+                <td>搬运理货、贴外箱面单</td>
+                <td>中（受体积重限制）</td>
+                <td>极低（木制品防熏蒸）</td>
+                <td><span class="stars">★★★★☆</span></td>
+              </tr>
+              <tr>
+                <td><strong>6. 110V 特色小家电 / 磨豆机</strong></td>
+                <td>华人 / 咖啡爱好者</td>
+                <td>海运拼箱</td>
+                <td>通电抽检、换贴面单、退换修</td>
+                <td>中高</td>
+                <td>中高（需 CSA / cETL）</td>
+                <td><span class="stars">★★★☆☆</span></td>
+              </tr>
+              <tr>
+                <td><strong>7. 家具 / Pergola / 麻将机</strong></td>
+                <td>华人独立屋业主</td>
+                <td>海运整柜</td>
+                <td>叉车卸货、联系卡车 / 自提</td>
+                <td>低（快递转寄太贵）</td>
+                <td>低–中</td>
+                <td><span class="stars">★★☆☆☆</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="sec-4" class="section-card">
+        <h2 class="section-title"><span class="section-num">4</span>结合“雇佣 1–2 人拿税收优惠”诉求的四大倒推建议</h2>
+        <div class="advice-grid">
+          <div class="advice-box">
+            <h3>1. 先核实“雇人税收优惠”具体指向哪条税法规则（极其重要）</h3>
+            <p>请务必与加拿大注册会计师（CPA）确认您预期的优惠属于以下哪种情形，因为对员工人数的法定门槛完全不同：</p>
+            <ul>
+              <li><strong>CCPC 小企业主动经营低税率（SBD）：</strong>加拿大控股私人公司从事贸易零售属于主动经营收入（ABI），前 CAD 500,000 利润联邦税率仅 <strong>9%</strong>（加省税综合约 <strong>11%–12.2%</strong>）。贸易零售类业务本身<strong>不强制要求雇满几人</strong>，雇 1–2 人主要是作为税前合理费用抵扣并增强商业实质。</li>
+              <li><strong>特定投资业务（SIB，如收房租 / 吃利息）转主动低税率：</strong>税法明确规定 SIB 必须全年雇佣<strong>超过 5 名全职员工（至少 6 人）</strong>，仅雇 1–2 人无法将房租 / 利息洗成主动收入（除非将贸易独立核算，仅贸易利润部分享低税率）。</li>
+              <li><strong>跨国架构商业实质 / 省提名移民 / 政府薪资补贴：</strong>若需满足 1–2 名本地公民 / PR 全职员工的持续稳定工时（T4 / ROE / CPP / EI 齐全），优先选<strong>手作耗材、中文绘本、客制化外设 / 谷子分拣</strong>等“周周有货到、天天有单发”的高频均匀工时品类。</li>
+            </ul>
+          </div>
+
+          <div class="advice-box">
+            <h3>2. 斩断“双清包税灰色集运”，走正规 CBSA CARM 商业清关</h3>
+            <p>
+              个人团长常用的“双清包税”会借用货代抬头混柜清关，导致您的加拿大公司<strong>没有合法进口成本发票（COGS）和海关税单</strong>，无法合规平账。正确做法是用公司注册 <strong>CRA 进出口号（BN15 + RM 账户）</strong>，在 <strong>CBSA CARM 系统</strong>完成绑定并缴纳海关保证金（RPP Security），以本公司作为 Importer of Record (IOR) 正规报关，进口 GST/HST 可全额抵扣进项税（ITC）。
+            </p>
+          </div>
+
+          <div class="advice-box">
+            <h3>3. 选址与加拿大尾程快递成本生死线</h3>
+            <p>直接去 Canada Post 零售柜台跨省寄 2kg 包裹动辄 <strong>CAD 20–30</strong>，会瞬间吃光毛利。</p>
+            <ul>
+              <li><strong>选址铁律：</strong>设在大多伦多（Markham / Richmond Hill / Scarborough）或大温哥华（Richmond / Burnaby），靠近折扣物流网点；若高频收发卡车托盘，建议租小型商业仓库单元（Flex Space，月租约 CAD 1,500–2,800），避免纯住宅车库违反市政 Zoning Bylaw。</li>
+              <li><strong>尾程组合拳：</strong>同城对接 <code>UniUni</code>、<code>FleetOptics</code>、<code>Dragonfly</code>（单票 CAD 5–8）；跨省及发美国对接 <code>Chit Chats</code> 或 <code>Stallion Express</code>（比 Canada Post 零售价便宜 30%–70%）。</li>
+            </ul>
+          </div>
+
+          <div class="advice-box">
+            <h3>4. 插电与北美安规认证红线</h3>
+            <p>
+              若选品涉及插电电器（如咖啡磨豆机、炒菜机、养生壶、智能马桶），在加拿大正规销售必须具备北美安规认证（<strong>CSA / cUL / cETL</strong> 标志）且适配 <strong>110V–120V / 60Hz</strong> 电压，否则一旦引发安全事故，公司将面临商业责任险拒赔与法律诉讼。起步阶段优先选择<strong>不插电或 USB 低压供电的纯物理商品</strong>最为稳妥。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        加拿大 2C 跨境团购与本地转寄业务调研报告 · 可直接浏览器阅读或打印为 PDF
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
