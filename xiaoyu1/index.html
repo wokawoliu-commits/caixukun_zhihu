@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小雨（10岁半）北京儿童精神科就医决策指南</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --ink: #1f2d3d;
+      --ink-muted: #526375;
+      --ink-light: #7a8a9a;
+      --primary: #1a5366;
+      --primary-soft: #ebf4f7;
+      --primary-border: #c5dfe8;
+      --sage: #2f6f5e;
+      --sage-soft: #edf6f3;
+      --sage-border: #c7e2d9;
+      --amber: #9a5b0c;
+      --amber-soft: #fff9eb;
+      --amber-border: #f3d79e;
+      --rose: #9f2339;
+      --rose-soft: #fff2f4;
+      --rose-border: #f4c6ce;
+      --border: #dfe6eb;
+      --shadow: 0 6px 24px rgba(22, 46, 61, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.78;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .print-btn {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .print-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #164454 0%, #246477 60%, #2e7673 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 40px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 11px;
+      border-radius: 999px;
+      color: #f0f8fa;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    /* Section & Cards */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 34px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 68px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 17px;
+      color: #163e4d;
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    strong { color: #133443; }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 18px 22px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+    }
+    .callout-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      border-left: 5px solid var(--rose);
+    }
+    .callout-rose .callout-title { color: var(--rose); }
+    .callout-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-left: 5px solid var(--amber);
+    }
+    .callout-amber .callout-title { color: var(--amber); }
+    .callout-primary {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-left: 5px solid var(--primary);
+    }
+    .callout-primary .callout-title { color: var(--primary); }
+    .callout-sage {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      border-left: 5px solid var(--sage);
+    }
+    .callout-sage .callout-title { color: var(--sage); }
+    .callout-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Metric Grid */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .metric-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+    }
+    .metric-card.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--ink-light);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .metric-card.warn .metric-val { color: var(--amber); }
+    .metric-desc {
+      font-size: 13.2px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .badge-a { background: #dff4ea; color: #176144; border: 1px solid #a9dec7; }
+    .badge-b { background: #e3f1f8; color: #145374; border: 1px solid #b5d7ea; }
+    .badge-u { background: #f1f4f7; color: #526375; border: 1px solid #d5dde5; }
+    .badge-pub { background: #e8f1f6; color: #194d66; }
+    .badge-priv { background: #f3effa; color: #5b3b8c; }
+    .badge-warn { background: #fef1d6; color: #9a5b0c; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.65;
+      background: #fff;
+    }
+    th {
+      background: #eef4f7;
+      color: #163e4d;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #edf1f4;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #fafcfc; }
+
+    /* Two-column Strategy Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .strategy-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .strategy-card.plan-a {
+      border-top: 4px solid #6b4fa1;
+      background: #fcfbff;
+    }
+    .strategy-card.plan-b {
+      border-top: 4px solid var(--primary);
+      background: #f8fbfc;
+    }
+    .strategy-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .plan-a .strategy-tag { color: #5b3b8c; }
+    .plan-b .strategy-tag { color: var(--primary); }
+    .strategy-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .fit-box {
+      font-size: 13.5px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Doctor Detail Cards */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 15px;
+      margin: 16px 0;
+    }
+    .doc-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 18px 20px;
+      background: #fff;
+    }
+    .doc-card.featured {
+      border-color: var(--sage-border);
+      background: #fafdfb;
+      box-shadow: 0 2px 12px rgba(47, 111, 94, 0.08);
+    }
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .doc-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #133443;
+    }
+    .doc-sub {
+      font-size: 13px;
+      color: var(--ink-light);
+      margin-bottom: 10px;
+    }
+    .doc-card p, .doc-card li { font-size: 14px; }
+
+    /* Copy Script Box */
+    .script-box {
+      position: relative;
+      background: #f5f8fa;
+      border: 1px solid var(--primary-border);
+      border-radius: 11px;
+      padding: 20px 22px;
+      margin: 14px 0 20px;
+    }
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .script-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15px;
+    }
+    .copy-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover { background: #133e4d; }
+    .copy-btn.copied { background: var(--sage); }
+    .script-text {
+      white-space: pre-wrap;
+      font-size: 14.2px;
+      line-height: 1.75;
+      color: #203343;
+      background: #fff;
+      border: 1px solid #e1eaef;
+      border-radius: 8px;
+      padding: 15px 18px;
+      margin: 0;
+      font-family: inherit;
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #edf1f4;
+      background: #fafcfd;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist label { cursor: pointer; flex: 1; }
+    .checklist input:checked + label {
+      color: var(--ink-light);
+      text-decoration: line-through;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+      font-size: 13px;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 820px) {
+      .hero { padding: 26px 22px; }
+      .hero h1 { font-size: 22px; }
+      .section { padding: 22px 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      th, td { padding: 10px; font-size: 13.2px; }
+      .topbar-inner { padding: 8px 14px; }
+      .nav-links { gap: 4px; }
+      .nav-links a { font-size: 12.5px; padding: 5px 8px; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12.5px; }
+      .topbar, .copy-btn { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: none; }
+      .hero { background: #1a5366 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px 24px; }
+      .section { box-shadow: none; border: 1px solid #ccd6dd; padding: 18px 20px; margin-bottom: 14px; page-break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+      table { font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a href="#safety">妈妈先止损</a>
+        <a href="#baseline">档案与病情演变</a>
+        <a href="#overview">公私总表</a>
+        <a href="#public">公立推荐</a>
+        <a href="#private">私立拆解</a>
+        <a href="#plans">两种打法</a>
+        <a href="#toolkit">挂号与话术工具箱</a>
+      </div>
+      <button class="print-btn" onclick="window.print()">打印 / 存为 PDF</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="hero-pill">适用对象：小雨 · 10岁半女孩 · 北京</span>
+        <span class="hero-pill">核查日期：2026 年 12 月 11 日</span>
+        <span class="hero-pill">公立 + 私立整合决策版</span>
+      </div>
+      <h1>小雨（10岁半）北京儿童精神科就医决策指南</h1>
+      <p>
+        本指南整合了小雨 9 岁半（2026 年 1 月）在北大六院的完整检查档案、王玉凤教授当时评估意见、近期症状变化，以及北京公立与私立儿童精神科的核查证据，用于帮家庭明确选医方向、避开常见坑，并高效完成预约与面诊。本文件不替代临床诊断或处方。
+      </p>
+    </header>
+
+    <!-- Urgent Maternal Care -->
+    <section id="safety" class="section">
+      <div class="callout callout-rose" style="margin:0;">
+        <div class="callout-title">❤️ 放在最前面：在挂上号之前，先保住妈妈自己</div>
+        <p>
+          妈妈在叙述中提到，连续听孩子高分贝嘶吼一小时后，出现了<strong>“用最大力气打自己头、想把自己打死来解脱”</strong>的冲动。请一定认真对待——这不是“脆弱”，而是长期高压与无力感叠加下的<strong>急性耗竭与自伤危险信号</strong>。家庭系统里，妈妈先稳住，后面带孩子看病和调整才有底座。
+        </p>
+        <ul>
+          <li><strong>立刻立一条“物理撤离红线”</strong>：孩子一旦进入持续咆哮、摔东西的歇斯底里模式，<strong>妈妈必须允许自己离开现场</strong>（回卧室关门戴降噪耳机、下楼走 10 分钟，或由爸爸直接接管现场），绝不硬扛着被情绪炸穿。</li>
+          <li><strong>不要为“去年没用药”自责</strong>：一年前症状还没这么剧烈，且心电图提示短 P-R 间期，家长谨慎完全正常；现在只是客观情况变了，如实把这一年的尝试和变化带给医生评估，就是最负责任的做法。</li>
+          <li><strong>紧急求助渠道</strong>：如果再次出现强烈想打自己、伤害自己或“想解脱”的念头，立刻联系家人陪伴，或拨打免费心理援助热线：<strong>全国统一心理援助热线 <code>12356</code></strong> ｜ <strong>北京市心理援助热线 <code>010-82951332</code></strong>。如家中爆发出现明确伤己或伤人风险，直接前往急诊，不必等名医号。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 1: Baseline & Clinical Evolution -->
+    <section id="baseline" class="section">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2>9 岁半北大六院档案复盘 × 10 岁半现状演变</h2>
+      </div>
+
+      <p>
+        2026 年 1 月 22 日（9 岁 7 个月），小雨在<strong>北大六院儿童特需门诊 · 王玉凤教授</strong>处完成了高规格基线检查。把客观检查与家长补充的王教授原话放在一起，整条演变线非常清晰：
+      </p>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">韦氏智力测验（WISC）</div>
+          <div class="metric-val">总智商 125（前 5%）</div>
+          <p class="metric-desc">工作记忆 <strong>132（98%）</strong>、加工速度 116、知觉推理 114、言语理解 111。典型“高智商代偿”：在校能撑出“乖、不惹事”，回家能量耗尽即崩溃。</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">脑电事件相关电位（ERP）</div>
+          <div class="metric-val">执行控制异常 · P300 边缘</div>
+          <p class="metric-desc">N270 冲突监测异常；视觉 P300 提示额叶认知功能轻度异常；听觉 P300 选择性注意轻微受损；<strong>视觉 P400 面孔社交加工未见异常</strong>。</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">近红外脑功能（fNIRS）</div>
+          <div class="metric-val">焦虑状态可能性大</div>
+          <p class="metric-desc">任务期出现连续锯齿状杂乱波谱。提示一年前内在焦虑水平就已经偏高，如今外化为剧烈烦躁与对抗。</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">行为量表（ADHD-RS / CBCL）</div>
+          <div class="metric-val">ADHD-RS 24分（13, 11）</div>
+          <p class="metric-desc">CBCL 总分 69：<strong>攻击表现（+）</strong>、<strong>分裂强迫（+）</strong>，违纪/残忍/性问题边缘状态；Conners 品行/焦虑/多动（+）。</p>
+        </div>
+        <div class="metric-card warn">
+          <div class="metric-label">⚠️ 心电图（2026-01-28）</div>
+          <div class="metric-val">短 P-R 间期 · 窦性心律不齐</div>
+          <p class="metric-desc"><strong>复诊必带原图！</strong>若后续考虑用药，必须请医生评估是否需先由儿童心内科复核心脏传导安全性，再确定药物选择。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-primary">
+        <div class="callout-title">关键转折：为什么这次看诊目标和一年前不一样了？</div>
+        <ul>
+          <li><strong>一年前（王玉凤教授判断）</strong>：认为<strong>没有多动、有注意力问题</strong>，当时<strong>曾建议用药</strong>；因家长担心副作用，改为先通过<strong>运动、调整教养方式</strong>观察，暂不用药。</li>
+          <li><strong>近一年演变</strong>：因为底层注意力/执行功能没有药物托底，加上孩子对运动和要求全面对抗，“运动 + 教养”两条非药物路径均未能落地；当前已升级为<strong>每周 3～4 次遇微挫折即卡住烦躁、最长 1 小时歇斯底里咒骂/摔东西、自我贬低（“傻逼”）、说反话（“我特别爱上学”）、连龋齿刷牙也对抗、仅靠手机/iPad 逃避</strong>。</li>
+          <li><strong>因此本次看诊必须同时解决三件事</strong>：
+            <ol>
+              <li><strong>共病鉴别</strong>：评估现在是未干预的注意/执行问题引发的重度情绪崩溃，还是已合并需单独处理的<strong>焦虑障碍、情绪障碍/心境失调或对立违抗（ODD）</strong>（同时留意 CBCL 强迫卡顿线索）；</li>
+              <li><strong>正面评估用药与安全</strong>：结合家长对副作用的顾虑与<strong>短 P-R 间期心电图</strong>，讨论先稳情绪还是先托注意、哪类药物更安全、副作用如何监测；</li>
+              <li><strong>落地双轨支持</strong>：医疗随访 + 针对家长的可执行支持/家庭治疗，打破“<strong>妈妈忍耐 → 孩子升级 → 妈妈爆发 → 孩子平静</strong>”的互动死循环。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Master Comparison Table -->
+    <section id="overview" class="section">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2>北京公立 + 私立全景候选速查表</h2>
+      </div>
+
+      <p>
+        下表严格区分<strong>真实家长原帖证据强度</strong>与<strong>官方专业范围匹配</strong>（证据等级：<strong>A</strong>=两篇及以上独立具体家长记录；<strong>B</strong>=一篇具体记录；<strong>C</strong>=简短评论；<strong>U</strong>=未获足够原帖，不代表医生水平差，仅说明小红书公开复盘不足）。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>渠道与定位</th>
+              <th>优先联系对象</th>
+              <th>证据与匹配度</th>
+              <th>核心优势（为什么选 TA）</th>
+              <th>边界与预约提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-pub">公立首选</span><br><strong>确诊兜底 / 调药</strong></td>
+              <td><strong>北大六院</strong><br><strong>钱秋谨</strong>（主任医师，专家/特需）</td>
+              <td><span class="badge badge-a">小红书 A 级实证</span><br>专业高度匹配</td>
+              <td>王玉凤博士弟子，无缝承接六院旧档；两篇独立家长实录称其<strong>温声细语、耐心</strong>，复诊细致讨论药效与<strong>食欲/睡眠/心跳</strong>副作用，并劝家长别无谓加码学习。</td>
+              <td>号源紧张；离诊前务必当面问清下次复诊预约与报告领取流程。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-pub">公立并行</span><br><strong>疑难 / 情绪共病</strong></td>
+              <td><strong>北大六院</strong><br><strong>曹庆久 / 刘靖 / 孙黎</strong></td>
+              <td><span class="badge badge-u">网评 C/U 级</span><br>官方高度匹配</td>
+              <td>均在六院体系内同时覆盖 ADHD 与儿童情绪/情感障碍及疑难共病鉴别，能直接延续旧档案。</td>
+              <td>曹庆久抢号较难，刘靖需核对当期是否停诊；与钱秋谨同步刷号，谁先有合适号先看谁。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-pub">公立并行</span><br><strong>情绪爆发 / 好复诊</strong></td>
+              <td><strong>北京安定医院</strong><br><strong>何凡</strong>（儿科主任）<br>备选：陈旭 / 周玉明</td>
+              <td><span class="badge badge-u">网评 C/U 级</span><br>全维度高度匹配</td>
+              <td>安定儿科专长儿童情绪障碍、暴躁对抗、屏幕沉迷；何凡官方方向覆盖全部痛点；<strong>官方支持诊间预约复诊 + 儿童团队互联网复诊</strong>，长期调药最省妈妈精力。</td>
+              <td>线下需提前 15 天抢初诊号；互联网复诊不能开精一红处方，需结合线下安排。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-pub">公立快速备选</span><br><strong>快落地 / 查心脏</strong></td>
+              <td><strong>北京儿童医院</strong><br><strong>陆小彦</strong>（精神科，专家/特需）</td>
+              <td><span class="badge badge-b">近期初诊样本</span><br>专业高度匹配</td>
+              <td>近期家长实录称特需面诊约 20 分钟、细问家校与家族史、按月随访；<strong>院内同步挂儿童心内科复核短 P-R 间期极方便</strong>。</td>
+              <td>提前 7 天早 7:00 及前一日 18:00 放号，若六院/安定短期约不到可先落地评估。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-priv">私立首选</span><br><strong>破冰 / 长时评估</strong></td>
+              <td><strong>和睦家 · 启望中心</strong><br><strong>戴雯姬 / 刘辰</strong></td>
+              <td><span class="badge badge-u">网评 U 级</span><br>官网高度匹配</td>
+              <td>均为<strong>官网列明的精神科医生</strong>：戴雯姬有北大六院及海外儿少精神科背景（ADHD/冲动/社交焦虑）；刘辰有六院规培+安定儿少研修经历。环境安静对孩子友好。</td>
+              <td>电话 <code>010-5927-7067</code>；须提前确认实际面谈分钟数、总费用（官网专科诊金参考 840–2,840 元）及药房开药权限。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-priv">私立首选</span><br><strong>破冰 / 妈妈偏好</strong></td>
+              <td><strong>卓正医疗（北京）</strong><br><strong>郭慧凝</strong>（精神科）</td>
+              <td><span class="badge badge-u">网评 U 级</span><br>官网高度匹配</td>
+              <td>医学博士、原北大六院精神科医生，方向含儿童注意与多动、学习压力与情绪；贴合妈妈对卓正就诊体验的信任。</td>
+              <td><strong>必须指定约精神科医生郭慧凝本人</strong>（勿约成无处方权的心理咨询师）；核实院区、时长、费用与药房权限。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-priv">私立备选</span><br><strong>心身 / 备选名医</strong></td>
+              <td><strong>嘉禾妇儿：李瑛本人号</strong><br><strong>唯世：顾伯美</strong></td>
+              <td><span class="badge badge-u">网评 U 级</span><br>方向相关</td>
+              <td>李瑛为北京儿童医院心身方向专家（擅情绪/拒学）；顾伯美为原北大六院副主任医师（ADHD/情绪）。</td>
+              <td>嘉禾非医保定点且常先经评估岗分诊，务必分清“本人号”与团队号；唯世可致电 <code>010-8235-1801</code> 核实排班。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-b">第二阶段</span><br><strong>家庭治疗 / 家长支持</strong></td>
+              <td><strong>北大六院：林红</strong><br><strong>和睦家：薛莹</strong> / 卓正心理团队</td>
+              <td>心理 / 家庭系统补位</td>
+              <td>主诊医生定下诊断和用药大方向后，承接亲子冲突死循环修复与结构化家长训练（PMT）。</td>
+              <td>不替代儿童精神科医学鉴别，在明确医学方案后同步或接续介入。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Public Hospitals -->
+    <section id="public" class="section">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2>公立三甲医院推荐细节与取舍逻辑</h2>
+      </div>
+
+      <div class="doc-grid">
+        <div class="doc-card featured">
+          <div class="doc-head">
+            <span class="doc-name">北大六院 · 钱秋谨（首选）</span>
+            <span class="badge badge-a">A 级实证</span>
+          </div>
+          <div class="doc-sub">儿童门诊｜主任医师｜专家 / 特需</div>
+          <ul>
+            <li><strong>最契合的 3 点</strong>：① 王玉凤教授博士弟子，最熟小雨旧档案体系；② 专长同时覆盖 ADHD 与情绪行为问题；③ 实证温和耐心、复诊逐项聊食欲/睡眠/心跳等用药反应，并劝家长减负。</li>
+            <li><strong>同院并行盯号</strong>：<strong>曹庆久</strong>（儿童病房主任，特需）、<strong>刘靖</strong>（中心主任，特需）、<strong>孙黎</strong>（专家），均兼具 ADHD 与情绪/疑难共病专长。</li>
+          </ul>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-head">
+            <span class="doc-name">北京安定医院 · 何凡（跨院首选）</span>
+            <span class="badge badge-b">复诊最友好</span>
+          </div>
+          <div class="doc-sub">儿童精神科｜儿科主任｜专家 / 特需</div>
+          <ul>
+            <li><strong>最契合的 3 点</strong>：① 安定儿科以情绪障碍、暴躁对抗著称；② 何凡专长完整覆盖 ADHD、焦虑抑郁强迫、学习困难、社交与网络/设备沉迷；③ 支持<strong>诊间预约复诊</strong>及<strong>儿童团队互联网复诊</strong>，大幅减少妈妈抢号内耗。</li>
+            <li><strong>同院备选</strong>：<strong>陈旭</strong>（主任医师）、<strong>周玉明</strong>（副主任医师，情绪+ADHD）。</li>
+          </ul>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-head">
+            <span class="doc-name">北京儿童医院 · 陆小彦（快速备选）</span>
+            <span class="badge badge-b">多科协同</span>
+          </div>
+          <div class="doc-sub">精神科｜主任医师｜专家 / 特需</div>
+          <ul>
+            <li><strong>最契合的 2 点</strong>：① 近期实录显示特需面诊约 20 分钟、问诊细致、按月随访；② <strong>天然优势是院内可直接挂儿童心内科复核短 P-R 间期</strong>，评估用药安全性一站搞定。</li>
+            <li><strong>心身方向备选</strong>：<strong>李瑛</strong>（心身医学科，若未来出现明确拒学或明显躯体不适尤其对口）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">本轮暂不优先押注的公立选项</div>
+        <ul>
+          <li><strong>不再硬等王玉凤教授本人</strong>：高龄特需号极难约、后续高频调药随访不便，且当前主诉已明显向重度情绪爆发与家庭耗竭转移，转由钱秋谨/曹庆久/何凡等持续跟诊更稳妥。</li>
+          <li><strong>杨莉、王慧</strong>：虽专业方向匹配，但本轮小红书出现零星关于沟通耐心的负面评论（证据弱、不能定性为“避雷”），在妈妈当前心理承载力极脆弱的前提下，优先把精力放在上述顺位更高的医生上。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: Private Hospitals -->
+    <section id="private" class="section">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2>私立医院深度拆解与 3 条硬防坑红线</h2>
+      </div>
+
+      <p>
+        妈妈想考虑卓正这类私立医院完全有道理：安静私密、不贴“精神病院”标签、预约灵活、更有机会争取 45～60 分钟充分沟通，对高敏感、容易抵触去“六院/安定”的 10 岁半女孩尤其友好。但要花得值、不走弯路，必须守住以下 3 条红线：
+      </p>
+
+      <div class="callout callout-sage">
+        <div class="callout-title">红线 1：认准“真儿童精神科医师本人”，绝不把心理咨询师/儿保当精神科</div>
+        <ul>
+          <li><strong>和睦家 · 启望优先问</strong>：<strong>戴雯姬</strong>、<strong>刘辰</strong>（均为官网列明的精神科医师，且具六院/安定儿少经历）；如后续做家庭治疗再看<strong>薛莹</strong>。不要把网上“金医生学习困难门诊”等宣传帖体验混记到她们名下。</li>
+          <li><strong>卓正北京优先问</strong>：<strong>郭慧凝</strong>（原北大六院精神科医生）。注意同院的周莉、依拉达均为心理咨询方向，无精神科处方权，不能替代医学鉴别诊断。</li>
+          <li><strong>嘉禾妇儿务必问清</strong>：直接问能否约<strong>李瑛本人号</strong>，以及院方“首诊先由评估岗接待再分诊”的流程是否会产生额外诊金；不要仅凭“名医团队”标签付费。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">红线 2：“有精神科” ≠ “本院区能开并配到专注达（红处方）”</div>
+        <ul>
+          <li>专注达（哌甲酯缓释片）属于国家严格管控的<strong>第一类精神药品（精一/红处方）</strong>，需要<strong>该医疗机构院区具备精一印鉴卡 + 医生本人在该机构获授处方资格 + 当天药房有库存</strong>，不能因为“公立名医来坐诊”就自动默认能开。</li>
+          <li>普通精神科处方药（如托莫西汀、部分抗焦虑/抗抑郁药）与精一红处方管理类别不同，预约时要<strong>按具体药物通用名逐项问清</strong>；同时注意国家规定<strong>互联网诊疗不得开具精神药品处方</strong>。</li>
+          <li>本轮调研未取得任何北京私立院区“一定能开并配到专注达”的书面核实，也无证据断言“北京私立都不能开”——最靠谱的做法是<strong>预约前直接用文字向该院区客服确认</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="callout callout-primary">
+        <div class="callout-title">红线 3：防重复高价评估、不预付大额套餐</div>
+        <ul>
+          <li>小红书评论曾出现对部分社会办机构“带确诊资料去仍被要求花约 3,000 元重做评估”的争议。预约前务必明确：<strong>已有去年北大六院全套原始报告，先见医生评估再决定需要补什么检查，并要求分项报价</strong>。</li>
+          <li><strong>商业保险别只问“能不能直付”</strong>：能直付不代表保单承保儿童精神心理/ADHD，必须拿到机构全名与收费项目名后亲自向保险公司核对。</li>
+          <li><strong>先买单次初诊，绝不提前买大额训练/感统/咨询课包</strong>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 5: Two Actionable Strategies -->
+    <section id="plans" class="section">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2>最适合小雨家的两种落地打法（按当下痛点二选一）</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="strategy-card plan-a">
+          <div class="strategy-tag">打法 A · 体验与破冰优先</div>
+          <h3>私立深度破冰 + 公立长期兜底</h3>
+          <div class="fit-box">
+            <strong>最适合这种情况：</strong>小雨非常抗拒去“六院/安定”，或妈妈现在急需一次 45～60 分钟不赶时间、对孩子友好、能把前因后果彻底聊透的高质量面诊。
+          </div>
+          <ol>
+            <li><strong>第一步（明天白天询约私立）</strong>：同时联系<strong>和睦家启望（戴雯姬 / 刘辰）</strong>和<strong>卓正北京（郭慧凝）</strong>，用下方“5 问清单”核实后，谁能最早给出充分面谈、支持分别见家长与孩子的本人号，就先约谁。</li>
+            <li><strong>第二步（带回书面结论）</strong>：离诊前索取完整病历、鉴别诊断思路、用药建议与家庭应对方案。</li>
+            <li><strong>第三步（如需长期调药/红处方，转接公立）</strong>：带着私立病历 + 一年前六院全套原件，挂<strong>北大六院（钱秋谨）</strong>或<strong>安定医院（何凡）</strong>作为长期药物随访主阵地，把成本与开药稳定性兜住。</li>
+          </ol>
+        </div>
+
+        <div class="strategy-card plan-b">
+          <div class="strategy-tag">打法 B · 一步到位与随访优先</div>
+          <h3>公立主诊一步到位 + 私立补心理/家庭治疗</h3>
+          <div class="fit-box">
+            <strong>最适合这种情况：</strong>小雨不抗拒再去医院，爸妈准备正面评估是否规范用药，更看重一次把确诊、短 P-R 间期用药安全、红处方渠道与复诊性价比走通。
+          </div>
+          <ol>
+            <li><strong>第一步（明天早 7:00 三院错峰盯号）</strong>：同步盯<strong>北大六院（钱秋谨首选，曹庆久/刘靖/孙黎并行）</strong>、<strong>北京安定医院（何凡首选，陈旭/周玉明并行）</strong>，若两周内均未约到则用<strong>北京儿童医院（陆小彦）</strong>快速落地。</li>
+            <li><strong>第二步（同步核核心电图）</strong>：把短 P-R 间期心电图原图放首页，由主诊医生判断是否需先请儿童心内科复核，再定用药。</li>
+            <li><strong>第三步（把钱花在“长时修复”上）</strong>：医学方案定稳后，另选适配的家庭治疗/家长支持（如六院林红、和睦家薛莹或卓正心理团队），专门解开亲子对抗循环。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Action Toolkit -->
+    <section id="toolkit" class="section">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2>明天就能直接用的挂号表、问询话术与面诊清单</h2>
+      </div>
+
+      <h3>一、公立三院官方放号时间表（别混用旧攻略）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>医院</th>
+              <th>优先盯的医生</th>
+              <th>官方正式渠道</th>
+              <th>核实放号规则</th>
+              <th>实操要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>北大六院</strong></td>
+              <td><strong>钱秋谨</strong>（首选）<br>曹庆久 / 刘靖 / 孙黎</td>
+              <td>“北京大学第六医院”微信小程序</td>
+              <td><strong>就诊前 3 天早 7:00</strong> 开放（当日早 6:00 停约）</td>
+              <td>区分海淀与昌平院区；别把现场加号当保证，离诊前问清复诊方式。</td>
+            </tr>
+            <tr>
+              <td><strong>北京安定医院</strong></td>
+              <td><strong>何凡</strong>（首选）<br>陈旭 / 周玉明</td>
+              <td>官方公众号 / 北京 114 / 京通</td>
+              <td>线下：<strong>每日早 7:00 放第 15 日号</strong><br>互联网团队复诊：<strong>早 7:00 放后 7 天</strong></td>
+              <td>初诊结束前主动问能否<strong>诊间预约下次复诊</strong>；注意精一药不能走互联网开方。</td>
+            </tr>
+            <tr>
+              <td><strong>北京儿童医院</strong></td>
+              <td><strong>陆小彦</strong>（快速备选）</td>
+              <td>官方 APP / 服务号 / 支付宝小程序</td>
+              <td><strong>早 7:00 更新第 7 日</strong>；<strong>18:00 放次日号源</strong></td>
+              <td>院内方便联动儿童心内科复核短 P-R 间期；“次日现场号”同样需线上抢。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>二、给私立客服发消息 / 打电话的 5 问核对话术（建议要文字回复）</h3>
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-title">可直接复制发送给和睦家 / 卓正 / 嘉禾 / 唯世客服</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyScript()">一键复制话术</button>
+        </div>
+        <pre class="script-text" id="privateScript">你好，孩子是 10 岁半女孩，一年前在北大六院做过注意力和情绪相关检查，目前主要是写作业和遇小挫折会剧烈情绪爆发、亲子对抗。我们想预约【戴雯姬 / 刘辰 / 郭慧凝 / 李瑛】医生本人做初诊评估，付款前麻烦文字帮我确认以下 5 件事：
+
+1. 身份与接诊范围：约的是不是这位精神科医生本人？是否接诊 10 岁半儿童“注意力问题合并情绪爆发/对立对抗”的综合医学鉴别？
+2. 实际面谈时长：医生本人实际面对面问诊多久（能否争取 45–60 分钟、并分别听家长和孩子说）？如果孩子临时抗拒不去，能否先约家长访谈，费用怎么算？
+3. 旧报告复用：我们已有去年北大六院的韦氏、ERP、近红外和心电图原件，能否先见医生看旧报告再决定是否补检查（不提前捆绑高价检查包）？
+4. 开药与心电图衔接：如果评估后需要用药，本院区药房能否开并配到常见儿童精神科药（如托莫西汀、抗焦虑药）以及专注达（哌甲酯）？孩子心电图有短 P-R 间期，如需儿童心内科评估院内如何衔接？
+5. 完整费用与单次付费：医生本人初诊诊金和可能产生的评估费各是多少？能否先单次付费不买套餐？（如有高端商保，也请提供机构全称和项目名，方便我自己找保险公司核对是否承保儿童精神心理/ADHD。）</pre>
+      </div>
+
+      <h3>三、就诊必带资料与面诊必问清单（可逐项勾选）</h3>
+      <ul class="checklist" id="prepList">
+        <li><input type="checkbox" id="c1"><label for="c1"><strong>2026 年 1 月北大六院全套原件/清晰原图</strong>：韦氏 125 分项、ERP（N270/P300/P400）、近红外报告、ADHD-RS 24分、CBCL/Conners/Rutter 及病历本。</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><strong>⚠️ 单独放首页：2026-01-28 心电图原图（短 P-R 间期、窦性心律不齐）</strong>，直接问医生是否需儿童心内科复核及对选药的影响。</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><strong>写明去年王玉凤教授意见与一年演变</strong>：“无多动、有注意力问题，曾建议用药；家长因顾虑副作用暂未服药，尝试运动与教养调整，但因孩子强烈对抗难以落地，情绪爆发与全面退缩明显加重。”</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4"><strong>向医生如实陈述关键互动规律与妈妈状态</strong>：“冲突时家长忍耐孩子会持续升级，家长崩溃爆发后孩子反而平静；妈妈已极度耗竭并出现击打自己头部的冲动，急需可执行应对方案。”</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5"><strong>离诊前确认 4 项硬答复</strong>：① 最可能诊断与待排除共病；② 未来两周爆发时的家里止损办法；③ 若建议药物，目标症状、心脏/副作用监测及起效观察指标；④ 下次何时、通过什么渠道找谁复诊。</label></li>
+      </ul>
+
+      <h3>四、出发前建议家庭内部先对齐的 4 个问题</h3>
+      <div class="callout callout-sage" style="margin-bottom:0;">
+        <ol style="margin:0;">
+          <li><strong>父母对规范用药的最新态度</strong>：若医生结合心内科评估确认安全，爸妈现在是否愿意尝试药物（托住注意或稳住焦虑情绪）？</li>
+          <li><strong>不爆发时孩子的底色情绪</strong>：周末不写作业、没提要求时，她是能正常开心放松，还是大部分时间都持续烦躁易怒？有无说过“活着没意思”或自伤行为？（这是鉴别心境障碍的关键依据。）</li>
+          <li><strong>孩子对再去医院的配合度</strong>：上次去六院配合吗？这次如果提去看医生会不会强烈抗拒？（决定优先选打法 A 私立破冰，还是打法 B 公立直达。）</li>
+          <li><strong>爸爸的分工与妈妈的撤离预案</strong>：接下来抢号、陪诊以及在家爆发时，爸爸能否明确承担“妈妈撤出房间后由爸爸接管现场”的硬角色？</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <strong>文件说明与来源依据</strong>：本页综合整理自小雨 2026 年 1 月北大六院原始档案（8 份医疗记录与报告）、家长补充的王玉凤教授既往口头意见、以及 2026-12-11 本地核查文件（<code>北京儿童精神科口碑调研.md</code>、<code>北京私立儿童精神心理门诊补充调研.md</code>、<code>初诊沟通单.md</code>）。所有医生排班、诊金、药品库存及放号时间均以预约当日院方官方渠道为准；本文件已做姓名与病历号脱敏处理，便于家人间查阅与打印携带。
+  </footer>
+
+  <script>
+    function copyScript() {
+      const text = document.getElementById('privateScript').innerText;
+      const btn = document.getElementById('copyBtn');
+      const done = () => {
+        btn.textContent = '已复制，可直接粘贴发送';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = '一键复制话术';
+          btn.classList.remove('copied');
+        }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Persist checklist state locally if browser allows
+    const storageKey = 'xiaoyu_clinic_checklist_v1';
+    const boxes = document.querySelectorAll('#prepList input[type="checkbox"]');
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      boxes.forEach(box => {
+        if (saved[box.id]) box.checked = true;
+        box.addEventListener('change', () => {
+          saved[box.id] = box.checked;
+          localStorage.setItem(storageKey, JSON.stringify(saved));
+        });
+      });
+    } catch (e) {}
+  </script>
+</body>
+</html>
