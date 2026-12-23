@@ -1,0 +1,52 @@
+﻿序号,来源,标题,链接,定位,原文片段或摘要
+1,ReelFork,Seed BP 2026 · 重构版,../ReelFork_Seed_BP_2026_stateful_reframed.pptx,P1、12、14、16、17、19 及 OOXML 元数据,数百名一级超创、数万观众。第19页将路线与指标列为重构建议。文件修改时间 2026-09-06 14:46:39 UTC。
+2,PlotDoor,ReelFork is now PlotDoor,https://plotdoor.io/blog/reelfork-is-now-plotdoor,2026 年 12 月公告,ReelFork has a new name.
+3,PlotDoor,Changelog · v1.0 至 v2.0,https://plotdoor.io/changelog?rf_redirect=1,搜索索引正文 v1.0、1.2、1.4、1.7、1.8、1.9、2.0,"April 4, 2026 — Launch. Drama display offset system with daily cron-based growth adjustment. 另有模板推荐、嵌入奖励及品牌片尾。"
+4,Apple,Reelfork 中国区 App Store 版本历史,https://apps.apple.com/cn/app/reelfork/id6763489795,1.0、1.1、1.1.1、2.0.0、2.0.2、2.5.0,5 月 11 日 1.0，5 月 22 日 1.1 引入创作入口并支持单集或整剧购买。7 月 2 日增加分类筛选，9 月 25 日增加角色与分享海报。
+5,ReelFork,Creator Launch Program 招募帖,https://www.linkedin.com/posts/reelfork_reelfork-creator-growth-program-activity-7468175634909945856-MYg5,官方 LinkedIn 发帖正文,"project credits, creator identity, invite plans, and feedback/data loops"
+6,亿欧 / 搜狐,GGF2026 AI 出海创业路演收官,https://www.sohu.com/a/1037022596_115035,6 月 15 日报道，路演项目名单,入剧 ReelFork，上海岱达罗智信息科技有限公司。
+7,ReelFork,English Tutorial · From Idea to Interactive Story Workflow,https://www.youtube.com/watch?v=l2Bsw4g_97E,7 月 6 日，视频描述的搜索索引,Creator Growth Program，索引快照 30 次播放。
+8,ReelFork,ReelFork Overview · Creation and Cinema,https://www.youtube.com/watch?v=3vjBt_guFqo,7 月 29 日，视频描述的搜索索引,英文产品介绍，索引快照 93 次播放。
+9,Smol Launch,ReelFork 项目发布记录,https://smollaunch.com/products/reelfork,8 月 17 日当周，项目介绍和投票索引,first-wave creators get generation credits + featuring，检索快照 3 票。
+10,PlotDoor,How creators actually get paid on PlotDoor Cinema,https://plotdoor.io/blog/creator-monetization-guide,8 月指南，含 9 月补注、分账、创作支持及 P0–P3 分发流程,"10,000–12,000 credits。站内、直链和外嵌均可计解锁。9 月补注称流量激励未开始结算。"
+11,PlotDoor,Creator Growth Program,https://plotdoor.io/creator-launch-program,检索日规则，搜索索引内过程分享及创作者邀请条款,"Before receiving the next batch of R Coins, you need to provide new sharing links or screenshots. Registration alone is not rewarded."
+12,非凡产研,老孙谈 ReelFork 的内容供给与消费闭环,https://ffcap.cn/research/20260914a06o5r00,9 月 14 日创始团队访谈 Q10,我们早期会先重点解决创作供给。与第一批创作者共同做代表性内容。
+13,PlotDoor,公开剧目站点地图,https://plotdoor.io/sitemap-dramas.xml,12 月 22 日 XML 的 loc 顺序，详情页 JSON-LD 逐条另存,2369 条不同的作品 URL。仅以 loc 为抽样框，未取 lastmod 作为发布时间。
+14,PlotDoor,Cinema 剧目目录,https://plotdoor.io/dramas,页码 1 至 12，含 ?page=2 到 ?page=12,目录结构化列表去重后与站点地图一致，逐页标题见本地目录。
+15,PlotDoor,公开创作者站点地图,https://plotdoor.io/sitemap-creators.xml,12 月 22 日 XML，按个人主页 URL 去重,371 条不同的主页链接，不代表 BP 时点的活跃作者人数。
+16,PlotDoor,White City Devil · 陈星,https://plotdoor.io/drama/0905584c-5aef-461b-9a44-33f27469d1c9,作品页 JSON-LD 及形式,2026-06-17T12:29:54.742769+00:00，互动剧。
+17,天星 AI,作品库 · 互动影游与免费短剧,https://allinagi.com.cn/works.html,页面源码的 reelfork 链接及试玩 iframe,在 reelfork 体验。直链与陈星的作品 ID 一致，另有 White City Devil 试玩。
+18,PlotDoor,何时再逢棠德国番外篇,https://plotdoor.io/drama/c12517ba-76ee-488a-b600-1d577e434138,作品详情和分集目录,德国两篇番外篇，页面列有两集。
+19,火锅3d剧场 / 抖音,穿成短命炮灰，我靠贴贴反派续命 · 第 14 集,https://www.douyin.com/video/7679345147256335218,帖子发表于 8 月 29 日，评论为搜索索引快照，评论时间未知,能不能连出3集，等不及了，超点荒了都。
+20,火锅 / PlotDoor,穿成短命炮灰，我靠贴贴反派续命,https://plotdoor.io/drama/911c07d0-8878-441b-bdcb-a8534ac075eb,JSON-LD 的 datePublished、creator 和站内分集目录,2026-10-02T09:29:29.841752+00:00。原题有 15超点、18超点、21超前，形式为剧集。
+21,火锅3d剧场 / 抖音,穿成短命炮灰，我靠贴贴反派续命 · 第 28 集,https://www.douyin.com/video/7692682827255039370,帖子发表于 10 月 4 日，评论为搜索索引快照，评论时间未知,超前29-33已更。评论出现「reelfork根本搜不到」「宝宝之前的番外也在reelfork上上啊」。
+22,云倦行 / PlotDoor,妄惹春深（不是番外）,https://plotdoor.io/drama/c32a57f6-96b4-4d9e-8093-b949c0123606,剧集说明及超点对照,提供给无法使用超点的海外观众购买，在抖音超点看过的别买。
+23,微博 / 新浪,Reelfork 互动影视 App 注册与内容分级设置教程,https://sina.cn/news/detail/5352197354164017.html,10 月 9 日娱乐博主,转发自称官方所给的注册和设置教程。
+24,微博 / 新浪,终于懂女频去哪看了,https://sina.cn/news/detail/5355389830824650.html,10 月 18 日电视剧博主,提及小红书讨论、转移至 reelfork、愿意花钱和卡顿。
+25,微博 / 新浪,电视屏幕里正上演贴贴续命,https://sina.cn/news/detail/5362347040313735.html,11 月 6 日博文及角色标签,给电视装上了reelfork。带三皇子萧烬标签。
+26,Apple,中国区 App Store 文字评论 RSS 第 1 页,https://itunes.apple.com/cn/rss/customerreviews/page=1/id=6763489795/sortby=mostrecent/json,50 条，按 updated 换算东八区，评论 ID 14677822781 和 14696855830,10 月 17 日「之前抖音看别人说充值可以看删减版」，10 月 22 日「之前小红书抖音刷的那些终于找到位置了」。
+27,Apple,中国区 App Store 文字评论 RSS 第 2 页,https://itunes.apple.com/cn/rss/customerreviews/page=2/id=6763489795/sortby=mostrecent/json,17 条，按 updated 换算东八区，第三页无新增,最早一条 5 月 25 日。9 月有两条与充值有关的评论。
+28,Chartoo,中国区 Reelfork 榜单历史,https://cn.chartoo.com/itunes/app/6763489795-reelfork,最高排名栏，2026-10-15，检索快照,免费总榜 87，娱乐免费 9，娱乐畅销 11。
+29,Toolify,Xero.AI vs ReelFork · 7 月快照,https://www.toolify.ai/compare/xero-ai-vs-reelfork,搜索索引中截至 7 月的月访问，渠道列不完整,2.4K monthly visits
+30,Toolify,AI For Contents vs ReelFork · 8 月快照,https://www.toolify.ai/compare/ai-for-contents-vs-reelfork,搜索索引中截至 8 月的月访问，All traffic,Monthly Visits 2.4K
+31,Toolify,ReelFork Website Traffic Analysis,https://www.toolify.ai/tool/reelfork,数据期截至 11 月，Visit Over Time、Traffic Sources、Top Keywords,月访问 42.6K。4–11 月全球桌面渠道 Direct 38.30%，SearchOrganic 31.47%，Referrals 12.36%。
+32,Toolify,Text to Video 榜单中的 ReelFork,https://www.toolify.ai/Best-AI-Tools-Category/Top-AI-text-to-video-Tools,动态页搜索索引第 239 行，与详情页同源,42.6K，增加 40.8K，2362.29%。
+33,Orikit,ReelFork · Analytics 及访问趋势,https://www.orikit.com/tools/reelfork,页面标注 8–10 月，二次整理且页面有 Demo 标记,"Monthly visits 1,729。仅作量级参考，未用于主序列。"
+34,PlotDoor,火锅的穿书世界,https://plotdoor.io/world/huoguo-tietie-xuming,原作和扩展的说明,互动相遇及对白属于扩展，不替代原作。
+35,coreyhaines31,reverse-engineer-marketing · v1.2.2,https://github.com/coreyhaines31/marketingskills/blob/main/skills/reverse-engineer-marketing/SKILL.md,GitHub 公开原文及仓库元数据，MIT,记录逐条营销动作与单一供应商的月访问，覆盖用户评价与转化。
+36,coreyhaines31,Finding What Moved the Curve,https://github.com/coreyhaines31/marketingskills/blob/main/skills/reverse-engineer-marketing/references/timeline-analysis.md,Inputs、相关性及限制，MIT,空值保留为缺口。不能由动作和增长同期出现证明因果。
+37,Gingiris-1031,competitor-research-playbook · v1.4.0,https://github.com/Gingiris-1031/gingiris-skills/blob/main/skills/competitor-research-playbook/SKILL.md,阶段还原、参与角色、客户证据、反证，MIT,历史发布窗口与近期常态分开。
+38,RefoundAI,marketplace-fundamentals,https://github.com/RefoundAI/lenny-skills/blob/main/skills/marketplace-fundamentals/SKILL.md,双边冷启动与供给侧假设，MIT,按市场发展阶段分别检查供给和需求。
+39,akamhy,waybackpy,https://github.com/akamhy/waybackpy,Wayback 历史存档的 CDX 及 Availability，MIT,仅取历史查询方法，未发起网页存档保存。
+40,Internet Archive,ReelFork 域名历史快照查询,https://archive.org/wayback/available?url=reelfork.com&timestamp=20260906,旧域名，另查 www 版本，后者日期参数为 20260901,两次可用性查询的 archived_snapshots 为空，无法由此判断网页当时不存在。
+41,Apple,中国区 iTunes Lookup 商品资料,https://itunes.apple.com/lookup?id=6763489795&country=cn,releaseDate、userRatingCount、averageUserRating,2026-05-10T07:00:00Z。166 个评分，平均 1.8253 分。
+42,4Metas / Sotwe,ReelFork Voting Event · 活动转帖镜像,https://www.sotwe.com/4metas,转帖载明 11 月 5–12 日，年份按检索上下文估计,访问主页、进入互动剧、评论结局，10 位获奖者各 50 R Coins。
+43,PlotDoor,一枕浮生逢清玄 · 大漂亮,https://plotdoor.io/drama/2739fd0f-bc30-4692-b3ac-436ab6fd25f0,剧目页及 JSON-LD,大漂亮发布的剧集，发布时间见作品明细。
+44,PlotDoor,关于《一枕浮生逢清玄》后续感情戏是否有吻戏,https://plotdoor.io/drama/3a874d20-a93d-4cfe-9dd4-b00abdf46270,剧目页及 JSON-LD,同一作者另发视频谈后续感情戏。
+45,nothingbutcici,Product Swipefile · 中文产品增长拆解,https://github.com/nothingbutcici/product-swipefile,README、SKILL.md 及 GitHub 仓库元数据，MIT,17 个模块包括冷启动、增长路径、创作者策略、缺失证据。依赖 Claude CLI 与 Python，OpenCLI 可选。
+46,ReelFork / 哔哩哔哩,我要见船长！然后他被变成了袋鼠,https://www.bilibili.com/video/BV1guN867EGr/,7 月 15 日，搜索索引快照,短片 134 播放，账号简介挂 reelfork.com/go。
+47,ReelFork / 哔哩哔哩,24 分钟做出可玩的《逃离办公室》互动剧,https://www.bilibili.com/video/BV1bSh16sEnb,9 月 25 日，搜索索引快照,转载自 ReelFork 创作者 Wizard Sun，并指向其站内作者页和作品。
+48,大漂亮 / PlotDoor,囚鸾,https://plotdoor.io/drama/5743b35a-0b8b-4be3-b3a0-c50d7ab81a14,视频页与作品页 datePublished,2026 年 8 月 30 日，形式为视频。
+49,西梦夷 / PlotDoor,重生后，我把渣男送给了妹妹,https://plotdoor.io/drama/a234cbe4-2b40-430e-84a5-42c6c4dbdee5,页面标题，形式字段缺失时按标题识别,PlotDoor Interactive Drama，目录记录为 9 月 10 日。
+50,ReelFork / PlotDoor,Russian Roulette,https://plotdoor.io/drama/1ee0a13e-3149-49f0-8305-78528b6a01fe,首条保留页面 datePublished,2026-03-31T06:34:06.645983+00:00，早于产品更新日志中的公开发布。
+51,火锅 / PlotDoor,穿成短命炮灰，我靠贴贴反派续命（预告）,https://plotdoor.io/drama/e8a8b567-abd6-4d7d-91a8-7a4411c8c61f,10 月 25 日，视频简介和 JSON-LD,这个只是预告片，关注以后搜索我的合集。

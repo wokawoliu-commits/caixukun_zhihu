@@ -1,0 +1,48 @@
+{
+  "run_dir": "./实跑记录/reelfork/20261222T084659Z",
+  "metadata": {
+    "product": "ReelFork",
+    "product_slug": "reelfork",
+    "run_id": "20261222T084659Z",
+    "artifact_dir": "./实跑记录/reelfork/20261222T084659Z",
+    "inventory_path": "./实跑记录/reelfork/20261222T084659Z/inventory.md",
+    "report_path": "./实跑记录/reelfork/20261222T084659Z/report.md",
+    "meta_path": "./实跑记录/reelfork/20261222T084659Z/meta.json",
+    "raw_dir": "./实跑记录/reelfork/20261222T084659Z/raw",
+    "web_raw_dir": "./实跑记录/reelfork/20261222T084659Z/raw/web",
+    "opencli_raw_dir": "./实跑记录/reelfork/20261222T084659Z/raw/opencli",
+    "source_log_path": "./实跑记录/reelfork/20261222T084659Z/raw/source_log.md",
+    "dry_run": false
+  },
+  "artifacts": {
+    "inventory_path": "./实跑记录/reelfork/20261222T084659Z/inventory.md",
+    "inventory_exists": true,
+    "inventory_size": 9191,
+    "report_path": "./实跑记录/reelfork/20261222T084659Z/report.md",
+    "report_exists": true,
+    "report_size": 20352,
+    "raw_dir": "./实跑记录/reelfork/20261222T084659Z/raw",
+    "raw_file_count": 15,
+    "web_raw_file_count": 1,
+    "opencli_raw_file_count": 2,
+    "source_log_exists": true,
+    "stage1_checkpoint_exists": true,
+    "stage2_checkpoint_exists": true,
+    "validate_inventory": {
+      "exists": true,
+      "ok": true,
+      "path": "./实跑记录/reelfork/20261222T084659Z/validate-inventory.json",
+      "failures": [],
+      "warnings": []
+    },
+    "validate_report": {
+      "exists": true,
+      "ok": true,
+      "path": "./实跑记录/reelfork/20261222T084659Z/validate-report.json",
+      "failures": [],
+      "warnings": []
+    }
+  },
+  "next_stage": "stage4_export",
+  "next_action": "Export the canonical report.md to the selected ready delivery targets and hand off paths/URLs."
+}

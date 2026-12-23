@@ -1,0 +1,25 @@
+{
+  "opencli": {
+    "available": false,
+    "path": null,
+    "status": "missing",
+    "detail": ""
+  },
+  "platforms_checked": {},
+  "suggested_platforms": [
+    "bilibili",
+    "douyin",
+    "hackernews",
+    "instagram",
+    "linkedin",
+    "producthunt",
+    "reddit",
+    "tiktok",
+    "twitter",
+    "weibo",
+    "weixin",
+    "xiaohongshu",
+    "youtube",
+    "zhihu"
+  ]
+}

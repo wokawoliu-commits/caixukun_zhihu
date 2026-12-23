@@ -1,0 +1,14 @@
+{
+  "product": "ReelFork",
+  "product_slug": "reelfork",
+  "run_id": "20261222T084659Z",
+  "artifact_dir": "./实跑记录/reelfork/20261222T084659Z",
+  "inventory_path": "./实跑记录/reelfork/20261222T084659Z/inventory.md",
+  "report_path": "./实跑记录/reelfork/20261222T084659Z/report.md",
+  "meta_path": "./实跑记录/reelfork/20261222T084659Z/meta.json",
+  "raw_dir": "./实跑记录/reelfork/20261222T084659Z/raw",
+  "web_raw_dir": "./实跑记录/reelfork/20261222T084659Z/raw/web",
+  "opencli_raw_dir": "./实跑记录/reelfork/20261222T084659Z/raw/opencli",
+  "source_log_path": "./实跑记录/reelfork/20261222T084659Z/raw/source_log.md",
+  "dry_run": false
+}

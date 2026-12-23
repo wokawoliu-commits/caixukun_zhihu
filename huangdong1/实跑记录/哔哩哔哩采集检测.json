@@ -1,0 +1,13 @@
+{
+  "platform": "bilibili",
+  "purpose": "search",
+  "query": "ReelFork",
+  "command": "opencli bilibili search ReelFork",
+  "status": "unavailable",
+  "exit_code": null,
+  "hit_summary": "",
+  "follow_up": "Record unavailable and use WebSearch/WebFetch fallback.",
+  "stdout_path": "./实跑记录/reelfork/20261222T084659Z/raw/opencli/20261222T091051Z_bilibili_search.stdout.txt",
+  "stderr_path": "./实跑记录/reelfork/20261222T084659Z/raw/opencli/20261222T091051Z_bilibili_search.stderr.txt",
+  "dry_run": false
+}
