@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="plain"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>粘贴的内容</title><link rel="icon" href="data:,">
+<style>
+/* MIT License
+
+Copyright (c) 2020 Sivan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+﻿/*!
+ * Project: Heti
+ * URL: https://github.com/sivan/heti
+ * Author: Sivan [sun.sivan@gmail.com]
+ */@font-face{font-family:"Heti Hei";src:"Heti Hei SC","Heti Hei TC","Heti Hei JP","Heti Hei KR"}@font-face{font-family:"Heti Hei SC";src:local("PingFang SC Regular"),local("Heiti SC Regular"),local("Microsoft YaHei"),local("Source Han Sans CN Regular"),local("Noto Sans CJK SC Regular"),local("WenQuanYi Micro Hei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei TC";src:local("PingFang TC Regular"),local("Heiti TC Regular"),local("Microsoft Jhenghei"),local("Source Han Sans HK Regular"),local("Source Han Sans TW Regular"),local("Noto Sans CJK TC Regular"),local("WenQuanYi Micro Hei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei JP";src:local("Hiragino Sans GB W3"),local("Source Han Sans JP Regular"),local("Noto Sans CJK JP Regular"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei KR";src:local("Source Han Sans KR Regular"),local("Noto Sans CJK KR Regular"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei";font-weight:200;src:"Heti Hei SC Light","Heti Hei TC Light","Heti Hei JP Light","Heti Hei KR Light"}@font-face{font-family:"Heti Hei SC Light";font-weight:200;src:local("PingFang SC Light"),local("Heiti SC Light"),"Heti Hei SC Light Fallback",local("Source Han Sans CN Light"),local("Noto Sans CJK SC Light")}@font-face{font-family:"Heti Hei TC Light";font-weight:200;src:local("PingFang TC Light"),local("Heiti TC Light"),local("Microsoft Jhenghei Light"),local("Source Han Sans HK Light"),local("Source Han Sans TW Light"),local("Noto Sans CJK TC Light")}@font-face{font-family:"Heti Hei JP Light";font-weight:200;src:local("Source Han Sans JP Light"),local("Noto Sans CJK JP Light")}@font-face{font-family:"Heti Hei KR Light";font-weight:200;src:local("Source Han Sans KR Light"),local("Noto Sans CJK KR Light")}@font-face{font-family:"Heti Hei SC Light Fallback";font-weight:200;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei";font-weight:600;src:"Heti Hei SC Bold","Heti Hei TC Bold","Heti Hei JP Bold","Heti Hei KR Bold"}@font-face{font-family:"Heti Hei SC Bold";font-weight:600;src:local("PingFang SC Medium"),local("Heiti SC Medium"),"Heti Hei SC Bold Fallback",local("Source Han Sans CN Bold"),local("Noto Sans CJK SC Bold")}@font-face{font-family:"Heti Hei TC Bold";font-weight:600;src:local("PingFang TC Medium"),local("Heiti TC Medium"),local("Microsoft Jhenghei Bold"),local("Source Han Sans HK Bold"),local("Source Han Sans TW Bold"),local("Noto Sans CJK TC Bold")}@font-face{font-family:"Heti Hei JP Bold";font-weight:600;src:local("Hiragino Sans GB W6"),local("Source Han Sans JP Bold"),local("Noto Sans CJK JP Bold")}@font-face{font-family:"Heti Hei KR Bold";font-weight:600;src:local("Source Han Sans KR Bold"),local("Noto Sans CJK KR Bold")}@font-face{font-family:"Heti Hei SC Bold Fallback";font-weight:600;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei Black";font-weight:800;src:"Heti Hei SC Black","Heti Hei TC Black","Heti Hei JP Black","Heti Hei KR Black"}@font-face{font-family:"Heti Hei SC Black";font-weight:800;src:local("Lantinghei SC Heavy"),local("PingFang SC Semibold"),local("Heiti SC Medium"),"Heti Hei SC Black Fallback",local("Source Han Sans CN Heavy"),local("Noto Sans CJK SC Heavy")}@font-face{font-family:"Heti Hei TC Black";font-weight:800;src:local("Lantinghei TC Heavy"),local("PingFang TC Semibold"),local("Heiti TC Medium"),local("Microsoft Jhenghei Bold"),local("Source Han Sans HK Heavy"),local("Source Han Sans TW Heavy"),local("Noto Sans CJK TC Heavy")}@font-face{font-family:"Heti Hei JP Black";font-weight:800;src:local("Hiragino Sans GB W6"),local("Source Han Sans JP Heavy"),local("Noto Sans CJK JP Heavy")}@font-face{font-family:"Heti Hei KR Black";font-weight:800;src:local("Source Han Sans KR Heavy"),local("Noto Sans CJK KR Heavy")}@font-face{font-family:"Heti Hei SC Black Fallback";font-weight:800;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Song";src:local("Songti SC Regular"),local("Songti TC Regular"),local("SimSun")}@font-face{font-family:"Heti Song";font-weight:200;src:local("Songti SC Light"),local("Songti TC Light"),"Heti Song Light Fallback"}@font-face{font-family:"Heti Song Light Fallback";font-weight:200;src:local("SimSun")}@font-face{font-family:"Heti Song";font-weight:600;src:local("Songti SC Bold"),local("Songti TC Bold"),"Heti Song Bold Fallback"}@font-face{font-family:"Heti Song Bold Fallback";font-weight:600;src:local("SimSun")}@font-face{font-family:"Heti Song Black";font-weight:800;src:local("Songti SC Black"),local("SimSun")}@font-face{font-family:"Heti Kai";src:local("Kaiti SC Regular"),local("Kaiti TC Regular"),local("STKaiti"),local("Kaiti"),local("BiauKai")}@font-face{font-family:"Heti Kai";font-weight:600;src:local("Kaiti SC Bold"),local("Kaiti TC Bold")}@font-face{font-family:"Heti Kai Bold Fallback";font-weight:600;src:local("STKaiti"),local("Kaiti") local("BiauKai")}@font-face{font-family:"Heti Kai Black";font-weight:800;src:local("Kaiti SC Black"),local("Kaiti TC Black"),local("STKaiti"),local("Kaiti")}.heti{max-width:42em;font-size:16px;font-weight:400;-webkit-font-smoothing:subpixel-antialiased;line-height:1.5;overflow-wrap:break-word;word-wrap:break-word;hyphens:auto;letter-spacing:.02em}.heti::before,.heti::after{content:"";display:table}.heti::after{clear:both}.heti>*:first-child,.heti section>*:first-child,.heti td>*:first-child{margin-block-start:0 !important}.heti>*:last-child,.heti section>*:last-child,.heti td>*:last-child{margin-block-end:0 !important}.heti blockquote{margin-block-start:12px;margin-block-end:24px;margin-inline-start:32px;margin-inline-end:32px;padding-block-start:12px;padding-block-end:12px;padding-inline-start:16px;padding-inline-end:16px;background-color:rgba(0,0,0,.054)}@media(prefers-color-scheme: dark){.heti blockquote{background-color:rgba(255,255,255,.054)}}.heti figure{display:block;text-align:center}.heti figure>img{display:block;margin-inline-start:auto;margin-inline-end:auto}.heti hr{inline-size:30%;block-size:1px;margin-block-start:48px;margin-block-end:47px;margin-inline-start:auto;margin-inline-end:auto;border:0;background-color:#ccc}@media(prefers-color-scheme: dark){.heti hr{background-color:#404040}}.heti p{margin-block-start:12px;margin-block-end:24px;text-align:justify}.heti p:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti p:not(:lang(zh)){text-align:start}.heti pre{margin-block-start:12px;margin-block-end:12px;margin-inline-start:0;margin-inline-end:0;padding-block-start:12px;padding-block-end:12px;padding-inline-start:16px;padding-inline-end:16px;overflow:auto;font-family:"SFMono-Regular",consolas,"Liberation Mono",menlo,courier,monospace,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";white-space:pre;word-wrap:normal;border-radius:4px;background-color:rgba(0,0,0,.054)}@media(prefers-color-scheme: dark){.heti pre{background-color:rgba(255,255,255,.054)}}.heti pre code{margin:0;padding:0;border:0;border-radius:0;background-color:rgba(0,0,0,0);color:inherit}.heti:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti:not(:lang(zh)){letter-spacing:0}.heti a,.heti abbr,.heti code,.heti heti-spacing,.heti [lang=en-US]{letter-spacing:normal}.heti h1,.heti h2,.heti h3,.heti h4,.heti h5,.heti h6{position:relative;margin:0;margin-block-start:24px;margin-block-end:12px;font-weight:600}.heti h1{margin-block-end:24px;font-size:32px;line-height:48px}.heti h2{font-size:24px;line-height:36px}.heti h3{font-size:20px;line-height:36px}.heti h4{font-size:18px;line-height:24px}.heti h5{font-size:16px;line-height:24px}.heti h6{font-size:14px;line-height:24px}.heti h1,.heti h2,.heti h3{letter-spacing:.05em}.heti h1:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h1:not(:lang(zh)),.heti h2:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h2:not(:lang(zh)),.heti h3:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h3:not(:lang(zh)){letter-spacing:0}.heti h1+h2,.heti h2+h3,.heti h3+h4,.heti h4+h5,.heti h5+h6{margin-block-start:12px}.heti ul,.heti ol,.heti dl{margin-block-start:12px;margin-block-end:24px}.heti ul,.heti ol{padding-inline-start:32px}.heti ul ul,.heti ul ol,.heti ol ul,.heti ol ol{margin-block-start:0;margin-block-end:0}.heti ul{list-style-type:disc}.heti ol{list-style-type:decimal}.heti ul ul,.heti ol ul{list-style-type:circle}.heti ul ul ul,.heti ul ol ul,.heti ol ul ul,.heti ol ol ul{list-style-type:square}.heti li{list-style-type:unset}.heti table{box-sizing:border-box;table-layout:fixed;margin-block-start:12px;margin-block-end:24px;margin-inline-start:auto;margin-inline-end:auto;border-collapse:collapse;border-width:1px;border-style:solid;border-color:#ccc;word-break:break-word}@media(prefers-color-scheme: dark){.heti table{border-color:#404040}}.heti th,.heti td{padding-block-start:6px;padding-block-end:6px;padding-inline-start:8px;padding-inline-end:8px;border-width:1px;border-style:solid;border-color:#ccc}@media(prefers-color-scheme: dark){.heti th,.heti td{border-color:#404040}}.heti caption{caption-side:bottom;margin-block-start:2px;margin-block-end:-4px;font-size:14px;line-height:24px}.heti a{text-decoration:none}.heti a:hover{padding-block-end:1px;border-block-end:1px solid currentColor;text-decoration:none}.heti abbr[title]{padding-block-end:1px;border-block-end:1px dotted;text-decoration:none;cursor:help}.heti b,.heti strong{font-weight:600}.heti code{margin-inline-start:.25em;margin-inline-end:.25em;font-family:"SFMono-Regular",consolas,"Liberation Mono",menlo,courier,monospace,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-size:.875em}.heti dfn{font-weight:600}.heti dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dfn:not(:lang(zh)){font-weight:400}.heti em{font-weight:600}.heti figcaption{display:inline-block;vertical-align:top;font-size:14px;text-align:start}.heti i{font-style:italic}.heti ins,.heti u{padding-block-end:1px;border-block-end:1px solid;text-decoration:none}.heti mark{padding-block-start:2px;padding-block-end:2px;padding-inline-start:1px;padding-inline-end:1px;margin-inline-start:1px;margin-inline-end:1px;background-color:rgba(255,247,0,.88);color:inherit}@media(prefers-color-scheme: dark){.heti mark{background-color:rgba(77,74,0,.88)}}.heti q{quotes:"「" "」" "『" "』"}.heti q:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti q:not(:lang(zh)){quotes:initial;quotes:auto}.heti rt{font-size:.875em;font-weight:400}.heti small{font-size:.875em}.heti strong{font-weight:600}.heti sub,.heti sup{position:relative;margin-inline-start:.25em;margin-inline-end:.25em;font-size:.75em;font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-style:normal;line-height:1;vertical-align:baseline}.heti sub{bottom:-0.25em}.heti sup{top:-0.5em}.heti sup:target,.heti sup a:target{background-color:#dbedff}@media(prefers-color-scheme: dark){.heti sup:target,.heti sup a:target{background-color:#3a6188}}.heti summary{padding-inline-start:1em;outline:0;cursor:pointer}.heti summary::-webkit-details-marker{width:.6em;margin-inline-end:.4em}.heti u[title]{cursor:help;border-block-end-width:3px;border-block-end-style:double;border-block-end-color:rgba(0,0,0,.54)}@media(prefers-color-scheme: dark){.heti u[title]{border-block-end-color:rgba(255,255,255,.54)}}.heti address,.heti cite,.heti dfn,.heti dt,.heti em{font-style:normal}.heti address:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti address:not(:lang(zh)),.heti cite:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti cite:not(:lang(zh)),.heti dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dfn:not(:lang(zh)),.heti dt:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dt:not(:lang(zh)),.heti em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti em:not(:lang(zh)){font-style:italic}.heti abbr[title],.heti del,.heti ins,.heti s,.heti u{margin-inline-start:1px;margin-inline-end:1px}.heti,.heti--sans{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--serif{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic h1,.heti--classic h2,.heti--classic h3,.heti--classic h4,.heti--classic h5,.heti--classic h6{font-family:"Times New Roman",times,"Heti Kai Black",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-weight:800}.heti--classic blockquote,.heti--classic cite,.heti--classic q{font-family:"Times New Roman",times,"Heti Kai",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic figcaption,.heti--classic caption,.heti--classic th{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--hei{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--song{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--kai{font-family:"Times New Roman",times,"Heti Kai",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--columns-1,.heti--columns-2,.heti--columns-3,.heti--columns-4,.heti--columns-16em,.heti--columns-20em,.heti--columns-24em,.heti--columns-28em,.heti--columns-32em,.heti--columns-36em,.heti--columns-40em,.heti--columns-44em,.heti--columns-48em,.heti comma{max-width:none;column-gap:2em}.heti--columns-1 p,.heti--columns-2 p,.heti--columns-3 p,.heti--columns-4 p,.heti--columns-16em p,.heti--columns-20em p,.heti--columns-24em p,.heti--columns-28em p,.heti--columns-32em p,.heti--columns-36em p,.heti--columns-40em p,.heti--columns-44em p,.heti--columns-48em p,.heti comma p{margin-block-start:6px;margin-block-end:12px;text-indent:2em}.heti--columns-1{column-count:1}.heti--columns-2{column-count:2}.heti--columns-3{column-count:3}.heti--columns-4{column-count:4}.heti--columns-16em{column-width:16em}.heti--columns-20em{column-width:20em}.heti--columns-24em{column-width:24em}.heti--columns-28em{column-width:28em}.heti--columns-32em{column-width:32em}.heti--columns-36em{column-width:36em}.heti--columns-40em{column-width:40em}.heti--columns-44em{column-width:44em}.heti--columns-48em{column-width:48em}.heti--vertical{max-width:none;max-height:42em;writing-mode:vertical-rl;letter-spacing:.125em}.heti--vertical h1,.heti--vertical h2,.heti--vertical h3,.heti--vertical h4,.heti--vertical h5,.heti--vertical h6{text-align:start}.heti--vertical q{quotes:"「" "」" "『" "』"}.heti--ancient,.heti--poetry{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--ancient h1,.heti--ancient h2,.heti--ancient h3,.heti--ancient h4,.heti--ancient h5,.heti--ancient h6,.heti--poetry h1,.heti--poetry h2,.heti--poetry h3,.heti--poetry h4,.heti--poetry h5,.heti--poetry h6{font-family:"Times New Roman",times,"Heti Kai Black",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-weight:800;text-align:center}.heti--ancient h1 .heti-meta,.heti--ancient h2 .heti-meta,.heti--ancient h3 .heti-meta,.heti--ancient h4 .heti-meta,.heti--ancient h5 .heti-meta,.heti--ancient h6 .heti-meta,.heti--poetry h1 .heti-meta,.heti--poetry h2 .heti-meta,.heti--poetry h3 .heti-meta,.heti--poetry h4 .heti-meta,.heti--poetry h5 .heti-meta,.heti--poetry h6 .heti-meta{font-weight:400}@media screen and (min-width: 640px){.heti--ancient h1 .heti-meta,.heti--ancient h2 .heti-meta,.heti--ancient h3 .heti-meta,.heti--ancient h4 .heti-meta,.heti--ancient h5 .heti-meta,.heti--ancient h6 .heti-meta,.heti--poetry h1 .heti-meta,.heti--poetry h2 .heti-meta,.heti--poetry h3 .heti-meta,.heti--poetry h4 .heti-meta,.heti--poetry h5 .heti-meta,.heti--poetry h6 .heti-meta{position:absolute;line-height:inherit;text-indent:0;display:inline;margin-block-start:4px;margin-inline-start:8px}}.heti--ancient .heti-meta,.heti--poetry .heti-meta{line-height:24px;text-align:center;text-indent:0}.heti--ancient p{text-indent:2em}.heti--poetry p{text-align:center;text-indent:0}.heti--annotation p{margin-block-start:0;margin-block-end:0;line-height:2.25;text-indent:2em}.heti--annotation em{-webkit-text-emphasis:filled circle;-webkit-text-emphasis-position:under;text-emphasis:filled circle;text-emphasis-position:under right;font-weight:400}.heti--annotation em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti--annotation em:not(:lang(zh)){-webkit-text-emphasis:none;text-emphasis:none}.heti--annotation .heti-meta{margin-block-start:12px;margin-block-end:24px}.heti .heti-meta{display:block;text-indent:0}.heti .heti-verse{text-align:center;text-indent:0}.heti .heti-large{font-size:18px;line-height:24px}.heti .heti-x-large{font-size:20px;line-height:30px;letter-spacing:.05em}.heti .heti-small{font-size:14px;line-height:24px}.heti .heti-x-small{font-size:12px;line-height:18px}.heti .heti-list-latin{list-style-type:upper-latin}.heti .heti-list-latin ol{list-style-type:lower-roman}.heti .heti-list-latin ol ol{list-style-type:lower-latin}.heti .heti-list-han{list-style-type:cjk-ideographic}.heti .heti-list-han ol{list-style-type:decimal}.heti .heti-list-han ol ol{list-style-type:decimal-leading-zero}.heti .heti-fn{margin-block-start:59px;border-block-start:1px solid;border-block-start-color:#ccc;font-size:14px;font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";line-height:24px}@media(prefers-color-scheme: dark){.heti .heti-fn{border-block-start-color:#404040}}.heti .heti-fn ol{margin-block-start:12px;margin-block-end:0}.heti .heti-fn li:target{background-color:#dbedff}@media(prefers-color-scheme: dark){.heti .heti-fn li:target{background-color:#3a6188}}.heti .heti-hang{position:absolute;line-height:inherit;text-indent:0}.heti .heti-em{-webkit-text-emphasis:filled circle;-webkit-text-emphasis-position:under;text-emphasis:filled circle;text-emphasis-position:under right}.heti .heti-em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti .heti-em:not(:lang(zh)){-webkit-text-emphasis:none;text-emphasis:none}.heti .heti-ruby--inline{display:inline-flex;flex-direction:column-reverse;height:1.5em;vertical-align:top}.heti .heti-ruby--inline rt{display:inline;margin-bottom:-0.25em;line-height:1;text-align:center}.heti heti-spacing{display:inline}.heti heti-spacing+sup,.heti heti-spacing+sub{margin-inline-start:0}.heti .heti-spacing-start{margin-inline-end:.25em}.heti .heti-spacing-end{margin-inline-start:.25em}.heti heti-adjacent{display:inline;text-spacing-trim:space-all;unicode-bidi:isolate}.heti .heti-adjacent-half{margin-inline-end:-0.5em}.heti .heti-adjacent-quarter{margin-inline-end:-0.25em}
+
+:root{
+ --paper:#fff;--sub:#f8f9f8;--ink:#192b2b;--text:#31403e;--muted:#65716f;
+ --teal:#076f63;--wash:#eff7f4;--step:#9bc5b9;--dim:#e6f1ed;--line:#e0e7e4;--rule:#cddbd6;
+ --code:#f1f4f3;--tablehead:#f2f6f5;--amber:#986222;--red:#a04134;--hot:#fff8ef;--rose:#fcf4f2;
+ --bar:62px;--side:clamp(255px,21.7vw,316px);--size:17px;
+ --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Heti Hei",sans-serif;
+ --song:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Heti Song",serif;
+ color-scheme:light;scroll-padding-top:calc(var(--bar) + 32px);-webkit-text-size-adjust:100%;
+}
+:root[data-theme=paper]{--paper:#faf4e6;--sub:#f5efdf;--ink:#302d21;--text:#483f30;--muted:#766e5c;--teal:#526649;--wash:#eff0dd;--step:#adba98;--dim:#e5e8d2;--line:#e6ddcb;--rule:#d5cbb5;--code:#f0e9d8;--tablehead:#f2eddd;--hot:#f8ead4;--rose:#f8e9dc}
+:root[data-theme=dark]{color-scheme:dark;--paper:#18201f;--sub:#151c1b;--ink:#eff4f2;--text:#d4dcda;--muted:#a0b2af;--teal:#79d0b8;--wash:#1f312e;--step:#466d63;--dim:#243e39;--line:#2f403c;--rule:#445750;--code:#293532;--tablehead:#23312e;--hot:#362e23;--rose:#362725;--amber:#f0bb72;--red:#f49682}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{border:none;background:transparent;padding:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:inherit;border-radius:7px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),button[aria-expanded=true]:not(#toggle,.expand){background:var(--dim);color:var(--teal)}
+button,a{transition:background-color .16s,color .16s}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+::selection{background:var(--step);color:var(--ink)}
+.icon{display:block;flex-shrink:0}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.top{position:fixed;inset:0 0 auto;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);height:var(--bar)}
+.toolbar,.left,.tools,.brand{display:flex;align-items:center}
+.toolbar{height:100%;justify-content:space-between;padding-inline:clamp(17px,2vw,40px);gap:14px}
+.left{gap:17px;min-width:0}.tools{gap:5px}
+.toolbar button{width:36px;height:36px}
+#toggle{margin-left:-8px}
+.brand{gap:9px;color:var(--ink);font:700 22px/1 Georgia,serif;letter-spacing:-.8px}
+.brand svg{color:var(--teal);stroke-width:2.1}
+.docname{font-size:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted)}
+.crumb{color:var(--rule);font-weight:500}
+.divider{width:1px;height:18px;background:var(--line);flex:none}
+.tools .divider{margin-inline:10px 7px}
+#percentage{color:var(--teal);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.aa{font:500 21px/1 Georgia,serif;letter-spacing:-1px}
+#theme svg,#focus svg+svg,.zen #focus svg:first-child{display:none}
+[data-theme=plain] #theme svg:first-child,[data-theme=paper] #theme svg:nth-child(2),[data-theme=dark] #theme svg:last-child,.zen #focus svg+svg{display:block}
+.progress{position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none}
+.progress div{height:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform 80ms linear}
+.popup{position:absolute;right:22px;top:calc(100% + 8px);border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px;box-shadow:0 10px 32px #102d2417;animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px;font-size:14px}
+.switch{display:flex;align-items:center;background:var(--sub);border:1px solid var(--line);padding:3px;border-radius:8px;width:146px}
+.switch>button,.switch output{height:32px;flex:1;text-align:center;line-height:32px}
+.switch button[aria-pressed=true]{background:var(--dim);color:var(--teal);font-weight:600}
+.switch [data-font=serif]{font:600 15px var(--song)}
+#themebox button{display:flex;justify-content:flex-start;font-size:14px;gap:10px;padding:10px 12px;width:146px}
+#themebox i{width:19px;height:19px;border:1px solid #9996;border-radius:50%;background:#fff}
+#themebox [data-theme=paper] i{background:#f4ebd3}#themebox [data-theme=dark] i{background:#18201f}
+#themebox svg{visibility:hidden;margin-left:auto;color:var(--teal)}
+#themebox [aria-pressed=true] svg{visibility:visible}
+#rail{position:fixed;inset:var(--bar) auto 0 0;width:var(--side);z-index:8;background:var(--sub);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0 clamp(14px,1.4vw,22px);transition:transform .2s ease,visibility .2s}
+.railhead,.railfoot{display:flex;align-items:center;justify-content:space-between}
+.railhead{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.06em;padding:25px 7px 15px 10px}
+.railhead button{width:28px;height:28px;color:var(--muted)}
+nav{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding:3px 0 22px;flex:1;font-size:14px}
+nav a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;line-height:1.6;border-radius:6px}
+.toplink{align-items:center;font-weight:500;gap:10px}
+nav a:hover,.railfoot a:hover,.railfoot button:hover,footer a:hover,.brand:hover{color:var(--teal)}
+nav a[aria-current],.parent:has(a[aria-current]){background:var(--dim);color:var(--teal);font-weight:600}
+.chapter{margin-top:10px}
+.parent{display:flex;align-items:flex-start;color:var(--ink);border-radius:6px}
+.parent a{flex:1;font-weight:550;padding-right:0}
+.digit{font:500 12px/1.5 ui-monospace,Menlo,monospace;color:var(--teal);min-width:16px}
+.expand{width:28px;height:28px;margin:6px 3px 0 0;flex:none;color:var(--muted)}
+.expand svg{transition:transform .18s}
+.expand[aria-expanded=false] svg{transform:rotate(-90deg)}
+.sub{border-left:1px solid var(--rule);margin:2px 0 6px 17px;padding:0 0 0 8px}
+.sub a{font-size:13px;color:var(--muted);line-height:1.64;padding:6px 8px 6px 10px}
+.sub a[aria-current]{color:var(--teal)}
+.railfoot{padding:19px 10px calc(21px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.railfoot a,.railfoot button,footer a{display:inline-flex;gap:7px;align-items:center}
+main{margin-left:var(--side);padding:calc(var(--bar) + 42px) clamp(36px,6.1vw,120px) 0}
+.fold #rail,.zen #rail{transform:translateX(-100%);visibility:hidden}
+.fold main,.zen main{margin-left:0}
+.heti{max-width:920px;margin:auto;font-family:var(--sans);font-size:var(--size);line-height:1.97;letter-spacing:.014em;hyphens:none;-webkit-font-smoothing:antialiased}
+[data-font=serif] .heti{font-family:var(--song);letter-spacing:.026em}
+.heti :is(h1,h2,h3){color:var(--ink);letter-spacing:0;outline:none}
+.heti h1{margin:0 0 28px;min-height:153px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;line-height:1.25;font-family:var(--song);isolation:isolate}
+.title-line{display:flex;align-items:baseline;gap:4px;line-height:1.06}
+.name{font:700 clamp(52px,4.4vw,70px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.053em}
+.alias{font:400 20px var(--sans);letter-spacing:.012em;color:var(--muted)}
+.subject{font-weight:900;letter-spacing:.032em;font-size:clamp(29px,2.58vw,39px)}
+.plate{position:absolute;inset:50% 0 auto auto;transform:translateY(-50%);width:31%;max-height:180px;color:var(--teal);z-index:-1}
+.heti strong{color:var(--ink);font-weight:600}
+.heti em{color:var(--text);font-weight:500;font-family:var(--song)}
+.heti p{margin:0 0 1.1em;text-align:start}
+.heti :is(p,ul,ol,h2,h3){max-width:46em}
+.heti :is(h2,h3){text-wrap:pretty}
+.heti h2{margin:0 0 22px;font:800 1.65em/1.5 var(--song);letter-spacing:.016em}
+.ordinal{color:var(--teal)}
+.heti h3{font-size:1.21em;line-height:1.65;margin:2em 0 .82em;font-weight:600}
+.heti hr{width:100%;background:var(--line);margin:3.1em 0 2.7em}
+.heti .IMPORTANT+hr{display:none}
+.heti .IMPORTANT+hr+h2{margin-top:1.58em}
+.heti ul,.heti ol{padding-left:1.38em;margin:1em 0 1.35em}
+.heti li{padding-left:.25em;margin-bottom:.88em;text-align:start}
+.heti li::marker{color:var(--teal);font-weight:600}
+.heti li li{font-size:.97em;margin-top:.65em}
+.heti li p{margin:0}
+.heti code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:0;font-size:.83em;color:var(--text);background:var(--code);padding:.1em .26em;border-radius:4px;margin:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:anywhere}
+.heti strong code,.heti code.value{color:inherit}
+.heti strong code.value{color:var(--teal);background:none;letter-spacing:-.02em;font-size:1em;font-family:var(--sans);padding:0;white-space:normal}
+.heti a,.heti a:hover{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--step);text-underline-offset:.24em;border:0;padding-bottom:0;overflow-wrap:anywhere}
+.heti a:hover{text-decoration-color:var(--teal)}
+.heti p.sources{color:var(--muted);font-size:.86em;max-width:none;line-height:2}
+.heti .notice{--accent:var(--teal);--tint:var(--wash);padding:1.24em 1.6em 1.38em;margin:1.65em 0;border-radius:0 8px 8px 0;background:var(--tint);border-left:3px solid var(--accent)}
+.heti .IMPORTANT{margin-top:0}
+.heti .WARNING{--accent:var(--amber);--tint:var(--hot)}
+.heti .CAUTION{--accent:var(--red);--tint:var(--rose)}
+.notice .noticehead{display:block;color:var(--accent);line-height:1.55;font-size:1.08em;margin:0 0 .58em}
+.noticehead .sig{display:inline-block;vertical-align:-.19em;padding-right:.48em}
+.notice .noticehead strong,.notice li::marker{color:var(--accent)}
+.heti .notice :is(p,ol){max-width:none;margin:0}
+.heti .notice li:last-child{margin-bottom:0}
+.heti .notice code{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tablewrap{max-width:100%;overflow-x:auto;margin:1em 0 1.65em;border:1px solid var(--line);border-radius:8px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.heti table{width:100%;margin:0;border:none;font:400 max(14px,calc(var(--size) - 1.5px))/1.8 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.005em;word-break:normal;overflow-wrap:anywhere}
+.heti th,.heti td{vertical-align:top;padding:1em 1.13em;border:0;border-bottom:1px solid var(--line)}
+.heti td+td,.heti th+th{border-left:1px solid var(--line)}
+.heti th{background:var(--tablehead);font-weight:600;color:var(--ink);vertical-align:middle;padding-block:.78em;line-height:1.6;font-size:.94em}
+.heti tbody tr:last-child td{border-bottom:0}
+.heti tbody tr:hover{background:color-mix(in srgb,var(--wash) 60%,transparent)}
+.hypotheses th:first-child{width:24%}.hypotheses th:nth-child(2){width:20%}
+.hypotheses td:nth-child(-n+2)>strong:first-child{color:var(--teal)}
+.numbers table{min-width:51em;font-size:max(13px,calc(var(--size) - 2.5px))}
+.numbers :is(th,td){padding:.86em .85em;vertical-align:middle}
+.numbers th:nth-child(1){width:32%}.numbers th:nth-child(2){width:10%}.numbers th:nth-child(3){width:17%}.numbers th:nth-child(4){width:12%}.numbers th:nth-child(5){width:16%}
+.numbers tbody tr:last-child{background:var(--wash)}
+.numbers td:not(:first-child) strong{color:var(--teal)}
+.heti .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.85em 0;text-align:left;gap:2em;padding:1.4em 0;border-block:1px solid var(--rule);font:400 .92em/1.8 var(--sans)}
+.step{position:relative}
+.step time{display:block;color:var(--teal);font:600 .96em/1.5 ui-monospace,Menlo,monospace}
+.step .phase{display:block;font-weight:600;font-size:1.12em;color:var(--ink);margin:.37em 0 .35em}
+.step .sep{position:absolute;clip-path:inset(50%)}
+.step svg{position:absolute;right:-1.45em;top:2px;color:var(--teal)}
+footer{display:flex;justify-content:center;max-width:920px;margin:64px auto 0;border-top:1px solid var(--line);padding:34px 0 70px;font-size:14px;color:var(--muted)}
+#backTop{position:fixed;bottom:25px;right:18px;border-radius:50%;background:var(--paper);border:1px solid var(--line);width:38px;height:38px;color:var(--teal);box-shadow:0 2px 10px #102d2414}
+@media(max-width:1150px){main{padding-inline:4.4vw}.heti h1{min-height:130px}.subject{font-size:clamp(25px,2.6vw,30px)}.heti td{padding:.86em}.heti th{padding:.72em .85em}}
+@media(max-width:980px){
+ :root{--side:min(330px,86vw);--bar:56px}
+ #rail{transform:translateX(-100%);visibility:hidden}
+ .drawer #rail{transform:none;visibility:visible}
+ #scrim{position:fixed;z-index:7;inset:var(--bar) 0 0;background:#13262148}
+ .drawer body{overflow:hidden}
+ main{margin-left:0;padding:calc(var(--bar) + 30px) 6vw 0}
+ .docname,.crumb{display:none}
+ .heti h1{margin-bottom:24px}
+ .heti h2{font-size:1.48em}
+ .subject{font-size:clamp(24px,3.45vw,31px)}
+ #backTop{bottom:12px;right:10px}
+}
+@media(max-width:740px){
+ .heti .notice{padding:1.06em 1.1em 1.18em}
+ .heti{line-height:1.89;font-size:calc(var(--size) - 1px)}
+ .heti h1{min-height:104px;gap:9px}
+ .name{font-size:43px}.alias{font-size:16px}
+ .heti h2{font-size:1.38em;margin:0 0 .8em}.heti h3{font-size:1.14em}
+ .heti hr{margin-block:2.4em}
+ .heti .timeline{display:block;padding:1.2em 0}.step{padding-left:1.15em;border-left:2px solid var(--step)}.step+.step{margin-top:2.25em}
+ .step svg{top:auto;bottom:-1.73em;left:1em;transform:rotate(90deg)}
+ .hypotheses{border:0;border-radius:0}
+ .hypotheses :is(table,tbody,tr,td){display:block;width:100%;border:0}
+ .hypotheses thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .hypotheses tr{padding:1em 0;border-top:1px solid var(--rule)}
+ .hypotheses tr:last-child{border-bottom:1px solid var(--rule)}
+ .hypotheses td{padding:0}
+ .hypotheses td+td{margin-top:.88em}
+ .hypotheses td::before{content:attr(data-heading);display:block;font-size:.87em;color:var(--muted);font-weight:550;margin-bottom:.2em}
+ .numbers th:first-child,.numbers td:first-child{width:10em;position:sticky;left:0;box-shadow:1px 0 var(--line)}
+ .numbers td:first-child{background:var(--paper)}.numbers tr:last-child td:first-child{background:var(--wash)}
+ .heti ul,.heti ol{padding-left:1.2em}.heti li{padding-left:.04em}
+}
+@media(max-width:600px){
+ :root{--bar:54px}
+ .left{gap:9px}.brand{font-size:20px}.brand svg{display:none}
+ .tools{gap:1px}.tools .divider{margin:0 5px}
+ .toolbar{padding:0 12px 0 17px}
+ .popup{right:12px}
+ .heti h1{gap:8px;margin:0 0 23px;min-height:0}
+ .title-line{display:block;line-height:1}
+ .name{font-size:clamp(38px,10.8vw,49px);display:block}
+ .alias{font-size:14px;margin-left:-.46em;display:block;margin-top:5px}
+ .plate{top:-7px;transform:none;width:clamp(121px,37vw,168px);right:-7px}
+ .subject{font-size:clamp(19px,5.7vw,28px);letter-spacing:.018em;margin-top:6px}
+ main{padding:calc(var(--bar) + 26px) 5.3vw 0}
+ .heti .notice{padding:.94em 1em 1.03em}
+ .notice .noticehead{font-size:1.035em}
+ .heti .IMPORTANT+hr+h2{margin-top:1.65em}
+ .heti h2{font-size:1.29em}
+ .heti .tablewrap{margin-top:0}
+ .heti code{margin-inline:.035em}
+ .heti .hypotheses table{font-size:calc(var(--size) - 1px)}
+ .heti .numbers table{font-size:max(13px,calc(var(--size) - 3px))}
+ #backTop{opacity:.84}
+}
+@media(max-width:355px){#focus{display:none}.tools .divider{margin:0 2px}.notice .noticehead{font-size:1em}.noticehead .sig{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:18mm 16mm}
+ :root{--bar:0px;--paper:white!important;--ink:#172521!important;--text:#202622!important;--muted:#555!important;--teal:#005748!important;--line:#cbd7d2!important;--wash:#eff7f4!important;--sub:#fff!important;--code:#f1f3f2!important;--tablehead:#edf2f0!important;--hot:#fff8ef!important;--rose:#fcf4f2!important;--red:#943231!important;--amber:#805414!important;--size:10.5pt!important;color-scheme:light}
+ #rail,.top,#scrim,footer,#backTop{display:none!important}
+ main{margin:0;padding:0}
+ .drawer body{overflow:visible}
+ .heti{font-size:10.5pt;line-height:1.78;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .heti h1{min-height:111px}.name{font-size:38px}.subject{font-size:25px}.heti h2{font-size:16pt}
+ h1,h2,h3,hr{break-after:avoid-page}
+ tr,.notice,figure{break-inside:avoid-page}
+ .heti .tablewrap{overflow:visible}
+ .heti table,.heti .numbers table{min-width:0;font-size:9pt}
+ .heti tr :is(td,th){padding:.56em .67em}
+ .heti .numbers th:nth-child(1){width:29%}
+ .heti .numbers th:nth-child(3){width:18%}
+ .heti .numbers th:nth-child(5){width:17%}
+ .heti :is(ul,ol,p){max-width:none}
+}
+.zen .heti,.zen footer{max-width:44em}
+.zen :is(.docname,.brand,.crumb,.left .divider){display:none}
+.zen .top:not(:hover,:focus-within){background:var(--paper);border-color:transparent}
+.zen .toolbar{opacity:.15;transition:opacity .2s}.zen .top:is(:hover,:focus-within) .toolbar{opacity:1}
+@media (hover:none){.zen .toolbar{opacity:.55}}
+.numbers .field{display:block;white-space:nowrap;font-size:.91em;letter-spacing:-.01em;color:var(--muted)}
+.numbers .field code{padding:0;background:none;margin:0;color:inherit;font-size:.84em}
+.numbers th:first-child{width:29%}
+.numbers th:nth-child(3){width:18%}
+.numbers th:nth-child(5){width:17%}
+.numbers th{padding-inline:.7em}
+@media (max-width:740px){
+ .numbers table{min-width:48em}
+ .numbers th:first-child,.numbers td:first-child{width:min(10em,36vw)}
+ .numbers th:nth-child(3){width:9.2em}
+ .numbers th:nth-child(5){width:8.2em}
+ .numbers th:nth-child(6){width:7.2em}
+ .numbers th:nth-child(4){width:6.3em}
+ .numbers th:nth-child(2){width:5.2em}
+}
+@media (min-width:430px) and (max-width:600px){.plate{top:-14px}}
+@media screen and (max-width:740px){
+ .heti .hypotheses{overflow:visible}
+ .heti .hypotheses td+td{border:0}
+ .heti .hypotheses td code:not(.value){padding-inline:0;margin:0}
+}
+@media screen and (max-width:355px){.heti h2{font-size:1.15em}.heti h2 .ordinal{letter-spacing:-.12em}}
+.heti h1:not(.cover){min-height:auto;display:block;font-size:1.7em;margin:2em 0 1em}
+.heti h1.cover .single-title{font-size:clamp(31px,3.2vw,46px);font-weight:800;line-height:1.35;max-width:68%;text-wrap:pretty;overflow-wrap:anywhere}
+.heti h1.cover.long .single-title{font-size:clamp(26px,2.4vw,35px)}
+.heti :is(h4,h5,h6){line-height:1.6;font-size:1.06em}
+nav a{overflow-wrap:anywhere}
+nav a>span:last-child{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.sub a{padding-left:calc(10px + var(--depth,0)*.7em);display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-block:0;margin-block:10px}
+.sub a[aria-current]{box-shadow:0 0 0 3px var(--dim)}
+.heti :is(img,video){max-width:100%;height:auto;vertical-align:middle;border-radius:5px}
+.heti p>img:only-child{display:block;margin:1.5em auto}
+.heti pre{background:var(--sub);border:1px solid var(--line);max-width:100%;border-radius:8px;line-height:1.62;margin:1em 0 1.6em;overflow:auto}
+.heti pre code{font-size:.87em;letter-spacing:0;white-space:pre;background:none;word-break:normal}
+.heti blockquote:not(.notice){margin:1.3em 0;border-left:3px solid var(--step);background:var(--sub);padding:.85em 1.1em}
+.heti blockquote>:last-child{margin-bottom:0}
+.heti .notice .noticehead.inline{display:inline}
+.heti .task{list-style:none}
+.heti .task input{margin-left:-1.35em;margin-right:.32em;accent-color:var(--teal)}
+.heti .simple table{table-layout:auto;min-width:min(100%,24em)}
+.heti .simple table:not(.hypotheses table){min-width:min(168em,calc(var(--columns,2)*7em))}
+.heti .simple th{width:auto;min-width:4.8em}
+.heti .simple td{min-width:4.8em}
+.heti figure.timeline{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+.heti figure.vertical{display:block}
+.vertical .step+.step{margin-top:2.3em}.vertical .step svg{top:auto;bottom:-1.73em;left:1em;transform:rotate(90deg)}
+.heti .picture-link{font-size:.9em;overflow-wrap:anywhere}
+#intro:focus{outline:none}
+@media(max-width:740px){
+ .heti .hypotheses td{text-align:left!important}
+ .heti h1.cover .single-title{font-size:clamp(24px,4.9vw,31px);max-width:65%}
+ .heti h1.cover.long .single-title{font-size:clamp(22px,4.7vw,30px)}
+ .heti h1.cover:has(.single-title){min-height:21vw}
+ .heti h1.cover .single-title+.plate{top:50%;transform:translateY(-50%);width:34%}
+ .heti .title-line:has(.alias){max-width:62%}
+ .heti .title-line .name{overflow-wrap:anywhere}
+}
+</style>
+<script>
+const hosted=false;const initial={};const notify=()=>{};
+const root=document.documentElement,pref='moye:clip-2cc70b6740ba1789080ffc7d:';
+function get(k,f){if(hosted)return initial[k]||f;try{return localStorage.getItem(pref+k)||f}catch{return f}}
+function save(k,v){if(hosted){notify('setting',{k,v});return}try{localStorage.setItem(pref+k,v)}catch{}}
+root.dataset.theme=get('theme','plain');root.dataset.font=get('font','sans');root.style.setProperty('--size',get('size',17)+'px');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+</script></head><body>
+<header class="top"><div class="toolbar">
+<div class="left">
+<button id="toggle" aria-label="切换目录" title="切换目录" aria-controls="rail" aria-expanded="true"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+<span class="divider"></span>
+<a href="#intro" class="brand" title="回到开头"><svg width="21" height="21" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg><span>墨页</span></a>
+<span class="crumb">/</span><span class="docname">粘贴的内容</span></div>
+<div class="tools"><span id="percentage" aria-label="阅读进度">0%</span><span class="divider"></span>
+<button id="type" aria-label="字体与字号" title="字体与字号" aria-controls="fontbox" aria-expanded="false"><span class="aa">Aa</span></button>
+<button id="theme" aria-label="阅读配色" title="阅读配色" aria-controls="themebox" aria-expanded="false"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg><svg width="19" height="19" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+<button id="focus" aria-label="专注阅读" title="专注阅读" aria-pressed="false"><svg width="18" height="18" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg width="18" height="18" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div></div>
+<div class="progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+<div class="popup" id="fontbox" hidden>
+<div class="row"><label>字号</label><div class="switch adjust"><button id="smaller" aria-label="减小字号" title="减小字号" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="px"></output><button id="larger" aria-label="增大字号" title="增大字号" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div></div>
+<div class="row"><label>字体</label><div class="switch"><button data-font="sans">黑体</button><button data-font="serif">宋体</button></div></div></div>
+<div class="popup" id="themebox" hidden>
+<button data-theme="plain"><i></i>白色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button data-theme="paper"><i></i>米色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button data-theme="dark"><i></i>深色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div></header>
+<div id="scrim" hidden></div><aside id="rail" aria-label="文档导航"><div class="railhead">文档目录<button id="hide" aria-label="收起目录" title="收起目录" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></button></div>
+<nav aria-label="文档目录"><a href="#intro" class="toplink" aria-current="location"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span>文档开头</span></a><div class="chapter"><div class="parent"><a href="#part-1" title="一、 为什么“方便海外华人看抖音超点”撑不起一个独立平台？"><span class="digit">01</span><span>为什么“方便海外华人看抖音超点”撑不起一个独立平台？</span></a><button class="expand" aria-controls="sub0" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub0"><a href="#part-2" title="1. 因果倒置：ReelFork 起盘靠的不是“同版超点”，超点只是老用户“沉没余额”的泄洪口" style="--depth:0">因果倒置：ReelFork 起盘靠的不是“同版超点”，超点只是老用户“沉没余额”的泄洪口</a><a href="#part-3" title="2. 真实海外华人盘子（TAM）极小，且被“7–24 天免费窗口”迅速吃掉" style="--depth:0">真实海外华人盘子（TAM）极小，且被“7–24 天免费窗口”迅速吃掉</a><a href="#part-4" title="3. 获客断路：抖音严禁外链导流，纯超点不具备“翻山越岭找资源”的驱动力" style="--depth:0">获客断路：抖音严禁外链导流，纯超点不具备“翻山越岭找资源”的驱动力</a><a href="#part-5" title="4. 工具型竞品已用“免下载 H5 链接 + 90% 分成”把路堵死" style="--depth:0">工具型竞品已用“免下载 H5 链接 + 90% 分成”把路堵死</a><a href="#part-6" title="5. 版权排他隐患与大厂补丁风险" style="--depth:0">版权排他隐患与大厂补丁风险</a></div></div><div class="chapter"><div class="parent"><a href="#part-7" title="二、 既然如此，正确的“破局起盘手段”应该怎么改？"><span class="digit">02</span><span>既然如此，正确的“破局起盘手段”应该怎么改？</span></a></div></div></nav>
+<div class="railfoot"><a href="data:text/markdown;charset=utf-8;base64,QW5hbHl6ZWQg6LW355uY6Lev5b6E5Lqk5Y+J5aSN5qC4Lm1kOkwxLTc4ClJhbiBsaXN0IGZpbGVzIGluIFJlZWxGb3JrIGNyb3NzLWNoZWNrIHJlc2VhcmNoIGRpcmVjdG9yeQpSYW4gbGlzdCByZWxhdGVkIGxvY2FsIHJlc2VhcmNoIGZpbGVzIG9uIG92ZXJzZWFzIFN1cGVyLVZPRApBbmFseXplZCDnq5nlhoXliafpobXlhbPplK7or4TorrrkuI7lm57lpI0uY3N2OkwxLTEyMApBbmFseXplZCDmtbflpJbotoXngrnliIblj5HosIPnoJQubWQ6TDEtMjAxCkFuYWx5emVkIOWwj+e6ouS5pua1t+Wklui2heeCuei/veafpS5tZDpMMS0yMgpBbmFseXplZCDnq5nlhoXliafpobXlhbPplK7or4TorrrkuI7lm57lpI0uY3N2OkwxMjEtMTgzClJhbiBjaGVjayBsYXRlc3QgZmlsZXMgaW4g6K+B5o2uIGRpcmVjdG9yeQpBbmFseXplZCBpT1PliIbljLror4TliIblv6vnhadfMjAyNjEyMjIuY3N2OkwxLTE5CkFuYWx5emVkIOa1gemHj+WcsOWfn+ihpeWFhS5tZDpMMS0xNAoKKirnm7TmjqXnu5nnu5PorrrvvJrlpoLmnpzmiorigJzlgZrkuKrlubPlj7DvvIzkuJPpl6jmnI3liqHmtbflpJbljY7kurrnnIvkuK3mlofmipbpn7PlkIzniYjotoXngrnigJ3kvZzkuLrni6znq4vliJvkuJrpobnnm67nmoTkuLvllYbkuJrmqKHlvI/vvIzov5nmmK/kuIDkuKrpnZ7luLjlhbjlnovnmoTjgJDkvKrotbfnm5jliIflj6PvvIjpmbfpmLHvvInjgJHigJTigJTlnZrlhrPkuI3lu7rorq7mjInov5nkuKrlrprkvY3lu7rlubPlj7DvvJvkvYblpoLmnpzkvaDmiorlroPpmY3nu7TmiJDjgJDmlbLpl6jnoJbvvIhCRCDpkqnlrZDvvInjgJHvvIznlKjmnaXnrb7kuIvov5nmibnpobbnuqcgQUkg5ryr5Ymn5L2c6ICF5Y675YGa4oCc5aSa6K+t56eN55yf5Ye65rW35Y+R6KGM4oCd77yM5a6D5Y+I5piv5LiA5Liq5p6B5L2z55qE5Ya35ZCv5Yqo5oqT5omL44CCKioKCuaIkeaKiuaCqOaPkOWIsOeahCBb6LW355uY6Lev5b6E5Lqk5Y+J5aSN5qC4Lm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsvUmVlbEZvcmvnoJTnqbYv5bCP57qi5Lmm5Lqk5Y+J5aSN5qC4L+i1t+ebmOi3r+W+hOS6pOWPieWkjeaguC5tZCnvvIzku6Xlj4rlkIznm67lvZXkuIvnmoQgW+ermeWGheWJp+mhteWFs+mUruivhOiuuuS4juWbnuWkjS5jc3ZdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9kaW5nMS9SZWVsRm9ya18yMDI2MTIyMy/ooaXlhYXor4Hmja4v56uZ5YaF5Ymn6aG15YWz6ZSu6K+E6K665LiO5Zue5aSNLmNzdinjgIFb5rW35aSW6LaF54K55YiG5Y+R6LCD56CULm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsvUmVlbEZvcmvnoJTnqbYv5rW35aSW6LaF54K55YiG5Y+RX1Jlc2VhcmNoXzIwMjYxMjIzL+a1t+Wklui2heeCueWIhuWPkeiwg+eglC5tZCkg5ZKMIFtpT1PliIbljLror4TliIblv6vnhadfMjAyNjEyMjIuY3N2XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsvUmVlbEZvcmvnoJTnqbYv6K+B5o2uL2lPU+WIhuWMuuivhOWIhuW/q+eFp18yMDI2MTIyMi5jc3YpIOWFqOmDqOS6pOWPieWvuei0puWQju+8jOWPkeeOsOS6hiAqKjUg5Liq6Laz5Lul6K+B5Lyq4oCc57qv5rW35aSW5Y2O5Lq65ZCM54mI6LaF54K55bmz5Y+w4oCd55qE56Gs5LykKirvvJoKCi0tLQoKIyMjIOS4gOOAgSDkuLrku4DkuYjigJzmlrnkvr/mtbflpJbljY7kurrnnIvmipbpn7PotoXngrnigJ3mkpHkuI3otbfkuIDkuKrni6znq4vlubPlj7DvvJ8KCiMjIyMgMS4g5Zug5p6c5YCS572u77yaUmVlbEZvcmsg6LW355uY6Z2g55qE5LiN5piv4oCc5ZCM54mI6LaF54K54oCd77yM6LaF54K55Y+q5piv6ICB55So5oi34oCc5rKJ5rKh5L2Z6aKd4oCd55qE5rOE5rSq5Y+jCi0gKirml7bpl7Tnur/pk4Hor4EqKu+8iOingSBb6LW355uY6Lev5b6E5Lqk5Y+J5aSN5qC4Lm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsvUmVlbEZvcmvnoJTnqbYv5bCP57qi5Lmm5Lqk5Y+J5aSN5qC4L+i1t+ebmOi3r+W+hOS6pOWPieWkjeaguC5tZCNMNDgtTDY1Ke+8ie+8mjEwIOaciOWIneecn+ato+aKiueUqOaIt+aLiei/myBSZWVsRm9yayDlubborqnnlKjmiLflpKfpop3lhYXluIHnmoTvvIzmmK/ngavplIXjgIrotLTotLTjgIvov5nnsbvluKYgKirigJwxOCsg5beu5byC5YyW5rW35aSW55Wq5aSW4oCdKiog55qE5Ymn77yb5LqR5YCm6KGM77yIMTEg5pyIIDE4IOaXpe+8ieWSjOmjjuS4uOWtkO+8iDEyIOaciCA3IOaXpe+8iemDveaYr+WcqOW5s+WPsOW3suacieWtmOmHj+eUqOaIt+WSjOi1hOmHkeaxoOS5i+WQjuaJjei/m+WcuueahOOAggotICoq5LqR5YCm6KGM5pep5pyf5ZCM5qC35Y+R6L+H55Wq5aSWKirvvJrmiZLlvIAgW+ermeWGheWJp+mhteWFs+mUruivhOiuuuS4juWbnuWkjS5jc3ZdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9kaW5nMS9SZWVsRm9ya18yMDI2MTIyMy/ooaXlhYXor4Hmja4v56uZ5YaF5Ymn6aG15YWz6ZSu6K+E6K665LiO5Zue5aSNLmNzdiNMNzMtTDEyMCnvvIhgQjUyNWDjgIFgQjUzM2DjgIFgQjIwN2DjgIFgQjYxNGDvvInlj6/ku6XnnIvliLDvvIzkupHlgKbooYzlnKggMTEg5pyI5YW25a6e5Y2V54us5Y+R6L+H44CK5LqM6YOO5Y+r5rC05qKm5aKD44CL562JICoqMiDkuKrnlarlpJbop4bpopEqKu+8jDEyIOaciOS4reaXrOKAnOaJgOacieeahOeVquWklumDveiiq+err+S6huKAneS5i+WQju+8jOaJjeWPquWJqee6r+i2heeCueWJp+mbhuOAggotICoq5raI6LS55Yqo5Yqb6ZSZ6KeJKirvvJrpo47kuLjlrZDjgIrkuI7mlYzosIvmmKXjgIvor4TorrrljLrpq5jotZ7lrp7or53mmK8gKuKAnOS5i+WJjeWFheS6huWlveWkmuW4geacieWcsOaWueiKseS6huKAnSrvvIhgQzk3MWDvvInvvIzlkIzml7bkvLTmnInlpKfph4/lm73lhoXnlKjmiLflkJDmp70gKuKAnOi3n+i2heeCueS4gOagt+WViu+8jOeZveiKsemSseS6huKAnSrvvIhgQjUwNmDjgIFgQjU4MmDjgIFgQzIwMWDvvInjgIIqKuWmguaenOS9oOaWsOW7uuS4gOS4que6r+ato+inhOi2heeCueW5s+WPsO+8jOaXouayoeaciSAxOCsg54us5a6255Wq5aSW6ZKp5a2Q77yM5Lmf5rKh5pyJ55So5oi36LSm5oi36YeM6Iqx5LiN5a6M55qE5rKJ5rKh5L2Z6aKd77yM5Ya35ZCv5Yqo5LuY6LS56L2s5YyW546H5Lya5pat5bSW5LiL6LeM44CCKioKCiMjIyMgMi4g55yf5a6e5rW35aSW5Y2O5Lq655uY5a2Q77yIVEFN77yJ5p6B5bCP77yM5LiU6KKr4oCcN+KAkzI0IOWkqeWFjei0ueeql+WPo+KAnei/hemAn+WQg+aOiQotICoq5rW35aSW5Y2O5Lq655yf5a6e5L2T6YePKirvvJrnnIsgW2lPU+WIhuWMuuivhOWIhuW/q+eFp18yMDI2MTIyMi5jc3ZdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9yZWVsZm9yay9SZWVsRm9ya+eglOepti/or4Hmja4vaU9T5YiG5Yy66K+E5YiG5b+r54WnXzIwMjYxMjIyLmNzdinvvIxSZWVsRm9yayDlnKjlhajnkIMgMTgg5Liq5Zyw5Yy655qEIDE4OCDmnaHor4TliIbkuK3vvIwqKuS4reWbveWkp+mZhuWNoOS6hiAxNjYg5p2h77yIODguMyXvvIkqKu+8myoq5rW35aSWIDE3IOS4quWcsOWMuuWKoOi1t+adpeaAu+WFseWPquaciSAyMiDmnaHor4TliIYqKu+8iOWKoOaLv+WkpyBgMGDjgIHmvrPmtLIgYDBg44CB6Iux5Zu9IGAwYOOAgeaWsOWKoOWdoSBgMmDjgIHlpKfpqawgYDFg44CB5Y+w5rm+IGAxYOOAgemmmea4ryBgNGDjgIHnvo7lm70gYDdg44CB6LaK5Y2XIGA2YO+8ieOAggotICoq5omA6LCT4oCc55yL5LiN5LqG6LaF54K54oCd6YeM5re35p2C5LqG5aSn6YeP5Zu95YaF5pWF6Zqc5rWB6YePKirvvJror4TorrrljLrllorigJznnIvkuI3kuobotoXngrnigJ3nmoTkurrph4zvvIzlvojlpKfkuIDpg6jliIblhbblrp7mmK8qKuWbveWGheaKlumfs+esrOS4ieaWueefreWJp+Wwj+eoi+W6j++8iOWmguKAnOWkmuadpeeci+eCueKAne+8iemikee5geaVtOaUueS4i+aetioq77yIYEIyNTk6IOi2heeCueS4gOebtOWcqOaVtOaUuWDjgIFgQzYwMjog6LaF54K555u05o6l5rKh5LqGYO+8ieaIluWrjOaKlumfs+WNlembhuavlCBSZWVsRm9ya++8iDEwIOW4gSDiiYggwqUwLjcy77yJ6LS177yIYEM3NTE6IOaKluS4iuabtOS6huS5sOS4jei1t2DvvInnmoTlm73lhoXnlKjmiLfvvIzlubbpnZ7lhajmmK/mtbflpJbljY7kurrjgIIKLSAqKuWVhuWTgeWvv+WRveWPquacieWNgeWHoOWkqSoq77ya5ZCM54mI6LaF54K55Y2W55qE57qv57K55piv4oCc5oqi5YWI5pe26Ze05beu4oCd44CCW+a1t+Wklui2heeCueWIhuWPkeiwg+eglC5tZF0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL3JlZWxmb3JrL1JlZWxGb3Jr56CU56m2L+a1t+Wklui2heeCueWIhuWPkV9SZXNlYXJjaF8yMDI2MTIyMy/mtbflpJbotoXngrnliIblj5HosIPnoJQubWQjTDQzLUw1NSkg5qC45a6e77yM44CK5aaE5oO55pil5rex44CLMTEg5pyIIDE4IOaXpeWImuWcqOermeWkluS4iui2heeCue+8jCoqMTIg5pyIIDEyIOaXpee6ouaenOWFjei0ueeJiO+8iOaWsOmprOWPsOWVhuW6l+Wdh+WPr+S4i+i9ve+8ieWSjCBZb3VUdWJlIOWwseaUvuWHuuS6hiAxMzUg6ZuG5YWN6LS55ZCI6ZuGKirjgILlhY3otLnmraPniYfkuIDov73lubPvvIzlkIzniYjotoXngrnnmoTllYbkuJrku7flgLznq4vliLvlvZLpm7bvvIzlrozlhajml6Dms5Xmsonmt4Dplb/mnJ/niYflupPlpI3liKnjgIIKCiMjIyMgMy4g6I635a6i5pat6Lev77ya5oqW6Z+z5Lil56aB5aSW6ZO+5a+85rWB77yM57qv6LaF54K55LiN5YW35aSH4oCc57+75bGx6LaK5bKt5om+6LWE5rqQ4oCd55qE6amx5Yqo5YqbCi0g5oqW6Z+z5Y+K5bCP56iL5bqP5piO56Gu5Lil56aB5ZCR56uZ5aSW56ys5LiJ5pa5572R56uZ5oiW5pSv5LuY5bel5YW35a+85rWB77yI6KeBIFvmtbflpJbotoXngrnliIblj5HosIPnoJQubWRdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9yZWVsZm9yay9SZWVsRm9ya+eglOepti/mtbflpJbotoXngrnliIblj5FfUmVzZWFyY2hfMjAyNjEyMjMv5rW35aSW6LaF54K55YiG5Y+R6LCD56CULm1kI0wxMDgp77yJ77yM5L2c6ICF57ud5LiN5pWi5Li65LqG5Y2g5q+U5p6B5bCP55qE5rW35aSW5pWj5a6i5Zyo5oqW6Z+z5oyC5aSW6ZO+5ou/5Li75Y+35YaS6Zmp44CCCi0g5LmL5YmN57KJ5Lid5LmL5omA5Lul5oS/5oSP5Y675bCP57qi5Lmm5pCc5pqX5Y+344CB5LiL5a6J6KOF5YyF77yM5piv5Zug5Li6KirigJzlm73lhoXooqvnpoHnmoTmnKrliKDlh4/lkI3lnLrpnaLigJ3lhbfmnInnu53lr7nnqIDnvLrmgKcqKu+8m+WmguaenOWPquaYr+aZrumAmuWJp+aDhei2heWJjeWHoOmbhu+8jOa1t+WklueUqOaIt+WkmuetieWHoOWkqeWIt+e6ouaenOaIliBZb3VUdWJlIOWwseino+WGs+S6hu+8jOW+iOmavui3qOerr+S4i+i9veS4gOS4quaWsOW5s+WPsOOAggoKIyMjIyA0LiDlt6Xlhbflnovnq57lk4Hlt7LnlKjigJzlhY3kuIvovb0gSDUg6ZO+5o6lICsgOTAlIOWIhuaIkOKAneaKiui3r+WgteatuwotIOWmgiBb5rW35aSW6LaF54K55YiG5Y+R6LCD56CULm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsvUmVlbEZvcmvnoJTnqbYv5rW35aSW6LaF54K55YiG5Y+RX1Jlc2VhcmNoXzIwMjYxMjIzL+a1t+Wklui2heeCueWIhuWPkeiwg+eglC5tZCNMMjEtTDI4KSDmiYDliJfvvIwqKkx1bWlTaG9ydCoqIOWSjCAqKllvdXJDaGFubmVsKiog5bey57uP5Zyo5LiT6Zeo5pyN5Yqh5Lit5Zu9IEFJIOefreWJp+S9nOiAheWQkea1t+WklueyieS4neaUtuasvuKAlOKAlOWwpOWFtuaYryBZb3VyQ2hhbm5lbCDnm7TmjqXlgZrmiJAqKuekvuWqkueCueWHu+WNs+WcqOWGhee9rua1j+iniOWZqCBINSDlrozmiJAgQXBwbGUgUGF5L+WNoeaUr+S7mOS4juaSreaUvu+8iOWFjeS4i+i9vSBBcHDvvIkqKu+8jOS9nOiAheiHquW8lea1geaLvyAqKjkwJSDliIbmiJAqKuOAguS9oOWGjeWBmuS4gOS4qumcgOimgeS4i+i9veOAgeazqOWGjOOAgeWFheW4geeahOmHjeW5s+WPsO+8jOS9k+mqjOabtOmHjeOAgeWIhuaIkOepuumXtOS5n+WNt+S4jei/hyAxMCUg5oq95L2j55qE5bel5YW344CCCgojIyMjIDUuIOeJiOadg+aOkuS7lumakOaCo+S4juWkp+WOguihpeS4gemjjumZqQotIOWHoeaYr+S4iui/h+e6ouaenOaIluetvuS6huaKlumfs+Wwj+eoi+W6j+WPkeihjOaWueeahOa8q+WJp++8jOS9nOiAhemAmuW4uOWPl+aOkuS7luadoeasvue6puadn++8jOengeiHquaLvyoq5ZCM54mI5oiQ54mHKirljrvlpJbnq5nkuozmrKHllK7ljZbmnInov53nuqbpo47pmanvvJvogIzlrZfoioLoh6rlrrbnmoQgKipUaWtUb2sgTWluaXMg55+t5Ymn5YaF6LStKiog5LiOICoq57qi5p6c5rW35aSW54mIKiog5q2j5Zyo5o6o6L+b77yM5aSn5Y6C5omT6YCa5rW35aSW5pSv5LuY5Y+q5piv5pe26Ze06Zeu6aKY77yM5a+E55Sf5Zyo5aSn5Y6C4oCc6Leo5aKD5pSv5LuY5bu26L+f4oCd5LiK55qE5bmz5Y+w5rKh5pyJ5oqk5Z+O5rKz44CCCgotLS0KCiMjIyDkuozjgIEg5pei54S25aaC5q2k77yM5q2j56Gu55qE4oCc56C05bGA6LW355uY5omL5q614oCd5bqU6K+l5oCO5LmI5pS577yfCgrmgqjmlY/plJDmjZXmjYnliLDnmoQqKuecn+ato+mHkeefvyoq77yM5YW25a6e5LiN5piv4oCc5rW35aSW5Y2O5Lq65Lmw5LiN5LqG6LaF54K54oCd77yM6ICM5pivKirigJzmipbpn7PkuIrlt7Lnu4/mtoznjrDlh7rkuIDmibnljZXlhbXkuqfog73mnoHlvLrjgIHkuJTlt7Looqvlm73lhoXigJjotoXngrnku5jotLnnjofigJnpqozor4Hov4fmnoHlvLrliafmnKzpkqnlrZDnmoTkuKrkurogQUkg5ryr5Ymn5L2c6ICF77yI5aaC54Gr6ZSF44CB5LqR5YCm6KGM44CB6aOO5Li45a2Q44CB5pif5rqQ5ryr77yJ77yM5L2G5aW55Lus5a6M5YWo5rKh5pyJ5rW35aSW5Y+R6KGM5LiO5pys5Zyf5YyW6IO95Yqb4oCdKirvvIEKCuazqOaEjyBb5rWB6YeP5Zyw5Z+f6KGl5YWFLm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsvUmVlbEZvcmvnoJTnqbYv5rWB6YeP5Zyw5Z+f6KGl5YWFLm1kI0wxMSkg6YeM5LiA5Liq5p6B5YW35ZCr6YeR6YeP55qE5Y+N5bi46K+G5pWw5o2u77yaUmVlbEZvcmsg5Yeg5LmO5rKh5YGa5Lu75L2V5rW35aSW5pys5Zyf5YyW5o6o5bm/77yM5Y205ZyoICoq6LaK5Y2XIGlPUyDlqLHkuZDnlYXplIDmppzlhrLliLDkuobmnIDpq5jnrKwgYCM0NWAg5ZCN77yI5aSn6amsIGAjNjBg44CB5Y+w5rm+IGAjNzdg44CB5paw5Yqg5Z2hIGAjODRg77yJKirigJTigJTor7TmmI7kuK3lm73lj6Tpo47nqb/kuaYv5by65Y+W6LGq5aS6IEFJIOa8q+WJp+WcqOS4nOWNl+S6muWPiuazm+S6mua0suW4guWcuuaLpeacieWkqeeEtueahOS7mOi0ueeIhuWPkeWKm+OAggoK5aaC5p6c5oKo546w5Zyo6KaB5Yib5Lia6LW355uY77yM5bu66K6u5oqK5omT5rOV6YeN5p6E5Li6KirigJzmmI7kv67moIjpgZPvvIzmmpfluqbpmYjku5PigJ3nmoTkuKTmraXotbAqKu+8mgoKMS4gKirnrKzkuIDmraXvvIjnlKjmnoHovbsgSDUg5pS25qy+5bel5YW35b2TIEJEIOaVsumXqOeglu+8jOe7neS4jeWFiOW7uumHjeW5s+WPsO+8iSoqCiAgIC0g5Y675om+5oqW6Z+z5LiK5q2j5Zyo5byA4oCc6LaF54K54oCd55qEIFRvcCAxMDAg5Liq5Lq6L+Wwj+W3peS9nOWupCBBSSDmvKvliafkvZzogIXvvIzor53mnK/pobrnnYDlpbnku6zliJrlnKggUGxvdERvb3Ig5Y+X5oyr55qE55eb54K55YiH5YWl77yaKuKAnOS4jeeisOaTpui+uee6oue6v+OAgeS4jeWwgeWbveWGheWPt+OAgeS4jeiuvuWQnuW4geWll+i3r+KAlOKAlOe7meS9oOS4gOS4quS4k+Wxnua1t+WkliBINSDov73mm7TpobXvvIjlsY/olL3lpKfpmYYgSVDvvIznm7TmjqXmlK/mjIHmtbflpJYgQXBwbGUgUGF5IC8gR29vZ2xlIFBheSDljZXpm4bmiJblhajljIXkubDmlq3vvIznu5nkvaAgODUl4oCTOTAlIOWIhuaIkO+8ie+8jOmhuuaJi+aKiuS9oOWcqOWwj+e6ouS5pi9Zb3VUdWJlL1Rpa1RvayDpl67mgI7kuYjnnIvotoXngrnnmoTmtbflpJbljY7kurrnsonkuJ3pkrHmlLbkuobjgILigJ0qCiAgIC0g6L+Z5Liq5p6B6L27IE1WUCDlvIDlj5HmiJDmnKzlj6rpnIAgMeKAkzIg5ZGo77yM55uu55qEKirkuI3mmK/pnaDmtbflpJbljY7kurrotoXngrnotZrlpKfpkrEqKu+8jOiAjOaYr+S9juaIkOacrOmqjOivgeWNleWJp+a1t+WkluWujOaSreaVsOaNru+8jOW5tioq5LiO5pyA6aG257qn55qEIEFJIOa8q+WJp+WIm+S9nOiAheW7uueri+a3seW6puS/oeS7u+WSjOeJh+a6kOeuoemBkyoq44CCCgoyLiAqKuesrOS6jOatpe+8iOecn+ato+eahOi1t+ebmOS4u+S4mu+8muetvuS4i+KAnOmdnuS4reaWh+Wkmuivreenjea1t+WklueLrOWutuWPkeihjOadg+KAne+8jOWBmiBBSSDor5HliLYgKyBUaWtUb2sg5oqV5rWB5Y+R6KGM5ZWG77yJKioKICAgLSDkuIDml6bmn5Dpg6jliaflnKjlm73lhoXotoXngrnlkozkvaDnmoTmtbflpJYgSDUg5LiK6K+B5piO5LqG6auY5LuY6LS56L2s5YyW77yM56uL5Yi75ZKM5L2c6ICF562+ICoq6LaK5Y2X6K+t44CB5rOw6K+t44CB5Y2w5bC86K+t44CB6Iux6K+t44CB6KW/6K+t562J6Z2e5Lit5paH6K+t56eN55qE5rW35aSW54us5a625pS557yW5LiO5Y+R6KGM5p2DKirvvIjlrozlhajkuI3lhrLnqoHlpbnlnKjlm73lhoXmipbpn7Mv57qi5p6c55qE5Lit5paH6LaF54K55Yip55uK77yM5Lmf5LiN5a2Y5Zyo6L+d6KeE5a+85rWB6Zeu6aKY77yJ44CCCiAgIC0g55Sx5L2g55qE5Zui6Zif55SoICoqQUkg5aSa6K+t56eN5oOF57uq6YWN6Z+zICsg5a2X5bmV6YeN5Yi2ICsgVGlrVG9rL01ldGEgV2ViMkFwcCDmipXmtYEqKu+8jOebtOaOpeWNlue7mSoq55yf5q2j55qE5Lic5Y2X5Lqa5LiO5qyn576O5pys5Zyf5aWz6aKR5Y+X5LyXKirvvIjljZXpg6ggQUkg5ryr5Ymn6K+R5Yi25oiQ5pys5p6B5L2O77yM5L2G5Y+X5LyX5Z+65pWw5q+U4oCc5rW35aSW5Y2O5Lq66LaF54K55YWa4oCd5pS+5aSnICoqNTDigJMxMDAg5YCNKirvvIzlubPlj7Dmr5vliKnkuZ/og73ku44gMTAlIOmAmumBk+i0uei3g+WNh+iHsyAqKjUwJeKAkzcwJSDnmoTlj5HooYzliIbmiJAqKu+8ieOAggoKKirkuIDlj6Xor53mgLvnu5MqKu+8mgrmiorigJzluK7kvZzogIXmlLbmtbflpJbljY7kurrnmoTotoXngrnpkrHigJ3lvZPmiJAqKuiOt+WuouS4juetvuS9nOiAheeahOWFjei0ueWinuWAvOacjeWKoe+8iOmSqeWtkO+8iSoq77yM5oqK4oCc55So5Zu95YaF6LaF54K56aqM6L+H5q+S55qE54iG5qy+IEFJIOa8q+WJp+WBmuWkmuivreenjeecn+WHuua1t+aKlea1geKAneW9k+aIkCoq55yf5q2j55qE6JCl5pS25byV5pOOKirigJTigJTov5nmiY3mmK/kuIDmnaHpgLvovpHpl63njq/jgIHlkIjop4TlronlhajkuJTlpKnoirHmnb/otrPlpJ/pq5jnmoTotbfnm5jot6/lvoTjgIIKCuWmguaenOaCqOinieW+l+i/meS4qui9rOWQkeacieWQr+WPke+8jOaIkeS7rOWPr+S7peeri+WIu+W+gOS4i+aOqOa8lOS4gOatpe+8mioq6YCJ5ZOq5Liq5rW35aSW5Yy65Z+f5YGa56ys5LiA56uZ77yI5aaC6LaK5Y2XL+S4nOWNl+S6miB2cyDmrKfnvo7vvInnrpflvpfov4fkubDph48gUk9JIOi0pu+8jOaIluiAheaAjuS5iOiuvuiuoei3n+i/meaJueaKlumfs+i2heeCuea8q+WJp+S9nOiAheeahOesrOS4gOS7veWQiOS9nOadoeasvu+8nyoq" download="粘贴的内容.md" title="下载原始 Markdown"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>下载原文</a>
+<button id="print"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印</button></div></aside>
+<main><div id="intro" tabindex="-1"></div><article class="heti" id="article"><p>Analyzed 起盘路径交叉复核.md:L1-78
+Ran list files in ReelFork cross-check research directory
+Ran list related local research files on overseas Super-VOD
+Analyzed 站内剧页关键评论与回复.csv:L1-120
+Analyzed 海外超点分发调研.md:L1-201
+Analyzed 小红书海外超点追查.md:L1-22
+Analyzed 站内剧页关键评论与回复.csv:L121-183
+Ran check latest files in 证据 directory
+Analyzed iOS分区评分快照_20261222.csv:L1-19
+Analyzed 流量地域补充.md:L1-14</p>
+<p><strong>直接给结论：如果把“做个平台，专门服务海外华人看中文抖音同版超点”作为独立创业项目的主商业模式，这是一个非常典型的【伪起盘切口（陷阱）】——坚决不建议按这个定位建平台；但如果你把它降维成【敲门砖（BD 钩子）】，用来签下这批顶级 AI 漫剧作者去做“多语种真出海发行”，它又是一个极佳的冷启动抓手。</strong></p>
+<p>我把您提到的 <a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E4%BA%A4%E5%8F%89%E5%A4%8D%E6%A0%B8/%E8%B5%B7%E7%9B%98%E8%B7%AF%E5%BE%84%E4%BA%A4%E5%8F%89%E5%A4%8D%E6%A0%B8.md" target="_blank" rel="noopener noreferrer">起盘路径交叉复核.md</a>，以及同目录下的 <a href="file:///Users/huangdong/Downloads/ding1/ReelFork_20261223/%E8%A1%A5%E5%85%85%E8%AF%81%E6%8D%AE/%E7%AB%99%E5%86%85%E5%89%A7%E9%A1%B5%E5%85%B3%E9%94%AE%E8%AF%84%E8%AE%BA%E4%B8%8E%E5%9B%9E%E5%A4%8D.csv" target="_blank" rel="noopener noreferrer">站内剧页关键评论与回复.csv</a>、<a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91_Research_20261223/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91%E8%B0%83%E7%A0%94.md" target="_blank" rel="noopener noreferrer">海外超点分发调研.md</a> 和 <a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E8%AF%81%E6%8D%AE/iOS%E5%88%86%E5%8C%BA%E8%AF%84%E5%88%86%E5%BF%AB%E7%85%A7_20261222.csv" target="_blank" rel="noopener noreferrer">iOS分区评分快照_20261222.csv</a> 全部交叉对账后，发现了 <strong>5 个足以证伪“纯海外华人同版超点平台”的硬伤</strong>：</p>
+<hr>
+<h3 id="part-1" tabindex="-1"><span class="ordinal">一、 </span>为什么“方便海外华人看抖音超点”撑不起一个独立平台？</h3>
+<h4 id="part-2" tabindex="-1">1. 因果倒置：ReelFork 起盘靠的不是“同版超点”，超点只是老用户“沉没余额”的泄洪口</h4>
+<ul>
+<li><strong>时间线铁证</strong>（见 <a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E4%BA%A4%E5%8F%89%E5%A4%8D%E6%A0%B8/%E8%B5%B7%E7%9B%98%E8%B7%AF%E5%BE%84%E4%BA%A4%E5%8F%89%E5%A4%8D%E6%A0%B8.md#L48-L65" target="_blank" rel="noopener noreferrer">起盘路径交叉复核.md</a>）：10 月初真正把用户拉进 ReelFork 并让用户大额充币的，是火锅《贴贴》这类带 <strong>“18+ 差异化海外番外”</strong> 的剧；云倦行（11 月 18 日）和风丸子（12 月 7 日）都是在平台已有存量用户和资金池之后才进场的。</li>
+<li><strong>云倦行早期同样发过番外</strong>：扒开 <a href="file:///Users/huangdong/Downloads/ding1/ReelFork_20261223/%E8%A1%A5%E5%85%85%E8%AF%81%E6%8D%AE/%E7%AB%99%E5%86%85%E5%89%A7%E9%A1%B5%E5%85%B3%E9%94%AE%E8%AF%84%E8%AE%BA%E4%B8%8E%E5%9B%9E%E5%A4%8D.csv#L73-L120" target="_blank" rel="noopener noreferrer">站内剧页关键评论与回复.csv</a>（<code>B525</code>、<code>B533</code>、<code>B207</code>、<code>B614</code>）可以看到，云倦行在 11 月其实单独发过《二郎叫水梦境》等 <strong>2 个番外视频</strong>，12 月中旬“所有的番外都被端了”之后，才只剩纯超点剧集。</li>
+<li><strong>消费动力错觉</strong>：风丸子《与敌谋春》评论区高赞实话是 <em>“之前充了好多币有地方花了”</em>（<code>C971</code>），同时伴有大量国内用户吐槽 <em>“跟超点一样啊，白花钱了”</em>（<code>B506</code>、<code>B582</code>、<code>C201</code>）。<strong>如果你新建一个纯正规超点平台，既没有 18+ 独家番外钩子，也没有用户账户里花不完的沉没余额，冷启动付费转化率会断崖下跌。</strong></li>
+</ul>
+<h4 id="part-3" tabindex="-1">2. 真实海外华人盘子（TAM）极小，且被“7–24 天免费窗口”迅速吃掉</h4>
+<ul>
+<li><strong>海外华人真实体量</strong>：看 <a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E8%AF%81%E6%8D%AE/iOS%E5%88%86%E5%8C%BA%E8%AF%84%E5%88%86%E5%BF%AB%E7%85%A7_20261222.csv" target="_blank" rel="noopener noreferrer">iOS分区评分快照_20261222.csv</a>，ReelFork 在全球 18 个地区的 188 条评分中，<strong>中国大陆占了 166 条（88.3%）</strong>；<strong>海外 17 个地区加起来总共只有 22 条评分</strong>（加拿大 <code class="value">0</code>、澳洲 <code class="value">0</code>、英国 <code class="value">0</code>、新加坡 <code class="value">2</code>、大马 <code class="value">1</code>、台湾 <code class="value">1</code>、香港 <code class="value">4</code>、美国 <code class="value">7</code>、越南 <code class="value">6</code>）。</li>
+<li><strong>所谓“看不了超点”里混杂了大量国内故障流量</strong>：评论区喊“看不了超点”的人里，很大一部分其实是<strong>国内抖音第三方短剧小程序（如“多来看点”）频繁整改下架</strong>（<code>B259: 超点一直在整改</code>、<code>C602: 超点直接没了</code>）或嫌抖音单集比 ReelFork（10 币 ≈ ¥0.72）贵（<code>C751: 抖上更了买不起</code>）的国内用户，并非全是海外华人。</li>
+<li><strong>商品寿命只有十几天</strong>：同版超点卖的纯粹是“抢先时间差”。<a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91_Research_20261223/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91%E8%B0%83%E7%A0%94.md#L43-L55" target="_blank" rel="noopener noreferrer">海外超点分发调研.md</a> 核实，《妄惹春深》11 月 18 日刚在站外上超点，<strong>12 月 12 日红果免费版（新马台商店均可下载）和 YouTube 就放出了 135 集免费合集</strong>。免费正片一追平，同版超点的商业价值立刻归零，完全无法沉淀长期片库复利。</li>
+</ul>
+<h4 id="part-4" tabindex="-1">3. 获客断路：抖音严禁外链导流，纯超点不具备“翻山越岭找资源”的驱动力</h4>
+<ul>
+<li>抖音及小程序明确严禁向站外第三方网站或支付工具导流（见 <a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91_Research_20261223/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91%E8%B0%83%E7%A0%94.md#L108" target="_blank" rel="noopener noreferrer">海外超点分发调研.md</a>），作者绝不敢为了占比极小的海外散客在抖音挂外链拿主号冒险。</li>
+<li>之前粉丝之所以愿意去小红书搜暗号、下安装包，是因为<strong>“国内被禁的未删减名场面”具有绝对稀缺性</strong>；如果只是普通剧情超前几集，海外用户多等几天刷红果或 YouTube 就解决了，很难跨端下载一个新平台。</li>
+</ul>
+<h4 id="part-5" tabindex="-1">4. 工具型竞品已用“免下载 H5 链接 + 90% 分成”把路堵死</h4>
+<ul>
+<li>如 <a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91_Research_20261223/%E6%B5%B7%E5%A4%96%E8%B6%85%E7%82%B9%E5%88%86%E5%8F%91%E8%B0%83%E7%A0%94.md#L21-L28" target="_blank" rel="noopener noreferrer">海外超点分发调研.md</a> 所列，<strong>LumiShort</strong> 和 <strong>YourChannel</strong> 已经在专门服务中国 AI 短剧作者向海外粉丝收款——尤其是 YourChannel 直接做成<strong>社媒点击即在内置浏览器 H5 完成 Apple Pay/卡支付与播放（免下载 App）</strong>，作者自引流拿 <strong>90% 分成</strong>。你再做一个需要下载、注册、充币的重平台，体验更重、分成空间也卷不过 10% 抽佣的工具。</li>
+</ul>
+<h4 id="part-6" tabindex="-1">5. 版权排他隐患与大厂补丁风险</h4>
+<ul>
+<li>凡是上过红果或签了抖音小程序发行方的漫剧，作者通常受排他条款约束，私自拿<strong>同版成片</strong>去外站二次售卖有违约风险；而字节自家的 <strong>TikTok Minis 短剧内购</strong> 与 <strong>红果海外版</strong> 正在推进，大厂打通海外支付只是时间问题，寄生在大厂“跨境支付延迟”上的平台没有护城河。</li>
+</ul>
+<hr>
+<h3 id="part-7" tabindex="-1"><span class="ordinal">二、 </span>既然如此，正确的“破局起盘手段”应该怎么改？</h3>
+<p>您敏锐捕捉到的<strong>真正金矿</strong>，其实不是“海外华人买不了超点”，而是<strong>“抖音上已经涌现出一批单兵产能极强、且已被国内‘超点付费率’验证过极强剧本钩子的个人 AI 漫剧作者（如火锅、云倦行、风丸子、星源漫），但她们完全没有海外发行与本土化能力”</strong>！</p>
+<p>注意 <a href="file:///Users/huangdong/Downloads/reelfork/ReelFork%E7%A0%94%E7%A9%B6/%E6%B5%81%E9%87%8F%E5%9C%B0%E5%9F%9F%E8%A1%A5%E5%85%85.md#L11" target="_blank" rel="noopener noreferrer">流量地域补充.md</a> 里一个极具含金量的反常识数据：ReelFork 几乎没做任何海外本土化推广，却在 <strong>越南 iOS 娱乐畅销榜冲到了最高第 <code>#45</code> 名（大马 <code>#60</code>、台湾 <code>#77</code>、新加坡 <code>#84</code>）</strong>——说明中国古风穿书/强取豪夺 AI 漫剧在东南亚及泛亚洲市场拥有天然的付费爆发力。</p>
+<p>如果您现在要创业起盘，建议把打法重构为<strong>“明修栈道，暗度陈仓”的两步走</strong>：</p>
+<ol>
+<li>
+<p><strong>第一步（用极轻 H5 收款工具当 BD 敲门砖，绝不先建重平台）</strong></p>
+<ul>
+<li>去找抖音上正在开“超点”的 Top 100 个人/小工作室 AI 漫剧作者，话术顺着她们刚在 PlotDoor 受挫的痛点切入：<em>“不碰擦边红线、不封国内号、不设吞币套路——给你一个专属海外 H5 追更页（屏蔽大陆 IP，直接支持海外 Apple Pay / Google Pay 单集或全包买断，给你 85%–90% 分成），顺手把你在小红书/YouTube/TikTok 问怎么看超点的海外华人粉丝钱收了。”</em></li>
+<li>这个极轻 MVP 开发成本只需 1–2 周，目的<strong>不是靠海外华人超点赚大钱</strong>，而是低成本验证单剧海外完播数据，并<strong>与最顶级的 AI 漫剧创作者建立深度信任和片源管道</strong>。</li>
+</ul>
+</li>
+<li>
+<p><strong>第二步（真正的起盘主业：签下“非中文多语种海外独家发行权”，做 AI 译制 + TikTok 投流发行商）</strong></p>
+<ul>
+<li>一旦某部剧在国内超点和你的海外 H5 上证明了高付费转化，立刻和作者签 <strong>越南语、泰语、印尼语、英语、西语等非中文语种的海外独家改编与发行权</strong>（完全不冲突她在国内抖音/红果的中文超点利益，也不存在违规导流问题）。</li>
+<li>由你的团队用 <strong>AI 多语种情绪配音 + 字幕重制 + TikTok/Meta Web2App 投流</strong>，直接卖给<strong>真正的东南亚与欧美本土女频受众</strong>（单部 AI 漫剧译制成本极低，但受众基数比“海外华人超点党”放大 <strong>50–100 倍</strong>，平台毛利也能从 10% 通道费跃升至 <strong>50%–70% 的发行分成</strong>）。</li>
+</ul>
+</li>
+</ol>
+<p><strong>一句话总结</strong>：
+把“帮作者收海外华人的超点钱”当成<strong>获客与签作者的免费增值服务（钩子）</strong>，把“用国内超点验过毒的爆款 AI 漫剧做多语种真出海投流”当成<strong>真正的营收引擎</strong>——这才是一条逻辑闭环、合规安全且天花板足够高的起盘路径。</p>
+<p>如果您觉得这个转向有启发，我们可以立刻往下推演一步：<strong>选哪个海外区域做第一站（如越南/东南亚 vs 欧美）算得过买量 ROI 账，或者怎么设计跟这批抖音超点漫剧作者的第一份合作条款？</strong></p>
+</article>
+<footer><a href="#intro"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>回到开头</a></footer></main>
+<button id="backTop" aria-label="回到开头" title="回到开头" hidden><svg width="19" height="19" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<script>(()=>{
+'use strict';
+const $=sel=>document.querySelector(sel), all=sel=>[...document.querySelectorAll(sel)], id=s=>document.getElementById(s);
+const narrow=matchMedia('(max-width:980px)'), motion=matchMedia('(prefers-reduced-motion:reduce)');
+const rail=id('rail'),nav=$('nav'),doc=$('article'),links=all('nav a'),heads=links.map(a=>id(a.hash.slice(1)));
+const anchors=all('article > *,article>ul>li,article>ol>li,article tr');
+if(!anchors.length)anchors.push(doc);
+const bar=()=>$('.top').offsetHeight,limit=()=>Math.max(root.scrollHeight-innerHeight,1);
+let active=null, pending=false,scrollTimer, ready=false;
+function lastBefore(nodes,bottom){
+ let lo=0,hi=nodes.length;
+ while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().top<=bottom)lo=mid+1;else hi=mid}
+ return Math.max(0,lo-1);
+}
+function mark(){
+ const pos=scrollY+bar()+45;
+ const i=lastBefore(anchors,pos-scrollY);
+ const offset=pos-scrollY-anchors[i].getBoundingClientRect().top;
+ return [i,offset/Math.max(1,anchors[i].offsetHeight),scrollY<3,scrollY>=limit()-2];
+}
+function resume(v){
+ if(!v)return;
+ const [i,f,start,end]=v;
+ if(!anchors[i]||!Number.isFinite(f))return;
+ const top=anchors[i].getBoundingClientRect().top+scrollY+anchors[i].offsetHeight*f-bar()-45;
+ scrollTo(0,start?0:end?limit():Math.max(0,top));
+}
+function persist(){if(ready)save('place',JSON.stringify(mark()))}
+function sync(){
+ pending=false;
+ const p=Math.max(0,Math.min(scrollY/limit(),1)),end=p>.9998;
+ const percent=end?100:Math.min(99,Math.round(p*100));
+ $('.progress div').style.transform='scaleX('+p+')';
+ $('.progress').setAttribute('aria-valuenow',percent);
+ id('percentage').textContent=percent+'%';
+ id('backTop').hidden=scrollY<innerHeight*.9||end||innerWidth<480;
+ const index=end?heads.length-1:lastBefore(heads,bar()+Math.min(72,innerHeight*.11));
+ if(active!==index){
+  active=index;
+  const dest=links[index];
+  for(const a of links)a.removeAttribute('aria-current');
+  const main=dest.closest('.sub[hidden]')?.parentElement.querySelector('a')||dest;
+  main.setAttribute('aria-current','location');
+  if(!rail.inert){
+   const rect=main.getBoundingClientRect(),list=nav.getBoundingClientRect();
+   if(rect.top<list.top+5||rect.bottom>list.bottom-5)nav.scrollTop+=rect.top-list.top-0.34*list.height;
+  }
+ }
+}
+function schedule(){
+ if(!pending){requestAnimationFrame(sync);pending=true}
+ clearTimeout(scrollTimer);scrollTimer=setTimeout(persist,230);
+}
+function jump(el){
+ if(narrow.matches)drawer(false);
+ el.focus({preventScroll:true});
+ scrollTo({top:el.id==='intro'?0:el.getBoundingClientRect().top+scrollY-bar()-30,behavior:motion.matches?'instant':'smooth'});
+}
+for(const a of all('a[href^="#"]')){
+ a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const target=id(a.hash.substring(1));if(!target)return;e.preventDefault();jump(target);
+ });
+}
+id('backTop').onclick=()=>jump(id('intro'));
+all('.expand').forEach(b=>b.onclick=()=>{
+ const sub=id(b.getAttribute('aria-controls'));
+ sub.hidden=!sub.hidden;b.setAttribute('aria-expanded',String(!sub.hidden));active=null;sync();
+});
+function layout(){
+ const show=narrow.matches?root.classList.contains('drawer'):!root.classList.contains('fold')&&!root.classList.contains('zen');
+ rail.inert=!show;id('scrim').hidden=!narrow.matches||!show;
+ $('main').inert=show&&narrow.matches;
+ id('toggle').setAttribute('aria-expanded',show);
+ id('focus').setAttribute('aria-pressed',root.classList.contains('zen'));
+ id('focus').title=root.classList.contains('zen')?'退出专注阅读':'专注阅读';
+ id('focus').setAttribute('aria-label',id('focus').title);
+ active=null;sync();
+}
+function drawer(show){
+ root.classList.toggle('drawer',show);
+ layout();
+ if(show)id('hide').focus({preventScroll:true});
+}
+function toggle(){
+ closePopup();
+ if(narrow.matches){drawer(!root.classList.contains('drawer'));return}
+ const at=mark();
+ if(root.classList.contains('zen')){root.classList.remove('zen','fold')}
+ else root.classList.toggle('fold');
+ layout();resume(at);
+}
+id('toggle').onclick=toggle;
+id('hide').onclick=()=>{toggle();id('toggle').focus({preventScroll:true})};
+id('scrim').onclick=()=>{drawer(false);id('toggle').focus({preventScroll:true})};
+narrow.addEventListener('change',()=>{root.classList.remove('drawer','zen');layout()});
+id('print').onclick=()=>{if(narrow.matches)drawer(false);if(hosted)notify('reveal');else window.print()};
+if(hosted){
+ document.querySelector('[download]').onclick=e=>{e.preventDefault();notify('original')};
+ doc.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||a.getAttribute('href').startsWith('#'))return;
+  e.preventDefault();if(e.isTrusted)notify('link',a.getAttribute('href'));
+ });
+ document.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text/plain');if(t)notify('paste',t)});
+}
+
+id('focus').onclick=()=>{
+ closePopup();
+ if(narrow.matches)drawer(false);
+ const at=mark();
+ root.classList.toggle('zen');layout();resume(at);
+};
+const size=()=>parseInt(root.style.getPropertyValue('--size'),10)||17;
+function highlight(){
+ const n=size();
+ id('px').textContent=getComputedStyle(doc).fontSize.replace('px',' px');id('smaller').disabled=n<=15;id('larger').disabled=n>=23;
+ for(const a of all('button[data-theme]'))a.setAttribute('aria-pressed',a.dataset.theme===root.dataset.theme);
+ for(const a of all('button[data-font]'))a.setAttribute('aria-pressed',a.dataset.font===root.dataset.font);
+}
+function setSize(delta){
+ const at=mark(),n=Math.min(23,Math.max(size()+delta,15));
+ root.style.setProperty('--size',n+'px');save('size',n);
+ highlight();resume(at);sync()
+}
+id('smaller').onclick=()=>setSize(-1);id('larger').onclick=()=>setSize(1);
+for(const a of all('button[data-font],button[data-theme]'))a.onclick=()=>{
+ const at=mark(),name=a.dataset.font?'font':'theme';
+ root.dataset[name]=a.dataset[name];save(name,a.dataset[name]);highlight();resume(at);sync();
+ if(name==='theme'){closePopup();id('theme').focus({preventScroll:true})}
+};
+let which=null;
+function closePopup(){
+ if(!which)return;
+ id(which.getAttribute('aria-controls')).hidden=true;which.setAttribute('aria-expanded','false');which=null;
+}
+for(const b of [id('type'),id('theme')]){
+ b.onclick=e=>{
+  const open=which!==b;closePopup();if(narrow.matches)drawer(false);
+  if(open){
+    which=b;const pop=id(b.getAttribute('aria-controls'));pop.hidden=false;b.setAttribute('aria-expanded','true');
+    if(e.detail===0)pop.querySelector('button:not(:disabled)').focus();
+  }
+ };
+}
+function outside(e){if(which&&!which.contains(e.target)&&!e.target.closest('.popup'))closePopup()}
+document.addEventListener('pointerdown',outside);document.addEventListener('focusin',outside);
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(which){const who=which;closePopup();who.focus();return}
+ if(root.classList.contains('drawer')){drawer(false);id('toggle').focus();return}
+ if(root.classList.contains('zen'))id('focus').click();
+});
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{schedule();highlight()},{passive:true});addEventListener('pagehide',persist);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+layout();highlight();
+const target=location.hash?id(location.hash.slice(1)):null;
+function init(){
+ if(target&&heads.includes(target))target.scrollIntoView();
+ else try{resume(JSON.parse(get('place','null')))}catch{}
+ ready=true;sync();
+}
+if(document.fonts.status==='loaded')init();else document.fonts.ready.then(init);
+})();
+</script></body></html>
