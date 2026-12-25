@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="显化助手案例拆解 / Executive Summary / 增长、流量、产品、变现及竞品"><title>显化助手案例拆解 · 增长、流量与产品</title><style>*{box-sizing:border-box}html{background:#e9eff1;scroll-behavior:smooth}body{margin:0;color:#1a3541;font:16px/1.83 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+:root{--ink:#07374f;--sea:#00746e;--line:#d1dfe2;--pale:#eaf5f2}a{color:inherit;text-decoration:none}p{margin:0 0 .9em}strong{font-weight:650;color:var(--ink)}
+.header{background:#07374f;color:white;padding:38px 5.4% 30px;border-top:5px solid #179b91}
+.eyebrow,.folio,.stamp,.navtitle,.tail{display:flex;align-items:center;justify-content:space-between;font:600 12px/1.5 "Helvetica Neue","PingFang SC",sans-serif;letter-spacing:1.3px}
+.eyebrow{color:#a9deda}.header h1{font-size:42px;line-height:1.2;letter-spacing:-1px;margin:20px 0 14px}.header p{font-size:15px;margin:0;color:#c6dae5}
+.frame{margin:auto;max-width:1160px;display:grid;grid-template-columns:205px 1fr;gap:20px;padding:22px 12px 52px}.main{min-width:0}
+aside{position:sticky;top:18px;align-self:start;padding:14px 0}.navtitle{color:var(--sea);padding:0 12px 12px;border-bottom:1px solid #cad7db;margin-bottom:10px}aside a{display:block;font-size:14px;padding:7px 11px;border-left:3px solid transparent}aside a:hover,aside .active{background:white;color:var(--ink);border-color:var(--sea);font-weight:600}aside small{display:block;color:#617583;font-size:11px;margin-top:19px;padding-left:12px}aside button{font:inherit;font-size:13px;border:1px solid var(--sea);padding:6px 11px;color:var(--sea);background:transparent;margin:20px 0 0 12px;cursor:pointer}
+.sheet{padding:30px 5.4% 34px;margin-bottom:20px;background:white;scroll-margin-top:10px}.folio{color:var(--sea);padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:22px}.folio span:last-child{color:#899ca4}.page1 .folio,.tail{display:none}
+.section-title{font-size:26px;line-height:1.44;color:var(--ink);margin:0 0 18px;letter-spacing:-.3px}.section-title i{display:inline-block;color:var(--sea);font:600 .83em "Helvetica Neue",sans-serif;margin-right:.75em}h3,.section-title~.section-title{color:var(--ink);font-size:18px;line-height:1.5;font-weight:650;margin:26px 0 10px}
+sup{line-height:0;font-size:10px;font-weight:600}sup a{color:var(--sea);padding:1px 1.2px}.glue{white-space:nowrap}sup a:hover,.bib-entry a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14px;line-height:1.62;margin:13px 0 20px;font-variant-numeric:tabular-nums}th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{color:var(--ink);background:#e9f0f3;font-weight:600}td:first-child{width:24%;font-weight:550;color:var(--ink)}tr:nth-child(even) td{background:#f7f9fa}.page2 td:first-child{width:20%}.page2 td:nth-child(2){width:45%}.page3 td:nth-child(1){width:23%}.page3 td:nth-child(2){width:20%}.page3 td:nth-child(3){width:23%}.page4 td:first-child{width:37%}.page4 td:not(:first-child),.page4 th:not(:first-child){text-align:right}.page5 td:first-child{width:32%}.page5 td:nth-child(2){width:23%}.page8 td:first-child{width:22%}.page8 td:nth-child(2){width:14%;text-align:right}.page8 td:nth-child(3){width:25%}.page9 td:first-child{width:16%}.page9 td:nth-child(2){width:41%}
+blockquote{background:var(--pale);border-left:3px solid var(--sea);color:#075659;margin:1em 0 0;padding:13px 17px;font-weight:500}blockquote p{margin:0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 28px;gap:1px;background:#d2e1e2;border-bottom:1px solid #d2e1e2}.nums div{padding:16px 14px;background:#f3f8f9}.nums b{display:block;font:600 27px/1.3 "Helvetica Neue";color:var(--sea);letter-spacing:-.5px}.nums span{color:#48636d;font-size:12px}
+.refset{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.bib-entry{display:grid;grid-template-columns:35px 1fr;align-content:center;padding:11px 0;font-size:13px;border-bottom:1px solid var(--line);line-height:1.47;break-inside:avoid}.bib-entry b{color:var(--sea)}.bib-entry small{color:#748891;display:block;font-size:11px;margin-top:2px}.bib-entry:target{background:var(--pale)}.refdesc{font-size:13px;color:#4d6470}.bib-entry a:after{content:' ↗';color:var(--sea)}
+details{border-top:1px solid #a7cecb;margin-top:23px;background:#f5f9f9}summary{cursor:pointer;padding:12px;color:var(--sea);font-size:14px;font-weight:600}.tools{padding:4px 12px 14px}.tools select,.tools input{font:inherit;font-size:13px;background:white;border:1px solid #ccdbdf;color:var(--ink);padding:5px;max-width:100%;margin:2px 0 7px}.tools p{font-size:13px;color:#52707a;margin:6px 0}.tools table{font-size:13px;background:white;margin-bottom:0}.tools a{color:#00746e}.tools td:first-child{width:20%}.tools td:last-child{width:10%;text-align:right}.tools td:nth-child(2){width:17%;text-align:left}.tools td:nth-child(3){text-align:left}.tools th{text-align:left!important}
+@media screen and (max-width:850px){.frame{display:block;padding:0}aside{position:sticky;top:0;z-index:2;white-space:nowrap;overflow-x:auto;background:#edf4f6;padding:6px 0}aside a{display:inline-block;font-size:12px}aside small,aside button,.navtitle{display:none}.header{padding:22px 5%}.header h1{font-size:32px}.header p{font-size:13px}.sheet{padding:23px 5%;scroll-margin-top:50px;margin-bottom:9px}.section-title{font-size:22px}.nums{grid-template-columns:1fr 1fr}.nums div{padding:10px}.tw{overflow-x:auto}table{min-width:545px}.refset{display:block}body{font-size:15px}.folio,.eyebrow{font-size:10px}}
+@page{size:A4;margin:0}
+@media print{
+html,body{margin:0;background:white;width:210mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:auto}
+.frame,.main{display:block;padding:0;margin:0;max-width:none}aside,details,.screen{display:none!important}.sheet{position:relative;width:210mm;height:297mm;padding:14mm 16mm 16mm;break-after:page;margin:0;line-height:1.68;font-size:10.7pt}.page11{break-after:auto}.header{margin:-14mm -16mm 6mm;padding:9mm 16mm 8mm}.header h1{font-size:26pt;margin:3mm 0 1.5mm}.header p{font-size:9pt}.folio,.eyebrow,.tail{font-size:8pt}.folio{margin-bottom:6mm;padding-bottom:3mm}.tail{display:flex;position:absolute;bottom:9.3mm;left:16mm;right:16mm;color:#67808c;border-top:1px solid var(--line);padding-top:2mm;letter-spacing:.6px;font-size:7.6pt}.section-title{margin:0 0 .7em;font-size:1.77em}h3,.section-title~.section-title{font-size:1.18em;margin:1.22em 0 .45em}p{margin:0 0 .73em}
+table{font-size:.91em;margin:.85em 0 1.1em;line-height:1.52}th,td{padding:.55em .7em}sup{font-size:.68em}blockquote{margin-top:.9em;padding:.82em 1em}
+.nums{margin-bottom:5mm}.nums b{font-size:18pt}.nums div{padding:2.7mm 3.5mm}.nums span{font-size:8.3pt}
+.bib-entry{grid-template-columns:8mm 1fr;font-size:8.8pt;padding:1.68mm 0;line-height:1.34;min-height:10.8mm}.bib-entry small{font-size:7.6pt}.refset{gap:0 6mm}.refdesc{font-size:9pt}
+}
+@media print{#s2{font-size:11.3pt}#s3{font-size:11.3pt}#s4{font-size:11pt}#s5{font-size:11.3pt}#s6{font-size:10.9pt}#s7{font-size:11.1pt}#s8{font-size:11.1pt}#s9{font-size:11.3pt}#s10{font-size:10.8pt}}</style></head><body><div class="frame"><aside><div class="navtitle">目录　/　11</div><a href="#s1">01　案例结论</a><a href="#s2">02　增长时间线</a><a href="#s3">03　渠道与搜索</a><a href="#s4">04　小红书双账号</a><a href="#s5">05　一次内测与回访</a><a href="#s6">06　迭代与留存</a><a href="#s7">07　会员与定价</a><a href="#s8">08　竞品对照</a><a href="#s9">09　30 天实验</a><a href="#s10">10　方法与边界</a><a href="#s11">11　可复核来源</a><button onclick="window.print()">打印 / 保存 PDF</button><small>文内数字可点开来源。<br>第 4 页可筛选笔记，<br>第 10 页可回看版本。</small></aside><main class="main"><section class="sheet page1" id="s1"><div class="inner"><div class="header"><div class="eyebrow"><span>产品研究　/　中国市场</span><span>2026.12.25</span></div><h1>显化助手案例拆解</h1><p>增长路径　·　社交内容　·　产品迭代　·　会员定价　·　竞品选择</p></div><div class="folio"><span>显化助手　 /　案例结论</span><span>CASE STUDY　 · 　01</span></div><div class="content"><div class="nums"><div><b>223 天</b><span>首发到推出会员订阅</span></div><div><b>1,755</b><span>国区评分数 · 4.9 分</span></div><div><b>60 篇</b><span>两账号可见笔记样本</span></div><div><b>76 条</b><span>去重商店文字评论</span></div></div><h2 class="section-title">一篇内测帖，一年后还能用来教用户上手</h2>
+<p>2025 年 10 月，有人在一篇定制音频的笔记下留言，说自己也想做。自称「显化助手产品经理」的作者先在评论区邀请用户内测。到本次调研前一天，作者又回到旧帖，告诉等过这个功能的人，现在从首页就能做，先选一句自己平时真会说的话试试。两次回复之间，App 已把自写句子、收藏和音频播放连<span class="glue">在一起。<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup><sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup></span></p>
+<p><strong>这个案例最值得学的是把用户在内容平台上想学的操作，做成下次可以直接复用的东西。</strong> 在小红书，用户学的是怎样把一句话做成音频。在 App 里，用户保存的是自己的话、喜欢的声音和播放设置。发新版本时，团队可以回看原帖，找到问过这个问<span class="glue">题的人。<sup><a href="#ref8" title="小红书 · 自述产品经理的账号主页">[8]</a></sup><sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></p>
+<p>有人在商店评论里自述来自小红书，另一位称曾发帖推荐数百人。后者一边夸免费，一边抱怨闪退。把这两句话放在一起看，早期产品已经有了用户愿意介绍给朋友的理由，也暴露了朋友下载之后可能流失<span class="glue">的原因。<sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup></span></p>
+<h3>最值得借鉴的三个决定</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>先做什么</th>
+<th>案例给出的依据</th>
+<th>自己做时看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选一个用户已经在手工完成的任务</td>
+<td>自写句子、配音、混背景，已有用户愿意讨<span class="glue">论步骤<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref22" title="愿景板小组件">[22]</a></sup></span></td>
+<td>有多少人带着自己的内容来试</td>
+</tr>
+<tr>
+<td>把教程和新手第一步写成同一个动作</td>
+<td>教程教用户选一句、试听，产品允许直接<span class="glue">用收藏<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></td>
+<td>新用户中完成首次保存并回放的比例</td>
+</tr>
+<tr>
+<td>先验证再次使用，再决定在哪里收费</td>
+<td>收费后有人改用 AI，后来会员装扮又并<span class="glue">入订阅<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup></span></td>
+<td>七天内有多少人回来用自己的内容</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section-title">这份案例能回答到哪里</h2>
+<p>研究对象为 Manifestly 显化助手，中国区 Apple ID 6739248810。以截至 2026 年 12 月 25 日能核对的商店、官网、社交内容和用户评价为准。下文把用户写给自己的提醒句称作「肯定语」，把句子配上人声和背景声的练习音频简称为 Sub。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup><sup><a href="#ref14" title="官网与显化实验室入口">[14]</a></sup></p>
+<p><strong>能看见一条从获客到复用的路径，不能证明这条路径贡献了多少收入。</strong> 未取得下载、活跃、付费、投放及续订后台。本报告研究产品与运营，不评价显化术的效果，也不把用户的许愿结果算成产品成效。</p></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>01　 /　 11</span></div></section><section class="sheet page2" id="s2"><div class="inner"><div class="folio"><span>显化助手　 /　增长时间线</span><span>CASE STUDY　 · 　02</span></div><div class="content"><h2 class="section-title"><i>01</i>增长先看顺序，免费口碑走在邀请奖励前面</h2>
+<p>从用户评论回看，最早的传播理由很朴素。2025 年 1 月 26 日，一条 1.3.1 版本评论说自己来自小红书。5 月 30 日，一位用户说自己发帖向数百人推荐过，特别提到免费。第二条没有交代平台，也没有提供安装回执。两条评论都早于 2.0.1 的邀<span class="glue">请激励。<sup><a href="#ref3" title="显化助手 · 历史发版记录">[3]</a></sup><sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup></span></p>
+<p><strong>推荐和奖励要分开看。</strong> 已有用户愿意推荐，说明产品有自然传播的理由。邀请奖励给这种行为增加了一个动机。对外部观察者来说，仍然缺少每位老用户带来的新激活人数，无法量出奖励的增量。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>可核实的动作或信号</th>
+<th>对增长的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024.12 → 2025.03</td>
+<td>12 月 17 日首发。早期评论提到情绪记录、每天看来信、无广告、音乐和释<span class="glue">放练习。<sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup><sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup></span></td>
+<td>用户可以因为一个小需求开始用，不必先学一整套方法。</td>
+</tr>
+<tr>
+<td>2025.04 → 06</td>
+<td>用户希望把释放入口前移、留住收藏、改善切换。6 月 28 日的 1.7.2 加入电<span class="glue">话登录。<sup><a href="#ref3" title="显化助手 · 历史发版记录">[3]</a></sup><sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup><sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup></span></td>
+<td>从试用走向长期保存，账号、同步和找回的成本也随之出现。</td>
+</tr>
+<tr>
+<td>2025.07.28</td>
+<td>距首发 223 天，2.0.1 在同一版写入会员、高清视频和邀<span class="glue">请奖励。<sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup><sup><a href="#ref3" title="显化助手 · 历史发版记录">[3]</a></sup></span></td>
+<td>同时给付费和推荐提供理由。没有邀请参与率，不能判定增长由此加速。</td>
+</tr>
+<tr>
+<td>2025.09 → 11</td>
+<td>先给会员回看历史来信，后宣布开放历史及释放练习，新注册用户可免费参加<span class="glue">七天营。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref3" title="显化助手 · 历史发版记录">[3]</a></sup><sup><a href="#ref4" title="显化助手 · 国区 iPad 页与历史快照">[4]</a></sup></span></td>
+<td>同时在探索免费范围与新手引导方式。</td>
+</tr>
+<tr>
+<td>2026.10 → 12</td>
+<td>10 月连发 6 个可见版本。强化自定义音频、个人句库和手表，随后调整会员权益，12 月更新至 3.6.0。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup></td>
+<td>当内容已经够多，重点转向怎样更方便地反复用。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>公开数据能看见积累，看不出爆发点</h3>
+<p>国区商店三个截面分别显示 <strong>1,670、1,724、1,755</strong> 个评分，展示均为 4.9 分。首尾净增 85 个，约 5.1%。前两次是检索缓存，可见版本分别为 2.9.4 和 3.3.0。最后一次是本次实查。缓存时间并不精确，不能据此计算月增速，更不能把增加归给某<span class="glue">次改版。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup><sup><a href="#ref4" title="显化助手 · 国区 iPad 页与历史快照">[4]</a></sup></span></p>
+<p>品牌同名号简介有「10w+」的宣传说法，缺少口径、去重方式及时间范围。没有把它当作下载、注册或月活。即便 1,755 个评分数据准确，也没有可靠的评分率可拿来反推<span class="glue">用户量。<sup><a href="#ref7" title="小红书 · 品牌同名账号主页">[7]</a></sup><sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup></span></p>
+<blockquote>
+<p>借鉴时先排好先后。先找到老用户愿意主动推荐的那一步，再试邀请激励。用激励新增用户的七天复用率判断推荐质量。再与无奖励的邀请做对照。</p>
+</blockquote></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>02　 /　 11</span></div></section><section class="sheet page3" id="s3"><div class="inner"><div class="folio"><span>显化助手　 /　渠道与搜索</span><span>CASE STUDY　 · 　03</span></div><div class="content"><h2 class="section-title"><i>02</i>流量从哪里来，哪些词真正找得到它</h2>
+<p>对显化助手，内容平台和商店承担了不同任务。第三方作者把它介绍给用过英文工具的人，品牌笔记负责告诉用户从哪里下载、第一步点什么。回到 Apple 中国区公开检索，直接搜品类词「显化」就能看到产品。三种证据可以拼成一条合理的发现路径，但没有同一批用户的逐步转<span class="glue">化记录。<sup><a href="#ref11" title="给所有显化人推荐一款 app · 置顶教程">[11]</a></sup><sup><a href="#ref13" title="一个中文显化app">[13]</a></sup><sup><a href="#ref29" title="中国区检索 · 显化">[29]</a></sup></span></p>
+<h3>一次同条件搜索，十个词的结果相差很大</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>检索词</th>
+<th>位置 / 实际条数</th>
+<th>返回首项</th>
+<th>值得测试的操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显化、显化助手</td>
+<td>1 / 43、1 / 44</td>
+<td>都是显<span class="glue">化助手<sup><a href="#ref29" title="中国区检索 · 显化">[29]</a></sup><sup><a href="#ref30" title="中国区检索 · 显化助手">[30]</a></sup></span></td>
+<td>标题直接命中品类。测试看过内容的人能否记住并搜到名字。</td>
+</tr>
+<tr>
+<td>圣多纳释放法、情绪释放</td>
+<td>3 / 19、6 / 45</td>
+<td>都是释放<span class="glue">法练习<sup><a href="#ref31" title="中国区检索 · 圣多纳释放法">[31]</a></sup><sup><a href="#ref32" title="中国区检索 · 情绪释放">[32]</a></sup></span></td>
+<td>用一段引导演示和练习入口承接具体问题。</td>
+</tr>
+<tr>
+<td>肯定语、感恩日记</td>
+<td>25 / 43、39 / 41</td>
+<td>Yes, I am、小熊感<span class="glue">恩日记<sup><a href="#ref33" title="中国区检索 · 肯定语">[33]</a></sup><sup><a href="#ref34" title="中国区检索 · 感恩日记">[34]</a></sup></span></td>
+<td>用「把自己的句子变成声音」区别于通用语录。</td>
+</tr>
+<tr>
+<td>愿景板、吸引力法则</td>
+<td>未出现 / 47、46</td>
+<td>be her、显化 Vela <sup><a href="#ref35" title="中国区检索 · 愿景板">[35]</a></sup><sup><a href="#ref36" title="中国区检索 · 吸引力法则">[36]</a></sup></td>
+<td>即使产品有对应功能，这一批搜索也未必能找到。</td>
+</tr>
+<tr>
+<td>冥想、sub</td>
+<td>未出现 / 44、34</td>
+<td>Now 冥想、同名异义的社<span class="glue">交产品<sup><a href="#ref37" title="中国区检索 · 冥想">[37]</a></sup><sup><a href="#ref38" title="中国区检索 · sub">[38]</a></sup></span></td>
+<td>不宜凭圈内简称估算需求，先检查用户搜到的究竟是什么。</td>
+</tr>
+</tbody>
+</table></div>
+<p>每词请求上限 50，软件类，国区，合计返回 406 项，跨词有重复。这里的数字是 Apple 公开接口当次返回顺序。手机个性化结果、实际搜索量、广告位置和下载转化均未知。鲜花日记的 iPad 页还在关联推荐中列出显化助手，这是另一个可<span class="glue">见入口。<sup><a href="#ref26" title="鲜花日记 · iPad 页关联推荐">[26]</a></sup><sup><a href="#ref29" title="中国区检索 · 显化">[29]</a></sup><sup><a href="#ref30" title="中国区检索 · 显化助手">[30]</a></sup></span></p>
+<h3>从看见到下载，中间还有一段容易漏掉的路</h3>
+<p><strong>外部内容。</strong> 2025 年 7 月一篇搜狐号文章用找工作、关系等场景开头，给出练习方法，后段才引到每天三分钟使用 App，最后邀请读者留关键词。9 月的小红书第三方笔记则从英文版替代切入，带出中文、音频和会员兑换。两篇都无法判断是付费合作还是自<span class="glue">然推荐。<sup><a href="#ref19" title="显化是什么？为什么现在很多人都在做？">[19]</a></sup><sup><a href="#ref13" title="一个中文显化app">[13]</a></sup></span></p>
+<p><strong>安卓分发。</strong> 早期安卓下载站记录的包名与主产品一致。维护通知转载曾引导用户从公众号菜单下载。当前官网分开列 iOS 与安卓，并处理微信内打开、旧版本不能覆盖安装等问题。品牌号评论里也能看到用户搜不到、不会下载。这里值得单独统计点击下载后未首次打开<span class="glue">的人数。<sup><a href="#ref28" title="早期安卓版 v1.7.2">[28]</a></sup><sup><a href="#ref20" title="显化助手系统维护通知 · 转载">[20]</a></sup><sup><a href="#ref16" title="官方双端下载说明">[16]</a></sup><sup><a href="#ref11" title="给所有显化人推荐一款 app · 置顶教程">[11]</a></sup><sup><a href="#ref12" title="我是显化助手 · 品牌自述与答疑">[12]</a></sup></span></p>
+<p><strong>优先级建议。</strong> 如果自己做，先用一个具体方法词配一篇完整教程，再补一页按设备分流的下载说明。本次没有找到足以判断抖音、B 站、信息流买量和达人合作规模的证据。</p></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>03　 /　 11</span></div></section><section class="sheet page4" id="s4"><div class="inner"><div class="folio"><span>显化助手　 /　小红书双账号</span><span>CASE STUDY　 · 　04</span></div><div class="content"><h2 class="section-title"><i>03</i>小红书怎么做，两个账号各自解决什么问题</h2>
+<p>同一个品牌词下，可以观察到两种说话方式。一位作者用产品经理身份讲制作过程、解释方法、邀请测试。另一个账号用产品名发布场景内容、更新操作、安装说明，还在评论里接待遇到问题的人。<strong>能借鉴的是这种分工。</strong> 官网「关注我们」列出的号码与二者不一致，不能据此认定它们属于同一运<span class="glue">营团队。<sup><a href="#ref7" title="小红书 · 品牌同名账号主页">[7]</a></sup><sup><a href="#ref8" title="小红书 · 自述产品经理的账号主页">[8]</a></sup><sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup><sup><a href="#ref17" title="关注我们">[17]</a></sup></span></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>2026.12.25 页面快照</th>
+<th style="text-align: right;">显化助手sara<span class="glue">老师<sup><a href="#ref8" title="小红书 · 自述产品经理的账号主页">[8]</a></sup></span></th>
+<th style="text-align: right;">显化助手app <sup><a href="#ref7" title="小红书 · 品牌同名账号主页">[7]</a></sup></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主页粉丝 / 累计获赞与收藏</td>
+<td style="text-align: right;">3,053 / 12.5 万</td>
+<td style="text-align: right;">606 / 7,249</td>
+</tr>
+<tr>
+<td>采样卡片 / 显示赞数</td>
+<td style="text-align: right;">30 / 29</td>
+<td style="text-align: right;">30 / 29</td>
+</tr>
+<tr>
+<td>已显示赞数的中位数</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>去掉置顶后的中位数</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">7.5</td>
+</tr>
+<tr>
+<td>赞数过百的卡片</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>前三篇占已显示总赞数</td>
+<td style="text-align: right;">56.1%</td>
+<td style="text-align: right;">59.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个账号的互动都集中在少数内容上。产品经理号还发过多条 ASMR 和助眠素材，主页汇总值没有按题材拆分，不能全部记到 App 名下。两个账号的曝光基数、内容年龄和受众也不同，不能用 19 比 8 推出谁的获客<span class="glue">效率高。<sup><a href="#ref7" title="小红书 · 品牌同名账号主页">[7]</a></sup><sup><a href="#ref8" title="小红书 · 自述产品经理的账号主页">[8]</a></sup></span></p>
+<h3>同一个账号里，过程比发布通知更值得测试</h3>
+<p>在产品经理号，按可见标题手工归类，7 篇方法讲解的点赞中位数为 601，2 篇明确的产品更新为 10.5。具体看，海外流行练习法有 1,034 赞，讲音频制作步骤有 748 赞，宣布支持定制有 15 赞。品牌同名号的财富误区题有 231 赞，直接用版本号做标题只有 2 赞。样本小且非同期，差异适合生成选<span class="glue">题假设。<sup><a href="#ref7" title="小红书 · 品牌同名账号主页">[7]</a></sup><sup><a href="#ref8" title="小红书 · 自述产品经理的账号主页">[8]</a></sup></span></p>
+<p><strong>一篇容易传播的教程也可以承担招募。</strong> 先完整教用户做一次，保留用户最费劲的那一步，邀请愿意尝试的人提交具体问题。光问「你要不要这个功能」通常拿不到场景。更好问法是「你写的是一段故事，还是几十句短句？上次在哪一步放弃了？」<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup></p>
+<p><strong>一篇互动不高的更新也值得保留。</strong> 用户遇到问题后需要能搜到准确路径。把标题改成操作结果，正文写第一步和备选路径，评论里追问设备与触发条件。为这类内容统计完成率、故障复现数和解决率，避免拿同一条点赞线筛掉客<span class="glue">服内容。<sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup><sup><a href="#ref11" title="给所有显化人推荐一款 app · 置顶教程">[11]</a></sup></span></p>
+<blockquote>
+<p>一个小团队可以先做一个账号、两套固定栏目。每周发一篇教人从头做的教程，再发一篇给已经下载的人用的答疑。等两个栏目都有稳定问题，再考虑是否拆号。</p>
+</blockquote><details><summary>查看并筛选 60 条小红书笔记样本</summary><div class="tools"><select aria-label="按账号选择" id="author"><option value="">全部账号</option><option>显化助手app</option><option>显化助手sara老师</option></select> <select aria-label="按类型选择" id="cate"><option value="">全部标题类型</option><option>主题素材</option><option>交流提问</option><option>产品动态</option><option>产品教程</option><option>困惑与误区</option><option>情境表达</option><option>方法讲解</option></select> <input id="keyword" type="search" aria-label="按笔记标题筛选" placeholder="输入标题关键词"> <select id="ord" aria-label="排序"><option value="">按赞数降序</option><option value="raw">主页顺序</option></select><p id="result"></p><div class="tw"><table><thead><tr><th>账号</th><th>标题分类</th><th>页面所示标题或片段</th><th>赞</th></tr></thead><tbody id="samples"></tbody></table></div><p>空白数字不计入统计。标题可点开页面提供的脱敏路径，若需登录，可按昵称和标题在站内复搜。</p></div></details></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>04　 /　 11</span></div></section><section class="sheet page5" id="s5"><div class="inner"><div class="folio"><span>显化助手　 /　一次内测与回访</span><span>CASE STUDY　 · 　05</span></div><div class="content"><h2 class="section-title"><i>04</i>最值得复盘的一篇笔记，怎样从内测用到回访</h2>
+<h3>第一步　把还没做完的东西讲到用户能提意见</h3>
+<p>《基于AI的sub定制流程》展示了用户能调整的内容，包括愿景、句子、声音、背景和处理效果，说明当时只有中文，并邀请感兴趣的人参与测试。评论区有人提到长文本限制，有人问循环播放，有人关心安卓。2025 年 10 月 30 日已能看到作者逐条邀测。这条笔记另有一条置顶评论指向「显化助手app交流6群」。群名不能证明有六个活跃群。11 月 6 日是笔记编<span class="glue">辑时间。<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup></span></p>
+<p>这比只数「想要」更有用。长文本问题会逼产品决定是支持一篇连续故事，还是让几十条短句随意组合。两种做法的编辑器、暂停恢复、换句方式和成本都不同。评论本身已经能帮助设计下一<span class="glue">次访谈。<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup></span></p>
+<h3>第二步　保留旧帖，版本上线后给出最短操作</h3>
+<p>2026 年 10 月 6 至 7 日，2.9.7 和 2.9.8 强化个性化音频、后台播放和帮写。品牌同名号一篇标为 10 月 7 日的笔记，直接演示把自己写的句子或收藏拿来播放，并写明进入路径。产品经理号又在旧帖里回访问过安卓、等过成品的人。能验证的是这些公开动作，早期内测工具与主 App 是否同一项目仍<span class="glue">然未知。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>五篇实际打开的笔记</th>
+<th style="text-align: right;">赞 / 藏 / 评</th>
+<th>配文或回复承担的工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品经理号的定<span class="glue">制流程<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup></span></td>
+<td style="text-align: right;">818 / 423 / 200</td>
+<td>展示可定制项、招募内测、置顶交流群、回访旧需求</td>
+</tr>
+<tr>
+<td>同名号的产<span class="glue">品自述<sup><a href="#ref12" title="我是显化助手 · 品牌自述与答疑">[12]</a></sup></span></td>
+<td style="text-align: right;">376 / 97 / 22</td>
+<td>描述情绪场景，解释收费、下载和提醒设置</td>
+</tr>
+<tr>
+<td>同名号的置<span class="glue">顶教程<sup><a href="#ref11" title="给所有显化人推荐一款 app · 置顶教程">[11]</a></sup></span></td>
+<td style="text-align: right;">230 / 123 / 24</td>
+<td>介绍新人三天实操，跟进安卓安装和反馈入口</td>
+</tr>
+<tr>
+<td>第三方的中文替<span class="glue">代体验<sup><a href="#ref13" title="一个中文显化app">[13]</a></sup></span></td>
+<td style="text-align: right;">208 / 89 / 7</td>
+<td>与英文工具比较，谈使用门槛和会员兑换</td>
+</tr>
+<tr>
+<td>同名号的自写内<span class="glue">容试听<sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></td>
+<td style="text-align: right;">8 / 8 / 9</td>
+<td>告知入口，收集定时、登录与锁屏问题</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第三步　把售后问到可以复现</h3>
+<p>有人说播放提前停了。作者追问锁屏才停还是亮屏也会停，又问另一位使用者更希望按分钟结束还是播完这一遍。这两问正好区分故障和偏好，前一个交给测试，后一个交给产品设计。公开回复有时隔了很久，无法确认问题<span class="glue">已修复。<sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></p>
+<p><strong>可照做的记录方式。</strong> 每条需求只记来源帖、用户任务、现有替代、卡住步骤、复现条件、对应版本与回访结果。新版本发布前先筛出原问题，把「已更新」改成一条能马上验证的操作。用完成复测的人数衡量回访，200 条评论里包含作者回复，不能当作 200 名内<span class="glue">测用户。<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup></span></p></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>05　 /　 11</span></div></section><section class="sheet page6" id="s6"><div class="inner"><div class="folio"><span>显化助手　 /　迭代与留存</span><span>CASE STUDY　 · 　06</span></div><div class="content"><h2 class="section-title"><i>05</i>产品迭代，把一句话变成下次再来的理由</h2>
+<p>第一次打开，用户或许只想获得一句贴合心情的提醒。第二次如果仍得重新想、重新搜、重新调音量，昨天花掉的时间就没留下什么。显化助手现在把个人句子与收藏带进音频，也允许手机和手表同步练习。<strong>输入一次，换个时间和设备还能用</strong>，是这些功能之间最有价值<span class="glue">的联系。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></p>
+<h3>三个时刻，用的是同一份个人内容</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>什么时候用</th>
+<th>App 已<span class="glue">有设计<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup></span></th>
+<th>具体减少了哪一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次不知道写什么</td>
+<td>混合浏览、收藏、按需自定义，会员可借助帮写</td>
+<td>先从一句已有的话开始，减轻空白页压力</td>
+</tr>
+<tr>
+<td>路上或工作间隙</td>
+<td>小组件和提醒，手表换句、点击计数，离线记录回传</td>
+<td>不必每次都打开首页找内容</td>
+</tr>
+<tr>
+<td>睡前想继续</td>
+<td>播放自己写过或收藏的句子，调人声、速度、背景，支持锁屏</td>
+<td>不用切换文档、配音工具和播放器</td>
+</tr>
+</tbody>
+</table></div>
+<h3>真正能检验产品判断的，是几个前后能对上的问题</h3>
+<p><strong>先给一个起点。</strong> 2025 年 6 月有新手反映不知道肯定语该怎么写。到 2026 年 10 月，2.9.8 提供一次生成十条再挑选的方式。若自己实现，先测只给三条能否让更多人改完第一句。生成条数多，不代表选择<span class="glue">更容易。<sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup><sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup></span></p>
+<p><strong>不要丢掉昨天的内容。</strong> 2025 年 7 月用户希望回看过去的来信。9 月的记录把历史来信列为会员权益，11 月的更新又写明开放。早期另有换机和内容丢失意见。对用户主动保存的东西，找回与同步可以比继续扩充模板<span class="glue">更优先。<sup><a href="#ref3" title="显化助手 · 历史发版记录">[3]</a></sup><sup><a href="#ref4" title="显化助手 · 国区 iPad 页与历史快照">[4]</a></sup><sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup></span></p>
+<p><strong>先让整段播完。</strong> 2026 年 7 月有人提到语音僵硬、节奏过快、切后台没声音。10 月版本写到后台与锁屏播放，后续社媒仍有定时提前停止的反馈。功能写进更新日志只是第一步，应该分机型跟踪开始播放后异常中止<span class="glue">的比例。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></p>
+<h3>还在试什么</h3>
+<p>官网另设「显化实验室」，提供免费体验的 21 天故事入口，页面可见写故事、生成声音、播放和下载控件。它把短句延伸成连续内容，恰好也能回应长文本场景。未实际生成，也没有证据能把网页实验、App 内七天营与笔记里的三天练习串成同一<span class="glue">套课程。<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref11" title="给所有显化人推荐一款 app · 置顶教程">[11]</a></sup><sup><a href="#ref14" title="官网与显化实验室入口">[14]</a></sup><sup><a href="#ref15" title="显化实验室 · 21 天旅程">[15]</a></sup></span></p>
+<blockquote>
+<p>以上时间配对说明团队后来提供了对得上用户问题的能力。没有研发工单或访谈，不能断言具体评论直接推动了哪次发版。</p>
+</blockquote></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>06　 /　 11</span></div></section><section class="sheet page7" id="s7"><div class="inner"><div class="folio"><span>显化助手　 /　会员与定价</span><span>CASE STUDY　 · 　07</span></div><div class="content"><h2 class="section-title"><i>06</i>变现从哪里切，用户为什么愿意付、又为什么走</h2>
+<p>显化助手现在保留免费的混合浏览，让用户先读到一句话。用户只想看某个主题、调整偏好、用会员背景或请工具代写时，会员开始发挥作用。这个设计卖的是选择权和省下的操作。一个还没找到喜欢句子的人，未必能理解定向选择<span class="glue">的价值。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref18" title="会员服务订阅协议">[18]</a></sup></span></p>
+<h3>先把三种容易混淆的价格分清</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>公开页面看见的项目</th>
+<th>能确认的事情</th>
+<th>仍需看实际购买页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续包月 18 元、连续包月会员 25 元，连续包季 58 元</td>
+<td>国区列有多个周期<span class="glue">与月价<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref4" title="显化助手 · 国区 iPad 页与历史快照">[4]</a></sup></span></td>
+<td>谁能看到哪一档、是否仍同时开放</td>
+</tr>
+<tr>
+<td>连续包年 128 元、年度会员 88 元</td>
+<td>名称不同，协议以实时展<span class="glue">示为准<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref18" title="会员服务订阅协议">[18]</a></sup></span></td>
+<td>88 元是否促销、是否续订、权益是否相同</td>
+</tr>
+<tr>
+<td>30 天装扮，列价 69.90 至 99 元</td>
+<td>3.3.0 和当前说明明确会员装扮不再单<span class="glue">独收费<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref4" title="显化助手 · 国区 iPad 页与历史快照">[4]</a></sup></span></td>
+<td>旧条目仍显示，不能据此另算收入</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>分平台看收费。</strong> 2025 年 11 月 24 日，品牌同名号回复用户，当时安卓为免费版，iOS 提供订阅。当前两端均可下载，无法由旧回复确认今天的安<span class="glue">卓价格。<sup><a href="#ref12" title="我是显化助手 · 品牌自述与答疑">[12]</a></sup><sup><a href="#ref16" title="官方双端下载说明">[16]</a></sup></span></p>
+<p>只比较 18 元连续包月和 128 元连续包年，连续付 12 个月需 216 元。年付少 88 元，约低 41%，第 8 个月开始更划算。这个算式只在权益相同且两档都可选时成立。另列的 88 元年度会员是独立条目，恰好与差<span class="glue">额同数。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup></span></p>
+<h3>负面评价指向两个不同的问题</h3>
+<p><strong>免费体验被缩短。</strong> 2025 年 8 月一位用户抱怨自定义额度与主题限制，随后改用通用 AI 生成句子。10 月又有人反感一进页面就看到升级引导。若首次使用只拿到几段文字，免费替代方案太多。先让用户保存、试听和第二天重播，才能看见持续付费<span class="glue">的理由。<sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup></span></p>
+<p><strong>付费后，基础体验反而更重要。</strong> 还有人反映开通后卡顿、音频节奏不合适，或者无法登录。把 76 条文字评论按版本切开，1.x 的 45 条均值 4.44 星，1 至 2 星有 4 条。2.x 的 31 条均值 3.68 星，1 至 2 星有 8 条。样本不含 3.x，且不同版本的时间跨度和故障不同。它能提醒团队排查问题，不能证明收费导致评<span class="glue">分下降。<sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup><sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup></span></p>
+<p><strong>怎么验证商业价值。</strong> 优先测试用户完成第一段音频后，再引导其选择更多声音、批量编辑或多套场景。比较每百名激活用户的净回款、七天复用人数、退款与每位用户的语音成本。没有成交率、订单结构和留存，报告不以评分数乘订阅价估月流水。</p></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>07　 /　 11</span></div></section><section class="sheet page8" id="s8"><div class="inner"><div class="folio"><span>显化助手　 /　竞品对照</span><span>CASE STUDY　 · 　08</span></div><div class="content"><h2 class="section-title"><i>07</i>竞品把哪些事情做得更好</h2>
+<p>早在显化助手上线前 48 天，be her 就有用户希望自己改句子、看愿景图时放背景声，甚至自己做音频。这个留言适合拿来做需求研究。<strong>当用户在一个产品下描述怎样把另外几种工具拼起来时，往往已经把下一款工具的第一版说清楚了。</strong> 没有证据表明显化助手团队看过这<span class="glue">条留言。<sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup><sup><a href="#ref22" title="愿景板小组件">[22]</a></sup></span></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>产品与国区首发</th>
+<th style="text-align: right;">国区<span class="glue">评分数<sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup></span></th>
+<th>典型列价，元</th>
+<th>用户更可能因何选择它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显化助手 · 2024.12</td>
+<td style="text-align: right;">1,755</td>
+<td>月 18，连续年 128</td>
+<td>自写、收藏、配音、释放和手表可接<span class="glue">续使用<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup></span></td>
+</tr>
+<tr>
+<td>You Can · 2024.11</td>
+<td style="text-align: right;">177</td>
+<td>月 8，年 48，终身 68</td>
+<td>低价计数、录音、愿景板与挑战，适合已有固定练<span class="glue">习的人<sup><a href="#ref21" title="显化、肯定语、愿景板与计数器">[21]</a></sup></span></td>
+</tr>
+<tr>
+<td>be her · 2024.10</td>
+<td style="text-align: right;">216</td>
+<td>月 48，年 328</td>
+<td>从桌面愿景板切入，先满足「看得见目标」 <sup><a href="#ref22" title="愿景板小组件">[22]</a></sup></td>
+</tr>
+<tr>
+<td>心流显化 · 2026.04</td>
+<td style="text-align: right;">16</td>
+<td>月 38，年 128，另列 6 元点数</td>
+<td>把目标拆成计划，生成冥想音频并追<span class="glue">踪练习<sup><a href="#ref23" title="你的显化搭子">[23]</a></sup></span></td>
+</tr>
+<tr>
+<td>鲜花日记 · 2026.06</td>
+<td style="text-align: right;">6</td>
+<td>月 18，年 128</td>
+<td>组合相近，强调练习后留<span class="glue">下日记<sup><a href="#ref24" title="显化一切">[24]</a></sup></span></td>
+</tr>
+<tr>
+<td>I am · 2014.05</td>
+<td style="text-align: right;">13,294</td>
+<td>月 68，年 148，终身 598</td>
+<td>短提醒、主题和手表触达，用户不需自己制<span class="glue">作音频<sup><a href="#ref25" title="每日自我肯定">[25]</a></sup></span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>从这张表里排除三个简单解释</h3>
+<p><strong>先发不足以解释。</strong> You Can 早 27 天上线，年价也更低，显化助手却积累了约 9.9 倍的评分数。差距值得研究，但不同产品可能在不同时间引导评分。评分数量既不等于市场份额，也不等于付<span class="glue">费人数。<sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup><sup><a href="#ref21" title="显化、肯定语、愿景板与计数器">[21]</a></sup></span></p>
+<p><strong>功能清单容易被追平。</strong> 鲜花日记将释放、DIY 音频、愿景板与日记放在一起，月年价格也重合。更持久的优势可能来自用户保存的句子、稳定的回放体验、合适的声音和持续跟进问题的人。这些推断仍需留存数<span class="glue">据验证。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref24" title="显化一切">[24]</a></sup></span></p>
+<p><strong>用户未必会买另一款同类 App。</strong> 只想看桌面句子，可选自述 19.8 元一次性升级的 Daily Affirm。只想写句子，可以让通用 AI 帮忙。只想睡前听，有创作者做好的音频。后两种替代直接出现在商店意见里。做新产品时，先计时比较自己的流程和这些免<span class="glue">费组合。<sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup><sup><a href="#ref27" title="肯定语应用横向比较">[27]</a></sup></span></p>
+<blockquote>
+<p>如果重新进入这个市场，我会先试「已有自己的长文或短句，想在睡前听」这群人。难点很具体，能测试能否保留段落节奏、正确读音和停止位置，也能直接对比现成<span class="glue">播放器。<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup></span></p>
+</blockquote></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>08　 /　 11</span></div></section><section class="sheet page9" id="s9"><div class="inner"><div class="folio"><span>显化助手　 /　30 天实验</span><span>CASE STUDY　 · 　09</span></div><div class="content"><h2 class="section-title"><i>08</i>什么值得复制，什么可以先放下</h2>
+<p><strong>内容先交付一次小结果，工具负责让它明天还能用。</strong> 对显化助手来说，小结果是把自己写的话变成能听的片段。换成面试练习，可以是把一段自我介绍变成每天能回听的练习。换成亲子阅读，可以是把孩子今天问的问题存成明晚能继续聊的提示卡。可迁移的是保存、复用和回访这三个动作。</p>
+<h2 class="section-title">一支小团队可以怎么验证</h2>
+<p>下面是建议的 30 天小规模实验。预算和人数按团队条件调整。每轮只比较一个差异，先记下判断标准，再看结果。无需先搭多个账号、开课或开发整套工具。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>实际交付</th>
+<th>该看什么，何时调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 至 7 天</td>
+<td>选一个场景，发 3 组配对笔记。每组分别用问题和操作开头，给相同模板。</td>
+<td>每千次曝光有多少人愿意带自己的材料试。只收藏不试用，先检查下一步是否太难。</td>
+</tr>
+<tr>
+<td>第 8 至 14 天</td>
+<td>找 10 至 20 名自愿者，用最小原型跑通输入、试听、保存、次日再用。</td>
+<td>记录首次完成耗时和退出步骤。若多数人交不出素材，先提供可改范例。</td>
+</tr>
+<tr>
+<td>第 15 至 21 天</td>
+<td>给新手一条七天练习线。对比默认从空白开始与默认续用上次内容。</td>
+<td>分开看被提醒回来和主动回来的人。若没人重用旧内容，先查使用频率与质量。</td>
+</tr>
+<tr>
+<td>第 22 至 30 天</td>
+<td>保留一次完整免费体验，在再次制作时测试批量或多场景权益。回旧帖找提问者复测。</td>
+<td>观察每百名激活者的净回款、七天复用和退款。样本少时按人数呈现，续费须等完整周期。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三个可以直接改写的选题</h3>
+<p><strong>找人。</strong> 「写给自己的鼓励，为什么读出来反而别扭？」演示怎样把空泛的句子改成今晚能说出口的一句话。结尾只问对方最想改哪个词，避免让人公开私密经历。</p>
+<p><strong>让人试。</strong> 「我把一页备忘录做成了睡前能听的一分钟。」展示选句、试听、保存全过程。帖子和首屏用同一个按钮名称，打开后就能复现。</p>
+<p><strong>让人回来。</strong> 「你上次说锁屏会停，这次试试把屏幕关上。」只在确有对应修复时发布。请使用者说明设备和停止的位置，解决后回原帖补充结果。</p>
+<blockquote>
+<p>最有用的一个指标是「每 100 名新用户中，七天内有多少人在另一天重新使用自己保存的内容」。先问他们愿不愿意回来，再判断该加模板、做更多内容还是扩大投放。</p>
+</blockquote></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>09　 /　 11</span></div></section><section class="sheet page10" id="s10"><div class="inner"><div class="folio"><span>显化助手　 /　方法与边界</span><span>CASE STUDY　 · 　10</span></div><div class="content"><h2 class="section-title"><i>09</i>证据怎么读</h2>
+<p>这份报告把「是否发生过」「是否值得试」和「是否有效」分成三层。版本记录、官网与帖子能证明页面展示了什么。评论能确认有人说过什么。关于转化、复购、口碑带来的新增，都需要后台或实验进一步验证。</p>
+<h3>四个判断的证据强度</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>判断</th>
+<th>证据</th>
+<th>可信范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小红书确实提供过触达与引导</td>
+<td>国区用户自述、产品教程、第三<span class="glue">方体验<sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup><sup><a href="#ref11" title="给所有显化人推荐一款 app · 置顶教程">[11]</a></sup><sup><a href="#ref13" title="一个中文显化app">[13]</a></sup></span></td>
+<td>可以确认个案。不能确认最大渠道。</td>
+</tr>
+<tr>
+<td>先出现免费推荐，再见到邀请激励</td>
+<td>5 月的评论、7 月的版本、8 月的收<span class="glue">费反馈<sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup><sup><a href="#ref3" title="显化助手 · 历史发版记录">[3]</a></sup><sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup></span></td>
+<td>能确认先后，无法判断团队是否刻意等待。</td>
+</tr>
+<tr>
+<td>产品经理号把评论用作测试和回访</td>
+<td>旧帖邀约、品牌教程、商<span class="glue">店改版<sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup><sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup></span></td>
+<td>能观察到前后动作。没有进群、参与或回访转化率。</td>
+</tr>
+<tr>
+<td>商业化逐步调整权益</td>
+<td>会员历史记录、开放七天营、装扮并<span class="glue">入会员<sup><a href="#ref3" title="显化助手 · 历史发版记录">[3]</a></sup><sup><a href="#ref4" title="显化助手 · 国区 iPad 页与历史快照">[4]</a></sup><sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup></span></td>
+<td>可验证公开表述。没有实际购买或续费数据。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>样本与计算</h3>
+<p>Apple 数据按国区对照，发版和文字评论日期统一为 UTC，可能与北京时间相差一天。37 个节点包含首次发布，早期历史不完整。商店旧快照与现页开发者名称不同，按同一应用 ID 和包名追踪，未推断公司间的交易或关联原因。累计评分与 76 个去重评论 ID 口<span class="glue">径不同。<sup><a href="#ref1" title="显化助手 · 中国区商店与版本历史">[1]</a></sup><sup><a href="#ref2" title="六款产品的国区元数据">[2]</a></sup><sup><a href="#ref4" title="显化助手 · 国区 iPad 页与历史快照">[4]</a></sup><sup><a href="#ref5" title="国区文字评论 · 较早一页">[5]</a></sup><sup><a href="#ref6" title="国区文字评论 · 较新一页">[6]</a></sup><sup><a href="#ref28" title="早期安卓版 v1.7.2">[28]</a></sup></span></p>
+<p>小红书两个账号各取首批 30 张卡片，按可见标题手工选一个主类，可能存在分类分歧。每号各有一张没显示数字，计算时剔除。前三篇占比以其赞数之和除以 29 篇已知赞数之和。另选取 5 篇详情观察实际互动，其中 3 篇与主页样本重合，不重复计入 60 条。检索位置、曝光量与笔记存在时长均<span class="glue">未控制。<sup><a href="#ref7" title="小红书 · 品牌同名账号主页">[7]</a></sup><sup><a href="#ref8" title="小红书 · 自述产品经理的账号主页">[8]</a></sup><sup><a href="#ref9" title="基于AI的sub定制流程">[9]</a></sup><sup><a href="#ref10" title="你写的肯定语，现在可以听了">[10]</a></sup><sup><a href="#ref11" title="给所有显化人推荐一款 app · 置顶教程">[11]</a></sup><sup><a href="#ref12" title="我是显化助手 · 品牌自述与答疑">[12]</a></sup><sup><a href="#ref13" title="一个中文显化app">[13]</a></sup></span></p>
+<h2 class="section-title">哪些结论仍然不成立</h2>
+<p>小红书本次共 13 次尝试，含搜索 3 次、主页 2 次、笔记 6 次和其他加载 2 次。最短间隔 20.037 秒，最短阅读 6.066 秒。搜索框重绘与一次标题遮挡造成两次失败，已核实后恢复。切至用户搜索遇登录页后停止并交还页面，未达到每 20 次的复核节点。官网另列账号归属未知。站内链接已去参数，可按作者和标<span class="glue">题复搜。<sup><a href="#ref17" title="关注我们">[17]</a></sup></span></p>
+<p>没有实测客户端支付页或实验室生成结果，也没有团队访谈、广告账户或商店后台。产品名称、价格和排序会变化。显化、财富、情感及健康相关内容只作为选题观察。可以学习操作示范和服务方式，不建议用结果承诺或焦虑刺激成交。</p><details><summary>展开 37 个可查版本节点</summary><div class="tools"><div class="tw"><table><tr><th>商店日期（UTC）</th><th>版本</th><th>版本摘要（非完整版本清单）</th></tr><tr><td>2024-12-17</td><td>首发</td><td>iOS 首次发布</td></tr><tr><td>2025-06-28</td><td>1.7.2</td><td>电话登录</td></tr><tr><td>2025-07-28</td><td>2.0.1</td><td>引入订阅、高清视频与邀请好友奖励</td></tr><tr><td>2025-07-28</td><td>2.0.2</td><td>修复问题</td></tr><tr><td>2025-08-07</td><td>2.1.0</td><td>知识库、卡点解惑、答案之书及通知优化</td></tr><tr><td>2025-08-12</td><td>2.1.1</td><td>沿用 2.1.0 说明</td></tr><tr><td>2025-08-14</td><td>2.1.2</td><td>沿用 2.1.0 说明</td></tr><tr><td>2025-09-01</td><td>2.2.0</td><td>更新首日的免费盲盒及会员可查历史来信</td></tr><tr><td>2025-09-19</td><td>2.3.0</td><td>改版首页、增加长视频视觉练习、调整会员权益</td></tr><tr><td>2025-10-01</td><td>2.4.0</td><td>长视频与课程练习权益</td></tr><tr><td>2025-10-20</td><td>2.5.0</td><td>延续 2.4.0 重点</td></tr><tr><td>2025-11-13</td><td>2.6.0</td><td>更新视觉化、音频、小组件、通知等</td></tr><tr><td>2025-11-16</td><td>2.6.1</td><td>更新视觉化、音频、小组件、通知等</td></tr><tr><td>2025-11-26</td><td>2.7.0</td><td>开放圣多纳释放练习与历史来信，新用户注册可免费进七天打卡营，音频和视觉内容上新</td></tr><tr><td>2025-12-09</td><td>2.7.1</td><td>沿用 2.7.0 说明</td></tr><tr><td>2025-12-10</td><td>2.7.2</td><td>沿用 2.7.0 说明</td></tr><tr><td>2025-12-20</td><td>2.7.3</td><td>修复优化，并指向“我的”中的关注入口收集反馈</td></tr><tr><td>2025-12-23</td><td>2.7.4</td><td>修复优化，并指向“我的”中的关注入口收集反馈</td></tr><tr><td>2026-02-14</td><td>2.7.5</td><td>修复优化，并指向“我的”中的关注入口收集反馈</td></tr><tr><td>2026-02-28</td><td>2.7.6</td><td>修复优化，并指向“我的”中的关注入口收集反馈</td></tr><tr><td>2026-04-22</td><td>2.7.8</td><td>修复优化，并指向“我的”中的关注入口收集反馈</td></tr><tr><td>2026-04-28</td><td>2.7.9</td><td>修复优化，并指向“我的”中的关注入口收集反馈</td></tr><tr><td>2026-05-15</td><td>2.9.0</td><td>修复优化，并指向“我的”中的关注入口收集反馈</td></tr><tr><td>2026-07-13</td><td>2.9.2</td><td>播放及练习页面改进</td></tr><tr><td>2026-07-19</td><td>2.9.3</td><td>改进体验</td></tr><tr><td>2026-07-24</td><td>2.9.4</td><td>纠正肯定语计数</td></tr><tr><td>2026-09-28</td><td>2.9.6</td><td>体验及问题修复</td></tr><tr><td>2026-10-06</td><td>2.9.7</td><td>五种语言切换，改善个性化音频、后台及锁屏播放、小组件和收藏</td></tr><tr><td>2026-10-07</td><td>2.9.8</td><td>一次生成十条肯定语，组合声音与背景，后台和锁屏播放</td></tr><tr><td>2026-10-16</td><td>3.0.0</td><td>性能和体验</td></tr><tr><td>2026-10-24</td><td>3.1.0</td><td>性能和体验</td></tr><tr><td>2026-10-25</td><td>3.2.0</td><td>汇总 3.0 以来的改动，涵盖首页、背景、愿景板、塔罗、Apple Watch 和共用的个人句库等</td></tr><tr><td>2026-10-29</td><td>3.3.0</td><td>会员权益涵盖会员装扮，提供免费基础装扮，改进订阅界面</td></tr><tr><td>2026-11-18</td><td>3.4.0</td><td>性能</td></tr><tr><td>2026-12-06</td><td>3.5.0</td><td>性能</td></tr><tr><td>2026-12-09</td><td>3.5.1</td><td>性能</td></tr><tr><td>2026-12-13</td><td>3.6.0</td><td>性能</td></tr></table></div></div></details><details><summary>展开 76 条文字评论的日期、星级和主题摘要</summary><div class="tools"><div class="tw"><table><tr><th>RSS 日期（UTC）</th><th>版本</th><th>星级</th><th>主题摘要（个体自述，未经独立核验）</th></tr><tr><td>2024-12-31</td><td>1.1.0</td><td>5</td><td>早期情绪记录与树洞</td></tr><tr><td>2025-01-07</td><td>1.2.0</td><td>5</td><td>日读来信</td></tr><tr><td>2025-01-17</td><td>1.3.0</td><td>5</td><td>无广告</td></tr><tr><td>2025-01-20</td><td>1.3.0</td><td>5</td><td>耳机切换故障</td></tr><tr><td>2025-01-26</td><td>1.3.1</td><td>5</td><td>自述小红书导入</td></tr><tr><td>2025-02-08</td><td>1.3.1</td><td>5</td><td>简洁全面</td></tr><tr><td>2025-02-10</td><td>1.3.1</td><td>5</td><td>求职</td></tr><tr><td>2025-02-14</td><td>1.3.2</td><td>5</td><td>信件及音乐</td></tr><tr><td>2025-02-18</td><td>1.3.3</td><td>5</td><td>音频开关和定制需求</td></tr><tr><td>2025-02-20</td><td>1.3.3</td><td>5</td><td>产品认可</td></tr><tr><td>2025-02-26</td><td>1.3.3</td><td>5</td><td>来信时间与音频列表需求</td></tr><tr><td>2025-03-06</td><td>1.4.1</td><td>5</td><td>更新速度</td></tr><tr><td>2025-03-07</td><td>1.4.1</td><td>5</td><td>音乐与释放练习</td></tr><tr><td>2025-03-09</td><td>1.4.1</td><td>5</td><td>用自己的照片做背景</td></tr><tr><td>2025-03-13</td><td>1.4.1</td><td>5</td><td>希望新增感恩日记</td></tr><tr><td>2025-03-13</td><td>1.4.1</td><td>4</td><td>主题多选需求</td></tr><tr><td>2025-04-03</td><td>1.6.1</td><td>5</td><td>释放法细分及记录需求</td></tr><tr><td>2025-04-04</td><td>1.6.1</td><td>5</td><td>认可免费</td></tr><tr><td>2025-04-04</td><td>1.6.1</td><td>5</td><td>产品认可</td></tr><tr><td>2025-04-06</td><td>1.6.1</td><td>5</td><td>释放练习体验</td></tr><tr><td>2025-04-06</td><td>1.6.1</td><td>5</td><td>释放法入口与配乐</td></tr><tr><td>2025-04-13</td><td>1.6.1</td><td>5</td><td>来信时间</td></tr><tr><td>2025-04-30</td><td>1.6.1</td><td>5</td><td>音频所含语句透明度</td></tr><tr><td>2025-05-07</td><td>1.6.1</td><td>3</td><td>闪退</td></tr><tr><td>2025-05-30</td><td>1.6.1</td><td>4</td><td>自述发帖推荐多人、赞免费、反馈闪退</td></tr><tr><td>2025-06-05</td><td>1.6.1</td><td>5</td><td>认可</td></tr><tr><td>2025-06-05</td><td>1.6.1</td><td>1</td><td>闪退</td></tr><tr><td>2025-06-06</td><td>1.6.1</td><td>3</td><td>数据丢失</td></tr><tr><td>2025-06-09</td><td>1.6.1</td><td>5</td><td>期待释放法入口提前</td></tr><tr><td>2025-06-15</td><td>1.6.1</td><td>5</td><td>弹窗语言</td></tr><tr><td>2025-06-17</td><td>1.7.0</td><td>5</td><td>音频功能消失</td></tr><tr><td>2025-06-21</td><td>1.7.0</td><td>5</td><td>表情符号和音频问题</td></tr><tr><td>2025-06-22</td><td>1.7.0</td><td>5</td><td>收藏与多条切换</td></tr><tr><td>2025-06-22</td><td>1.7.0</td><td>4</td><td>音频功能消失</td></tr><tr><td>2025-06-22</td><td>1.7.0</td><td>4</td><td>新手不知怎么写肯定语</td></tr><tr><td>2025-06-26</td><td>1.7.1</td><td>5</td><td>自定义分类需求</td></tr><tr><td>2025-07-11</td><td>1.7.2</td><td>5</td><td>想回看历史来信</td></tr><tr><td>2025-07-12</td><td>1.7.2</td><td>2</td><td>登录故障</td></tr><tr><td>2025-07-12</td><td>1.7.2</td><td>4</td><td>加载故障</td></tr><tr><td>2025-07-12</td><td>1.7.2</td><td>5</td><td>加载故障</td></tr><tr><td>2025-07-12</td><td>1.7.2</td><td>5</td><td>登录故障</td></tr><tr><td>2025-07-15</td><td>1.7.2</td><td>5</td><td>换机数据与提醒不同步</td></tr><tr><td>2025-07-21</td><td>1.7.2</td><td>1</td><td>用户质疑音频来源，未核实</td></tr><tr><td>2025-07-24</td><td>1.7.2</td><td>4</td><td>删除句子、额度与推送</td></tr><tr><td>2025-07-27</td><td>1.7.2</td><td>1</td><td>账号删除</td></tr><tr><td>2025-08-01</td><td>2.0.2</td><td>2</td><td>收费感知</td></tr><tr><td>2025-08-03</td><td>2.0.2</td><td>2</td><td>价格与额度质疑，转去用 AI</td></tr><tr><td>2025-09-24</td><td>2.3.0</td><td>5</td><td>订阅权益不清</td></tr><tr><td>2025-10-11</td><td>2.4.0</td><td>1</td><td>账号删除</td></tr><tr><td>2025-10-12</td><td>2.4.0</td><td>1</td><td>会员体验卡顿</td></tr><tr><td>2025-10-17</td><td>2.4.0</td><td>3</td><td>音频节奏问题，与创作者内容比较</td></tr><tr><td>2025-10-30</td><td>2.5.0</td><td>2</td><td>强推付费带来不适</td></tr><tr><td>2025-11-02</td><td>2.5.0</td><td>3</td><td>练习计数异常</td></tr><tr><td>2025-11-14</td><td>2.6.0</td><td>5</td><td>小组件消失</td></tr><tr><td>2025-11-15</td><td>2.6.0</td><td>4</td><td>小组件消失</td></tr><tr><td>2025-11-17</td><td>2.6.1</td><td>5</td><td>认可每日提醒</td></tr><tr><td>2025-11-17</td><td>2.6.1</td><td>5</td><td>认可愿景板</td></tr><tr><td>2025-11-18</td><td>2.6.1</td><td>5</td><td>产品认可</td></tr><tr><td>2025-11-18</td><td>2.6.1</td><td>5</td><td>产品认可</td></tr><tr><td>2025-11-24</td><td>2.6.1</td><td>4</td><td>自定义与小组件</td></tr><tr><td>2025-11-25</td><td>2.6.1</td><td>5</td><td>无明确文字反馈</td></tr><tr><td>2025-11-30</td><td>2.7.0</td><td>1</td><td>试用及扣款质疑，未核实</td></tr><tr><td>2025-12-01</td><td>2.7.0</td><td>3</td><td>视频卡顿</td></tr><tr><td>2025-12-05</td><td>2.7.0</td><td>5</td><td>产品认可</td></tr><tr><td>2025-12-20</td><td>2.7.2</td><td>5</td><td>认可桌面提醒</td></tr><tr><td>2025-12-26</td><td>2.7.4</td><td>5</td><td>陪伴感</td></tr><tr><td>2025-12-26</td><td>2.7.4</td><td>5</td><td>习惯、音频及来信</td></tr><tr><td>2026-01-01</td><td>2.7.4</td><td>5</td><td>许愿</td></tr><tr><td>2026-04-04</td><td>2.7.6</td><td>2</td><td>订阅后无法登录</td></tr><tr><td>2026-06-25</td><td>2.9.0</td><td>4</td><td>翻译质疑</td></tr><tr><td>2026-07-13</td><td>2.9.2</td><td>4</td><td>语音、语速、后台播放</td></tr><tr><td>2026-07-15</td><td>2.9.2</td><td>4</td><td>每日传讯</td></tr><tr><td>2026-08-04</td><td>2.9.4</td><td>4</td><td>社交和案例分享需求</td></tr><tr><td>2026-08-06</td><td>2.9.4</td><td>1</td><td>无法登录</td></tr><tr><td>2026-08-23</td><td>2.9.4</td><td>5</td><td>客服及功能维护</td></tr><tr><td>2026-09-27</td><td>2.9.4</td><td>4</td><td>续更预期与付费意愿</td></tr></table></div></div></details></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>10　 /　 11</span></div></section><section class="sheet page11" id="s11"><div class="inner"><div class="folio"><span>显化助手　 /　可复核来源</span><span>CASE STUDY　 · 　11</span></div><div class="bibliography"><h2 class="section-title">资料来源与原始页面</h2><p class="refdesc">所有页面于 2026 年 12 月 25 日核对。点击条目查看原页。动态页面可能更新，小红书链接已去除参数。</p><div class="refset"><div class="bib-entry" id="ref1"><b>01</b><div><a href="https://apps.apple.com/cn/app/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B/id6739248810" rel="noreferrer" target="_blank">显化助手 · 中国区商店与版本历史</a><small>Apple</small></div></div><div class="bib-entry" id="ref2"><b>02</b><div><a href="https://itunes.apple.com/lookup?id=6737103484,6781591653,874656917,6737268705,6760960647,6739248810&amp;country=cn" rel="noreferrer" target="_blank">六款产品的国区元数据</a><small>Apple</small></div></div><div class="bib-entry" id="ref3"><b>03</b><div><a href="https://apps.apple.com/bo/app/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B/id6739248810" rel="noreferrer" target="_blank">显化助手 · 历史发版记录</a><small>Apple</small></div></div><div class="bib-entry" id="ref4"><b>04</b><div><a href="https://apps.apple.com/cn/app/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B/id6739248810?platform=ipad" rel="noreferrer" target="_blank">显化助手 · 国区 iPad 页与历史快照</a><small>Apple</small></div></div><div class="bib-entry" id="ref5"><b>05</b><div><a href="https://itunes.apple.com/cn/rss/customerreviews/page=2/id=6739248810/sortby=mostrecent/json" rel="noreferrer" target="_blank">国区文字评论 · 较早一页</a><small>Apple 用户</small></div></div><div class="bib-entry" id="ref6"><b>06</b><div><a href="https://itunes.apple.com/cn/rss/customerreviews/page=1/id=6739248810/sortby=mostrecent/json" rel="noreferrer" target="_blank">国区文字评论 · 较新一页</a><small>Apple 用户</small></div></div><div class="bib-entry" id="ref7"><b>07</b><div><a href="https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29" rel="noreferrer" target="_blank">小红书 · 品牌同名账号主页</a><small>显化助手app</small></div></div><div class="bib-entry" id="ref8"><b>08</b><div><a href="https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa" rel="noreferrer" target="_blank">小红书 · 自述产品经理的账号主页</a><small>显化助手sara老师</small></div></div><div class="bib-entry" id="ref9"><b>09</b><div><a href="https://www.xiaohongshu.com/explore/68df41860000000003037d84" rel="noreferrer" target="_blank">基于AI的sub定制流程</a><small>小红书 · 显化助手sara老师</small></div></div><div class="bib-entry" id="ref10"><b>10</b><div><a href="https://www.xiaohongshu.com/explore/6ac64c04000000001203f2cf" rel="noreferrer" target="_blank">你写的肯定语，现在可以听了</a><small>小红书 · 显化助手app</small></div></div><div class="bib-entry" id="ref11"><b>11</b><div><a href="https://www.xiaohongshu.com/explore/691c4eeb000000001e02442a" rel="noreferrer" target="_blank">给所有显化人推荐一款 app · 置顶教程</a><small>小红书 · 显化助手app</small></div></div><div class="bib-entry" id="ref12"><b>12</b><div><a href="https://www.xiaohongshu.com/explore/69031719000000000503386a" rel="noreferrer" target="_blank">我是显化助手 · 品牌自述与答疑</a><small>小红书 · 显化助手app</small></div></div><div class="bib-entry" id="ref13"><b>13</b><div><a href="https://www.xiaohongshu.com/explore/68be28ea000000001c0067d7" rel="noreferrer" target="_blank">一个中文显化app</a><small>小红书 · 琳za是我</small></div></div><div class="bib-entry" id="ref14"><b>14</b><div><a href="https://liaoyu009.com/" rel="noreferrer" target="_blank">官网与显化实验室入口</a><small>Manifestly</small></div></div><div class="bib-entry" id="ref15"><b>15</b><div><a href="https://liaoyu009.com/lab/" rel="noreferrer" target="_blank">显化实验室 · 21 天旅程</a><small>Manifestly</small></div></div><div class="bib-entry" id="ref16"><b>16</b><div><a href="https://liaoyu009.com/web/zh-Hans/download/index.html" rel="noreferrer" target="_blank">官方双端下载说明</a><small>Manifestly</small></div></div><div class="bib-entry" id="ref17"><b>17</b><div><a href="https://liaoyu009.com/web/zh-Hans/follow-us/index.html" rel="noreferrer" target="_blank">关注我们</a><small>Manifestly</small></div></div><div class="bib-entry" id="ref18"><b>18</b><div><a href="https://liaoyu009.com/web/zh-Hans/subscription-agreement/index.html" rel="noreferrer" target="_blank">会员服务订阅协议</a><small>Manifestly</small></div></div><div class="bib-entry" id="ref19"><b>19</b><div><a href="https://www.sohu.com/a/911524757_122017768" rel="noreferrer" target="_blank">显化是什么？为什么现在很多人都在做？</a><small>主播训练营</small></div></div><div class="bib-entry" id="ref20"><b>20</b><div><a href="https://www.yeyulingfeng.com/a/1092091.html" rel="noreferrer" target="_blank">显化助手系统维护通知 · 转载</a><small>夜雨聆风</small></div></div><div class="bib-entry" id="ref21"><b>21</b><div><a href="https://apps.apple.com/cn/app/you-can-%E6%98%BE%E5%8C%96-%E8%82%AF%E5%AE%9A%E8%AF%AD-%E6%84%BF%E6%99%AF%E6%9D%BF-%E8%AE%A1%E6%95%B0%E5%99%A8-%E5%B0%8F%E7%BB%84%E4%BB%B6/id6737103484" rel="noreferrer" target="_blank">显化、肯定语、愿景板与计数器</a><small>You Can</small></div></div><div class="bib-entry" id="ref22"><b>22</b><div><a href="https://apps.apple.com/cn/app/be-her-%E6%84%BF%E6%99%AF%E6%9D%BF%E5%B0%8F%E7%BB%84%E4%BB%B6/id6737268705" rel="noreferrer" target="_blank">愿景板小组件</a><small>be her</small></div></div><div class="bib-entry" id="ref23"><b>23</b><div><a href="https://apps.apple.com/cn/app/%E5%BF%83%E6%B5%81%E6%98%BE%E5%8C%96-%E4%BD%A0%E7%9A%84%E6%98%BE%E5%8C%96%E6%90%AD%E5%AD%90/id6760960647" rel="noreferrer" target="_blank">你的显化搭子</a><small>心流显化</small></div></div><div class="bib-entry" id="ref24"><b>24</b><div><a href="https://apps.apple.com/cn/app/%E9%B2%9C%E8%8A%B1%E6%97%A5%E8%AE%B0-%E6%98%BE%E5%8C%96%E4%B8%80%E5%88%87/id6781591653" rel="noreferrer" target="_blank">显化一切</a><small>鲜花日记</small></div></div><div class="bib-entry" id="ref25"><b>25</b><div><a href="https://apps.apple.com/cn/app/i-am-%E6%AF%8F%E6%97%A5%E8%87%AA%E6%88%91%E8%82%AF%E5%AE%9A/id874656917" rel="noreferrer" target="_blank">每日自我肯定</a><small>I am</small></div></div><div class="bib-entry" id="ref26"><b>26</b><div><a href="https://apps.apple.com/cn/app/%E9%B2%9C%E8%8A%B1%E6%97%A5%E8%AE%B0-%E6%98%BE%E5%8C%96%E4%B8%80%E5%88%87/id6781591653?platform=ipad" rel="noreferrer" target="_blank">鲜花日记 · iPad 页关联推荐</a><small>Apple</small></div></div><div class="bib-entry" id="ref27"><b>27</b><div><a href="https://dailyaffirm.app/zh-hans/best-affirmation-apps/" rel="noreferrer" target="_blank">肯定语应用横向比较</a><small>Daily Affirm</small></div></div><div class="bib-entry" id="ref28"><b>28</b><div><a href="https://www.danji100.com/app/290447.html" rel="noreferrer" target="_blank">早期安卓版 v1.7.2</a><small>单机100</small></div></div><div class="bib-entry" id="ref29"><b>29</b><div><a href="https://itunes.apple.com/search?term=%E6%98%BE%E5%8C%96&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 显化</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref30"><b>30</b><div><a href="https://itunes.apple.com/search?term=%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 显化助手</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref31"><b>31</b><div><a href="https://itunes.apple.com/search?term=%E5%9C%A3%E5%A4%9A%E7%BA%B3%E9%87%8A%E6%94%BE%E6%B3%95&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 圣多纳释放法</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref32"><b>32</b><div><a href="https://itunes.apple.com/search?term=%E6%83%85%E7%BB%AA%E9%87%8A%E6%94%BE&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 情绪释放</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref33"><b>33</b><div><a href="https://itunes.apple.com/search?term=%E8%82%AF%E5%AE%9A%E8%AF%AD&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 肯定语</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref34"><b>34</b><div><a href="https://itunes.apple.com/search?term=%E6%84%9F%E6%81%A9%E6%97%A5%E8%AE%B0&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 感恩日记</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref35"><b>35</b><div><a href="https://itunes.apple.com/search?term=%E6%84%BF%E6%99%AF%E6%9D%BF&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 愿景板</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref36"><b>36</b><div><a href="https://itunes.apple.com/search?term=%E5%90%B8%E5%BC%95%E5%8A%9B%E6%B3%95%E5%88%99&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 吸引力法则</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref37"><b>37</b><div><a href="https://itunes.apple.com/search?term=%E5%86%A5%E6%83%B3&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · 冥想</a><small>Apple Search</small></div></div><div class="bib-entry" id="ref38"><b>38</b><div><a href="https://itunes.apple.com/search?term=sub&amp;country=cn&amp;entity=software&amp;limit=50" rel="noreferrer" target="_blank">中国区检索 · sub</a><small>Apple Search</small></div></div></div></div></div><div class="tail"><span>显化助手案例拆解　 /　 2026.12.25</span><span>11　 /　 11</span></div></section></main></div><script>const cards=[["显化助手app", 1, "是", "给所有显化人推荐一款app‼(附教程)", "产品教程", 230, "691c4eeb000000001e02442a", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/691c4eeb000000001e02442a"], ["显化助手app", 2, "否", "显化入门｜先弄懂这5个词", "方法讲解", 26, "6b2d3c93000000000b03b553", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b2d3c93000000000b03b553"], ["显化助手app", 3, "否", "为什么显化小愿望很容易，大愿望却总卡住？", "困惑与误区", 20, "6b2bdbbd00000000280123d1", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b2bdbbd00000000280123d1"], ["显化助手app", 4, "否", "显化愿景板做完就吃灰？试试把它录成 30 秒", "方法讲解", 35, "6b271ced0000000014018a4d", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b271ced0000000014018a4d"], ["显化助手app", 5, "否", "2027年，试试身份重塑显化法", "方法讲解", 70, "6b24b8b50000000025039049", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b24b8b50000000025039049"], ["显化助手app", 6, "否", "终于可以测试你的显化天赋嘞", "产品动态", 1, "6b157a17000000000d039121", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b157a17000000000d039121"], ["显化助手app", 7, "否", "比愿景板更有代入感的玩法：听觉愿景", "方法讲解", 15, "6b128129000000000b03b65b", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b128129000000000b03b65b"], ["显化助手app", 8, "否", "他一定会打电话或写信！ 100% 激活吸引力", "主题素材", 65, "6b0ecb90000000002c01bf3b", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b0ecb90000000002c01bf3b"], ["显化助手app", 9, "否", "财富最大的误区：假装自己是个有钱人", "困惑与误区", 231, "6b0d1877000000001f017477", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b0d1877000000001f017477"], ["显化助手app", 10, "否", "sp-吸引力爱的最强大的频率", "主题素材", 78, "6b0d11ad000000001c032337", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6b0d11ad000000001c032337"], ["显化助手app", 11, "否", "显化助手3.4", "产品动态", 2, "6afd1f1f000000002a03b70f", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6afd1f1f000000002a03b70f"], ["显化助手app", 12, "否", "救命……这次把我的显化仪式感拉满了", "情境表达", 1, "6af16c3f00000000340356dc", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6af16c3f00000000340356dc"], ["显化助手app", 13, "否", "今天只选一个练习就够了", "方法讲解", 7, "6ac7ac13000000000a021494", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6ac7ac13000000000a021494"], ["显化助手app", 14, "否", "你写的肯定语，现在可以听了|显化助手", "产品教程", 8, "6ac64c04000000001203f2cf", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6ac64c04000000001203f2cf"], ["显化助手app", 15, "否", "练习结束后，把下一步带回生活", "方法讲解", 2, "6ac25447000000001c00ee86", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6ac25447000000001c00ee86"], ["显化助手app", 16, "否", "肯定语越念越别扭？试试这样改", "困惑与误区", 7, "6ac10fcf000000001a0235d9", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6ac10fcf000000001a0235d9"], ["显化助手app", 17, "否", "肯定语|你完全配得上无尽的丰盛", "主题素材", 27, "6aa66bef00000000110314f7", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6aa66bef00000000110314f7"], ["显化助手app", 18, "否", "日记怎么写？｜我的显化日记模板直接抄", "方法讲解", 17, "6aa02f570000000011035f19", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6aa02f570000000011035f19"], ["显化助手app", 19, "否", "财富的时候，别再狂念“我是富婆”", "困惑与误区", 29, "6a9d7b66000000001001e46e", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a9d7b66000000001001e46e"], ["显化助手app", 20, "否", "导师，都来聊聊", "交流提问", 3, "6a7ffead0000000025005f4a", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a7ffead0000000025005f4a"], ["显化助手app", 21, "否", "状态|你现在的状态，适合自己练习还是", "交流提问", 1, "6a7f47180000000008012ebc", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a7f47180000000008012ebc"], ["显化助手app", 22, "否", "显化|别只写愿望，也要写来源", "方法讲解", 2, "6a7b440b0000000032031b48", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a7b440b0000000032031b48"], ["显化助手app", 23, "否", "显化|你的肯定语，可能选错了", "困惑与误区", 3, "6a775828000000002603684e", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a775828000000002603684e"], ["显化助手app", 24, "否", "圈反思：为什么越念肯定语，越焦虑？", "困惑与误区", 9, "6a7757050000000024027388", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a7757050000000024027388"], ["显化助手app", 25, "否", "圈又吵起来了肯定语到底要念到什么时候", "困惑与误区", 10, "6a775642000000002c0037dc", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a775642000000002c0037dc"], ["显化助手app", 26, "否", "日记|别再把显化日记写成许愿清单", "困惑与误区", 2, "6a74ae9f0000000021020731", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a74ae9f0000000021020731"], ["显化助手app", 27, "否", "显化|系统课|21天无意识显化系统", "方法讲解", 1, "6a6632ff000000001102c6eb", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a6632ff000000001102c6eb"], ["显化助手app", 28, "否", "不是靠硬撑，真正要改的是你的默认系统", "情境表达", 4, "6a6390f9000000001102eff6", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a6390f9000000001102eff6"], ["显化助手app", 29, "否", "不是交易，你不需要先受苦才配拥有", "情境表达", "", "6a60f497000000000f0309de", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a60f497000000000f0309de"], ["显化助手app", 30, "否", "误区|别再强行“高频”了！现实会卡住", "困惑与误区", 5, "6a5f9e69000000001101b6fe", "https://www.xiaohongshu.com/user/profile/67b2f410000000000e01fd29/6a5f9e69000000001101b6fe"], ["显化助手sara老师", 1, "是", "基于AI的sub定制流程", "方法讲解", 818, "68df41860000000003037d84", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/68df41860000000003037d84"], ["显化助手sara老师", 2, "否", "工资翻倍了，为什么花钱还是心虚？", "困惑与误区", "", "6b2bdde2000000000b00455d", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6b2bdde2000000000b00455d"], ["显化助手sara老师", 3, "否", "原来显化的时候，也可以心情很差", "情境表达", 16, "6b2bdd51000000002501f4d1", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6b2bdd51000000002501f4d1"], ["显化助手sara老师", 4, "否", "12月最受欢迎的20句肯定语", "主题素材", 17, "6b287a8b00000000150257ef", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6b287a8b00000000150257ef"], ["显化助手sara老师", 5, "否", "为什么有些肯定语越念越别扭？", "困惑与误区", 5, "6b27ee3a00000000060257f6", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6b27ee3a00000000060257f6"], ["显化助手sara老师", 6, "否", "一篇说清楚显化主要流派和代表的老师", "方法讲解", 601, "6af28fef000000002b000e0f", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6af28fef000000002b000e0f"], ["显化助手sara老师", 7, "否", "拒绝内耗成长 我只想要快速变好", "情境表达", 1, "6aec5b0b000000000e03483c", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6aec5b0b000000000e03483c"], ["显化助手sara老师", 8, "否", "超有能量的美貌肯定语", "主题素材", 19, "6aeab0b2000000000e037fe7", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6aeab0b2000000000e037fe7"], ["显化助手sara老师", 9, "否", "Regan Hillyer：现在显化圈越来越不讲“想", "方法讲解", 11, "6aea8ae7000000000e037fdf", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6aea8ae7000000000e037fdf"], ["显化助手sara老师", 10, "否", "解锁好运体质 颜值财运双在线！", "情境表达", 2, "6aea8884000000001a032a11", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6aea8884000000001a032a11"], ["显化助手sara老师", 11, "否", "有人需要我们增加愿景板么", "交流提问", 3, "6ad94fc1000000002c01220e", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6ad94fc1000000002c01220e"], ["显化助手sara老师", 12, "否", "在星河中寻找方向，为信念充电", "情境表达", 3, "6ad208c0000000000a01f523", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6ad208c0000000000a01f523"], ["显化助手sara老师", 13, "否", "助手支持定制sub了", "产品动态", 15, "6ac605cf000000001c01e784", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6ac605cf000000001c01e784"], ["显化助手sara老师", 14, "否", "助手会有比较大的更新", "产品动态", 6, "6ac2ff28000000000a025f87", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6ac2ff28000000000a025f87"], ["显化助手sara老师", 15, "否", "海外很火的“无脑念”显化法", "方法讲解", 1034, "6abe68c5000000001400209c", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6abe68c5000000001400209c"], ["显化助手sara老师", 16, "否", "重要！显化玩家关注", "交流提问", 10, "6abcfe34000000001303e13d", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6abcfe34000000001303e13d"], ["显化助手sara老师", 17, "否", "听sub多久才会永久有效？", "困惑与误区", 30, "6a66393a00000000110157f2", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a66393a00000000110157f2"], ["显化助手sara老师", 18, "否", "财富|百万年薪财富自由，收sub", "主题素材", 62, "6a588119000000001101cf2a", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a588119000000001101cf2a"], ["显化助手sara老师", 19, "否", "你最近累，不一定是身体的问题，可能是…", "情境表达", 2, "6a57bb20000000000f00658b", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a57bb20000000000f00658b"], ["显化助手sara老师", 20, "否", "【考研人必看】考研潜意识音频sub，学习好状态", "主题素材", 33, "6a526b130000000021015a47", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a526b130000000021015a47"], ["显化助手sara老师", 21, "否", "播放量最高｜沉浸式美貌骨相美潜意识音频sub", "主题素材", 79, "6a52638000000000060204b8", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a52638000000000060204b8"], ["显化助手sara老师", 22, "否", "【sub玩家必看】高阶sub的科学制作步骤！", "方法讲解", 748, "6a3404c2000000000702e374", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a3404c2000000000702e374"], ["显化助手sara老师", 23, "否", "如何正确使用sub调频？", "方法讲解", 33, "6a34039c000000002101a694", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a34039c000000002101a694"], ["显化助手sara老师", 24, "否", "听潜意识音频（Sub）避雷指南！", "方法讲解", 32, "6a340246000000000603607c", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a340246000000000603607c"], ["显化助手sara老师", 25, "否", "失眠必听白噪音，助眠音频清理杂念", "主题素材", 2, "6a32bf5e000000002100a755", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a32bf5e000000002100a755"], ["显化助手sara老师", 26, "否", "外网超火｜沉浸酥麻采耳ASMR，睡前清空大脑", "主题素材", 451, "6a1edeb60000000008002b42", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a1edeb60000000008002b42"], ["显化助手sara老师", 27, "否", "外网爆火｜超沉浸酥麻感ASMR，快速入睡", "主题素材", 221, "6a1d96e8000000000803efc4", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a1d96e8000000000803efc4"], ["显化助手sara老师", 28, "否", "外网爆火｜沉浸式酥麻耳朵清洁，快速入睡", "主题素材", 246, "6a16e8aa0000000007011fd1", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a16e8aa0000000007011fd1"], ["显化助手sara老师", 29, "否", "外网超火｜沉浸式酥麻感ASMR睡前极致享受", "主题素材", 134, "6a1443d40000000008027c9b", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a1443d40000000008027c9b"], ["显化助手sara老师", 30, "否", "超沉浸ASMR 一分钟入睡", "主题素材", 4, "6a0db6f1000000000803f1c2", "https://www.xiaohongshu.com/user/profile/65d1bdf900000000050316aa/6a0db6f1000000000803f1c2"]];const el=id=>document.getElementById(id);
+function show(){
+ const filters=[el('author').value,el('cate').value,el('keyword').value.toLowerCase().trim()];
+ const f=cards.filter(c=>(!filters[0]||c[0]==filters[0])&&(!filters[1]||c[4]===filters[1])&&c[3].toLowerCase().includes(filters[2]));
+ if(!el('ord').value)f.sort((a,b)=>(b[5]||-1)-(a[5]||-1));
+ const n=f.map(row=>row[5]).filter(v=>v!=='').sort((a,b)=>a-b),l=n.length;
+ const med=l?(n[Math.floor(l/2)]+n[Math.ceil(l/2)-1])/2:'—';
+ el('result').textContent='共 '+f.length+' 条，'+l+' 条显示数字。点赞中位数 '+med+'，其中 '+n.filter(i=>i>100).length+' 条过百。';
+ const box=el('samples');box.replaceChildren();
+ for(const c of f){const tr=document.createElement('tr');
+  for(const v of [c[0].includes('sara')?'sara 老师':'同名号',c[4],c[3],c[5]||'—']){
+    const td=document.createElement('td');if(v===c[3]){const a=document.createElement('a');a.href=c[7];a.target='_blank';a.rel='noreferrer';a.textContent=(c[2]=='是'?'[置顶] ':'')+v;td.append(a)}else td.textContent=v; tr.append(td)}
+  box.append(tr)}
+}
+for(const id of ['author','cate','keyword','ord'])el(id).addEventListener('input',show);
+show();
+const sections=[...document.querySelectorAll('.sheet')],nav=[...document.querySelectorAll('aside a')];
+const active=()=>{let k=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=110)k=i});nav.forEach((n,i)=>n.classList.toggle('active',i===k))};
+window.addEventListener('scroll',active,{passive:true});active();
+document.querySelectorAll('.sheet').forEach(s=>{const h=s.querySelector('h2');if(h)h.setAttribute('data-view',s.id)})
+</script></body></html>
