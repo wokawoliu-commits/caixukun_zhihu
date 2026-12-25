@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="plain"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>显化助手（Manifestly）深度案例拆解：增长、流量、产品演化与商业化复盘</title><link rel="icon" href="data:,">
+<style>
+/* MIT License
+
+Copyright (c) 2020 Sivan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+﻿/*!
+ * Project: Heti
+ * URL: https://github.com/sivan/heti
+ * Author: Sivan [sun.sivan@gmail.com]
+ */@font-face{font-family:"Heti Hei";src:"Heti Hei SC","Heti Hei TC","Heti Hei JP","Heti Hei KR"}@font-face{font-family:"Heti Hei SC";src:local("PingFang SC Regular"),local("Heiti SC Regular"),local("Microsoft YaHei"),local("Source Han Sans CN Regular"),local("Noto Sans CJK SC Regular"),local("WenQuanYi Micro Hei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei TC";src:local("PingFang TC Regular"),local("Heiti TC Regular"),local("Microsoft Jhenghei"),local("Source Han Sans HK Regular"),local("Source Han Sans TW Regular"),local("Noto Sans CJK TC Regular"),local("WenQuanYi Micro Hei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei JP";src:local("Hiragino Sans GB W3"),local("Source Han Sans JP Regular"),local("Noto Sans CJK JP Regular"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei KR";src:local("Source Han Sans KR Regular"),local("Noto Sans CJK KR Regular"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei";font-weight:200;src:"Heti Hei SC Light","Heti Hei TC Light","Heti Hei JP Light","Heti Hei KR Light"}@font-face{font-family:"Heti Hei SC Light";font-weight:200;src:local("PingFang SC Light"),local("Heiti SC Light"),"Heti Hei SC Light Fallback",local("Source Han Sans CN Light"),local("Noto Sans CJK SC Light")}@font-face{font-family:"Heti Hei TC Light";font-weight:200;src:local("PingFang TC Light"),local("Heiti TC Light"),local("Microsoft Jhenghei Light"),local("Source Han Sans HK Light"),local("Source Han Sans TW Light"),local("Noto Sans CJK TC Light")}@font-face{font-family:"Heti Hei JP Light";font-weight:200;src:local("Source Han Sans JP Light"),local("Noto Sans CJK JP Light")}@font-face{font-family:"Heti Hei KR Light";font-weight:200;src:local("Source Han Sans KR Light"),local("Noto Sans CJK KR Light")}@font-face{font-family:"Heti Hei SC Light Fallback";font-weight:200;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei";font-weight:600;src:"Heti Hei SC Bold","Heti Hei TC Bold","Heti Hei JP Bold","Heti Hei KR Bold"}@font-face{font-family:"Heti Hei SC Bold";font-weight:600;src:local("PingFang SC Medium"),local("Heiti SC Medium"),"Heti Hei SC Bold Fallback",local("Source Han Sans CN Bold"),local("Noto Sans CJK SC Bold")}@font-face{font-family:"Heti Hei TC Bold";font-weight:600;src:local("PingFang TC Medium"),local("Heiti TC Medium"),local("Microsoft Jhenghei Bold"),local("Source Han Sans HK Bold"),local("Source Han Sans TW Bold"),local("Noto Sans CJK TC Bold")}@font-face{font-family:"Heti Hei JP Bold";font-weight:600;src:local("Hiragino Sans GB W6"),local("Source Han Sans JP Bold"),local("Noto Sans CJK JP Bold")}@font-face{font-family:"Heti Hei KR Bold";font-weight:600;src:local("Source Han Sans KR Bold"),local("Noto Sans CJK KR Bold")}@font-face{font-family:"Heti Hei SC Bold Fallback";font-weight:600;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei Black";font-weight:800;src:"Heti Hei SC Black","Heti Hei TC Black","Heti Hei JP Black","Heti Hei KR Black"}@font-face{font-family:"Heti Hei SC Black";font-weight:800;src:local("Lantinghei SC Heavy"),local("PingFang SC Semibold"),local("Heiti SC Medium"),"Heti Hei SC Black Fallback",local("Source Han Sans CN Heavy"),local("Noto Sans CJK SC Heavy")}@font-face{font-family:"Heti Hei TC Black";font-weight:800;src:local("Lantinghei TC Heavy"),local("PingFang TC Semibold"),local("Heiti TC Medium"),local("Microsoft Jhenghei Bold"),local("Source Han Sans HK Heavy"),local("Source Han Sans TW Heavy"),local("Noto Sans CJK TC Heavy")}@font-face{font-family:"Heti Hei JP Black";font-weight:800;src:local("Hiragino Sans GB W6"),local("Source Han Sans JP Heavy"),local("Noto Sans CJK JP Heavy")}@font-face{font-family:"Heti Hei KR Black";font-weight:800;src:local("Source Han Sans KR Heavy"),local("Noto Sans CJK KR Heavy")}@font-face{font-family:"Heti Hei SC Black Fallback";font-weight:800;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Song";src:local("Songti SC Regular"),local("Songti TC Regular"),local("SimSun")}@font-face{font-family:"Heti Song";font-weight:200;src:local("Songti SC Light"),local("Songti TC Light"),"Heti Song Light Fallback"}@font-face{font-family:"Heti Song Light Fallback";font-weight:200;src:local("SimSun")}@font-face{font-family:"Heti Song";font-weight:600;src:local("Songti SC Bold"),local("Songti TC Bold"),"Heti Song Bold Fallback"}@font-face{font-family:"Heti Song Bold Fallback";font-weight:600;src:local("SimSun")}@font-face{font-family:"Heti Song Black";font-weight:800;src:local("Songti SC Black"),local("SimSun")}@font-face{font-family:"Heti Kai";src:local("Kaiti SC Regular"),local("Kaiti TC Regular"),local("STKaiti"),local("Kaiti"),local("BiauKai")}@font-face{font-family:"Heti Kai";font-weight:600;src:local("Kaiti SC Bold"),local("Kaiti TC Bold")}@font-face{font-family:"Heti Kai Bold Fallback";font-weight:600;src:local("STKaiti"),local("Kaiti") local("BiauKai")}@font-face{font-family:"Heti Kai Black";font-weight:800;src:local("Kaiti SC Black"),local("Kaiti TC Black"),local("STKaiti"),local("Kaiti")}.heti{max-width:42em;font-size:16px;font-weight:400;-webkit-font-smoothing:subpixel-antialiased;line-height:1.5;overflow-wrap:break-word;word-wrap:break-word;hyphens:auto;letter-spacing:.02em}.heti::before,.heti::after{content:"";display:table}.heti::after{clear:both}.heti>*:first-child,.heti section>*:first-child,.heti td>*:first-child{margin-block-start:0 !important}.heti>*:last-child,.heti section>*:last-child,.heti td>*:last-child{margin-block-end:0 !important}.heti blockquote{margin-block-start:12px;margin-block-end:24px;margin-inline-start:32px;margin-inline-end:32px;padding-block-start:12px;padding-block-end:12px;padding-inline-start:16px;padding-inline-end:16px;background-color:rgba(0,0,0,.054)}@media(prefers-color-scheme: dark){.heti blockquote{background-color:rgba(255,255,255,.054)}}.heti figure{display:block;text-align:center}.heti figure>img{display:block;margin-inline-start:auto;margin-inline-end:auto}.heti hr{inline-size:30%;block-size:1px;margin-block-start:48px;margin-block-end:47px;margin-inline-start:auto;margin-inline-end:auto;border:0;background-color:#ccc}@media(prefers-color-scheme: dark){.heti hr{background-color:#404040}}.heti p{margin-block-start:12px;margin-block-end:24px;text-align:justify}.heti p:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti p:not(:lang(zh)){text-align:start}.heti pre{margin-block-start:12px;margin-block-end:12px;margin-inline-start:0;margin-inline-end:0;padding-block-start:12px;padding-block-end:12px;padding-inline-start:16px;padding-inline-end:16px;overflow:auto;font-family:"SFMono-Regular",consolas,"Liberation Mono",menlo,courier,monospace,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";white-space:pre;word-wrap:normal;border-radius:4px;background-color:rgba(0,0,0,.054)}@media(prefers-color-scheme: dark){.heti pre{background-color:rgba(255,255,255,.054)}}.heti pre code{margin:0;padding:0;border:0;border-radius:0;background-color:rgba(0,0,0,0);color:inherit}.heti:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti:not(:lang(zh)){letter-spacing:0}.heti a,.heti abbr,.heti code,.heti heti-spacing,.heti [lang=en-US]{letter-spacing:normal}.heti h1,.heti h2,.heti h3,.heti h4,.heti h5,.heti h6{position:relative;margin:0;margin-block-start:24px;margin-block-end:12px;font-weight:600}.heti h1{margin-block-end:24px;font-size:32px;line-height:48px}.heti h2{font-size:24px;line-height:36px}.heti h3{font-size:20px;line-height:36px}.heti h4{font-size:18px;line-height:24px}.heti h5{font-size:16px;line-height:24px}.heti h6{font-size:14px;line-height:24px}.heti h1,.heti h2,.heti h3{letter-spacing:.05em}.heti h1:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h1:not(:lang(zh)),.heti h2:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h2:not(:lang(zh)),.heti h3:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h3:not(:lang(zh)){letter-spacing:0}.heti h1+h2,.heti h2+h3,.heti h3+h4,.heti h4+h5,.heti h5+h6{margin-block-start:12px}.heti ul,.heti ol,.heti dl{margin-block-start:12px;margin-block-end:24px}.heti ul,.heti ol{padding-inline-start:32px}.heti ul ul,.heti ul ol,.heti ol ul,.heti ol ol{margin-block-start:0;margin-block-end:0}.heti ul{list-style-type:disc}.heti ol{list-style-type:decimal}.heti ul ul,.heti ol ul{list-style-type:circle}.heti ul ul ul,.heti ul ol ul,.heti ol ul ul,.heti ol ol ul{list-style-type:square}.heti li{list-style-type:unset}.heti table{box-sizing:border-box;table-layout:fixed;margin-block-start:12px;margin-block-end:24px;margin-inline-start:auto;margin-inline-end:auto;border-collapse:collapse;border-width:1px;border-style:solid;border-color:#ccc;word-break:break-word}@media(prefers-color-scheme: dark){.heti table{border-color:#404040}}.heti th,.heti td{padding-block-start:6px;padding-block-end:6px;padding-inline-start:8px;padding-inline-end:8px;border-width:1px;border-style:solid;border-color:#ccc}@media(prefers-color-scheme: dark){.heti th,.heti td{border-color:#404040}}.heti caption{caption-side:bottom;margin-block-start:2px;margin-block-end:-4px;font-size:14px;line-height:24px}.heti a{text-decoration:none}.heti a:hover{padding-block-end:1px;border-block-end:1px solid currentColor;text-decoration:none}.heti abbr[title]{padding-block-end:1px;border-block-end:1px dotted;text-decoration:none;cursor:help}.heti b,.heti strong{font-weight:600}.heti code{margin-inline-start:.25em;margin-inline-end:.25em;font-family:"SFMono-Regular",consolas,"Liberation Mono",menlo,courier,monospace,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-size:.875em}.heti dfn{font-weight:600}.heti dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dfn:not(:lang(zh)){font-weight:400}.heti em{font-weight:600}.heti figcaption{display:inline-block;vertical-align:top;font-size:14px;text-align:start}.heti i{font-style:italic}.heti ins,.heti u{padding-block-end:1px;border-block-end:1px solid;text-decoration:none}.heti mark{padding-block-start:2px;padding-block-end:2px;padding-inline-start:1px;padding-inline-end:1px;margin-inline-start:1px;margin-inline-end:1px;background-color:rgba(255,247,0,.88);color:inherit}@media(prefers-color-scheme: dark){.heti mark{background-color:rgba(77,74,0,.88)}}.heti q{quotes:"「" "」" "『" "』"}.heti q:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti q:not(:lang(zh)){quotes:initial;quotes:auto}.heti rt{font-size:.875em;font-weight:400}.heti small{font-size:.875em}.heti strong{font-weight:600}.heti sub,.heti sup{position:relative;margin-inline-start:.25em;margin-inline-end:.25em;font-size:.75em;font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-style:normal;line-height:1;vertical-align:baseline}.heti sub{bottom:-0.25em}.heti sup{top:-0.5em}.heti sup:target,.heti sup a:target{background-color:#dbedff}@media(prefers-color-scheme: dark){.heti sup:target,.heti sup a:target{background-color:#3a6188}}.heti summary{padding-inline-start:1em;outline:0;cursor:pointer}.heti summary::-webkit-details-marker{width:.6em;margin-inline-end:.4em}.heti u[title]{cursor:help;border-block-end-width:3px;border-block-end-style:double;border-block-end-color:rgba(0,0,0,.54)}@media(prefers-color-scheme: dark){.heti u[title]{border-block-end-color:rgba(255,255,255,.54)}}.heti address,.heti cite,.heti dfn,.heti dt,.heti em{font-style:normal}.heti address:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti address:not(:lang(zh)),.heti cite:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti cite:not(:lang(zh)),.heti dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dfn:not(:lang(zh)),.heti dt:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dt:not(:lang(zh)),.heti em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti em:not(:lang(zh)){font-style:italic}.heti abbr[title],.heti del,.heti ins,.heti s,.heti u{margin-inline-start:1px;margin-inline-end:1px}.heti,.heti--sans{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--serif{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic h1,.heti--classic h2,.heti--classic h3,.heti--classic h4,.heti--classic h5,.heti--classic h6{font-family:"Times New Roman",times,"Heti Kai Black",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-weight:800}.heti--classic blockquote,.heti--classic cite,.heti--classic q{font-family:"Times New Roman",times,"Heti Kai",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic figcaption,.heti--classic caption,.heti--classic th{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--hei{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--song{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--kai{font-family:"Times New Roman",times,"Heti Kai",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--columns-1,.heti--columns-2,.heti--columns-3,.heti--columns-4,.heti--columns-16em,.heti--columns-20em,.heti--columns-24em,.heti--columns-28em,.heti--columns-32em,.heti--columns-36em,.heti--columns-40em,.heti--columns-44em,.heti--columns-48em,.heti comma{max-width:none;column-gap:2em}.heti--columns-1 p,.heti--columns-2 p,.heti--columns-3 p,.heti--columns-4 p,.heti--columns-16em p,.heti--columns-20em p,.heti--columns-24em p,.heti--columns-28em p,.heti--columns-32em p,.heti--columns-36em p,.heti--columns-40em p,.heti--columns-44em p,.heti--columns-48em p,.heti comma p{margin-block-start:6px;margin-block-end:12px;text-indent:2em}.heti--columns-1{column-count:1}.heti--columns-2{column-count:2}.heti--columns-3{column-count:3}.heti--columns-4{column-count:4}.heti--columns-16em{column-width:16em}.heti--columns-20em{column-width:20em}.heti--columns-24em{column-width:24em}.heti--columns-28em{column-width:28em}.heti--columns-32em{column-width:32em}.heti--columns-36em{column-width:36em}.heti--columns-40em{column-width:40em}.heti--columns-44em{column-width:44em}.heti--columns-48em{column-width:48em}.heti--vertical{max-width:none;max-height:42em;writing-mode:vertical-rl;letter-spacing:.125em}.heti--vertical h1,.heti--vertical h2,.heti--vertical h3,.heti--vertical h4,.heti--vertical h5,.heti--vertical h6{text-align:start}.heti--vertical q{quotes:"「" "」" "『" "』"}.heti--ancient,.heti--poetry{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--ancient h1,.heti--ancient h2,.heti--ancient h3,.heti--ancient h4,.heti--ancient h5,.heti--ancient h6,.heti--poetry h1,.heti--poetry h2,.heti--poetry h3,.heti--poetry h4,.heti--poetry h5,.heti--poetry h6{font-family:"Times New Roman",times,"Heti Kai Black",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-weight:800;text-align:center}.heti--ancient h1 .heti-meta,.heti--ancient h2 .heti-meta,.heti--ancient h3 .heti-meta,.heti--ancient h4 .heti-meta,.heti--ancient h5 .heti-meta,.heti--ancient h6 .heti-meta,.heti--poetry h1 .heti-meta,.heti--poetry h2 .heti-meta,.heti--poetry h3 .heti-meta,.heti--poetry h4 .heti-meta,.heti--poetry h5 .heti-meta,.heti--poetry h6 .heti-meta{font-weight:400}@media screen and (min-width: 640px){.heti--ancient h1 .heti-meta,.heti--ancient h2 .heti-meta,.heti--ancient h3 .heti-meta,.heti--ancient h4 .heti-meta,.heti--ancient h5 .heti-meta,.heti--ancient h6 .heti-meta,.heti--poetry h1 .heti-meta,.heti--poetry h2 .heti-meta,.heti--poetry h3 .heti-meta,.heti--poetry h4 .heti-meta,.heti--poetry h5 .heti-meta,.heti--poetry h6 .heti-meta{position:absolute;line-height:inherit;text-indent:0;display:inline;margin-block-start:4px;margin-inline-start:8px}}.heti--ancient .heti-meta,.heti--poetry .heti-meta{line-height:24px;text-align:center;text-indent:0}.heti--ancient p{text-indent:2em}.heti--poetry p{text-align:center;text-indent:0}.heti--annotation p{margin-block-start:0;margin-block-end:0;line-height:2.25;text-indent:2em}.heti--annotation em{-webkit-text-emphasis:filled circle;-webkit-text-emphasis-position:under;text-emphasis:filled circle;text-emphasis-position:under right;font-weight:400}.heti--annotation em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti--annotation em:not(:lang(zh)){-webkit-text-emphasis:none;text-emphasis:none}.heti--annotation .heti-meta{margin-block-start:12px;margin-block-end:24px}.heti .heti-meta{display:block;text-indent:0}.heti .heti-verse{text-align:center;text-indent:0}.heti .heti-large{font-size:18px;line-height:24px}.heti .heti-x-large{font-size:20px;line-height:30px;letter-spacing:.05em}.heti .heti-small{font-size:14px;line-height:24px}.heti .heti-x-small{font-size:12px;line-height:18px}.heti .heti-list-latin{list-style-type:upper-latin}.heti .heti-list-latin ol{list-style-type:lower-roman}.heti .heti-list-latin ol ol{list-style-type:lower-latin}.heti .heti-list-han{list-style-type:cjk-ideographic}.heti .heti-list-han ol{list-style-type:decimal}.heti .heti-list-han ol ol{list-style-type:decimal-leading-zero}.heti .heti-fn{margin-block-start:59px;border-block-start:1px solid;border-block-start-color:#ccc;font-size:14px;font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";line-height:24px}@media(prefers-color-scheme: dark){.heti .heti-fn{border-block-start-color:#404040}}.heti .heti-fn ol{margin-block-start:12px;margin-block-end:0}.heti .heti-fn li:target{background-color:#dbedff}@media(prefers-color-scheme: dark){.heti .heti-fn li:target{background-color:#3a6188}}.heti .heti-hang{position:absolute;line-height:inherit;text-indent:0}.heti .heti-em{-webkit-text-emphasis:filled circle;-webkit-text-emphasis-position:under;text-emphasis:filled circle;text-emphasis-position:under right}.heti .heti-em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti .heti-em:not(:lang(zh)){-webkit-text-emphasis:none;text-emphasis:none}.heti .heti-ruby--inline{display:inline-flex;flex-direction:column-reverse;height:1.5em;vertical-align:top}.heti .heti-ruby--inline rt{display:inline;margin-bottom:-0.25em;line-height:1;text-align:center}.heti heti-spacing{display:inline}.heti heti-spacing+sup,.heti heti-spacing+sub{margin-inline-start:0}.heti .heti-spacing-start{margin-inline-end:.25em}.heti .heti-spacing-end{margin-inline-start:.25em}.heti heti-adjacent{display:inline;text-spacing-trim:space-all;unicode-bidi:isolate}.heti .heti-adjacent-half{margin-inline-end:-0.5em}.heti .heti-adjacent-quarter{margin-inline-end:-0.25em}
+
+:root{
+ --paper:#fff;--sub:#f8f9f8;--ink:#192b2b;--text:#31403e;--muted:#65716f;
+ --teal:#076f63;--wash:#eff7f4;--step:#9bc5b9;--dim:#e6f1ed;--line:#e0e7e4;--rule:#cddbd6;
+ --code:#f1f4f3;--tablehead:#f2f6f5;--amber:#986222;--red:#a04134;--hot:#fff8ef;--rose:#fcf4f2;
+ --bar:62px;--side:clamp(255px,21.7vw,316px);--size:17px;
+ --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Heti Hei",sans-serif;
+ --song:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Heti Song",serif;
+ color-scheme:light;scroll-padding-top:calc(var(--bar) + 32px);-webkit-text-size-adjust:100%;
+}
+:root[data-theme=paper]{--paper:#faf4e6;--sub:#f5efdf;--ink:#302d21;--text:#483f30;--muted:#766e5c;--teal:#526649;--wash:#eff0dd;--step:#adba98;--dim:#e5e8d2;--line:#e6ddcb;--rule:#d5cbb5;--code:#f0e9d8;--tablehead:#f2eddd;--hot:#f8ead4;--rose:#f8e9dc}
+:root[data-theme=dark]{color-scheme:dark;--paper:#18201f;--sub:#151c1b;--ink:#eff4f2;--text:#d4dcda;--muted:#a0b2af;--teal:#79d0b8;--wash:#1f312e;--step:#466d63;--dim:#243e39;--line:#2f403c;--rule:#445750;--code:#293532;--tablehead:#23312e;--hot:#362e23;--rose:#362725;--amber:#f0bb72;--red:#f49682}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{border:none;background:transparent;padding:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:inherit;border-radius:7px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),button[aria-expanded=true]:not(#toggle,.expand){background:var(--dim);color:var(--teal)}
+button,a{transition:background-color .16s,color .16s}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+::selection{background:var(--step);color:var(--ink)}
+.icon{display:block;flex-shrink:0}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.top{position:fixed;inset:0 0 auto;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);height:var(--bar)}
+.toolbar,.left,.tools,.brand{display:flex;align-items:center}
+.toolbar{height:100%;justify-content:space-between;padding-inline:clamp(17px,2vw,40px);gap:14px}
+.left{gap:17px;min-width:0}.tools{gap:5px}
+.toolbar button{width:36px;height:36px}
+#toggle{margin-left:-8px}
+.brand{gap:9px;color:var(--ink);font:700 22px/1 Georgia,serif;letter-spacing:-.8px}
+.brand svg{color:var(--teal);stroke-width:2.1}
+.docname{font-size:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted)}
+.crumb{color:var(--rule);font-weight:500}
+.divider{width:1px;height:18px;background:var(--line);flex:none}
+.tools .divider{margin-inline:10px 7px}
+#percentage{color:var(--teal);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.aa{font:500 21px/1 Georgia,serif;letter-spacing:-1px}
+#theme svg,#focus svg+svg,.zen #focus svg:first-child{display:none}
+[data-theme=plain] #theme svg:first-child,[data-theme=paper] #theme svg:nth-child(2),[data-theme=dark] #theme svg:last-child,.zen #focus svg+svg{display:block}
+.progress{position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none}
+.progress div{height:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform 80ms linear}
+.popup{position:absolute;right:22px;top:calc(100% + 8px);border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px;box-shadow:0 10px 32px #102d2417;animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px;font-size:14px}
+.switch{display:flex;align-items:center;background:var(--sub);border:1px solid var(--line);padding:3px;border-radius:8px;width:146px}
+.switch>button,.switch output{height:32px;flex:1;text-align:center;line-height:32px}
+.switch button[aria-pressed=true]{background:var(--dim);color:var(--teal);font-weight:600}
+.switch [data-font=serif]{font:600 15px var(--song)}
+#themebox button{display:flex;justify-content:flex-start;font-size:14px;gap:10px;padding:10px 12px;width:146px}
+#themebox i{width:19px;height:19px;border:1px solid #9996;border-radius:50%;background:#fff}
+#themebox [data-theme=paper] i{background:#f4ebd3}#themebox [data-theme=dark] i{background:#18201f}
+#themebox svg{visibility:hidden;margin-left:auto;color:var(--teal)}
+#themebox [aria-pressed=true] svg{visibility:visible}
+#rail{position:fixed;inset:var(--bar) auto 0 0;width:var(--side);z-index:8;background:var(--sub);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0 clamp(14px,1.4vw,22px);transition:transform .2s ease,visibility .2s}
+.railhead,.railfoot{display:flex;align-items:center;justify-content:space-between}
+.railhead{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.06em;padding:25px 7px 15px 10px}
+.railhead button{width:28px;height:28px;color:var(--muted)}
+nav{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding:3px 0 22px;flex:1;font-size:14px}
+nav a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;line-height:1.6;border-radius:6px}
+.toplink{align-items:center;font-weight:500;gap:10px}
+nav a:hover,.railfoot a:hover,.railfoot button:hover,footer a:hover,.brand:hover{color:var(--teal)}
+nav a[aria-current],.parent:has(a[aria-current]){background:var(--dim);color:var(--teal);font-weight:600}
+.chapter{margin-top:10px}
+.parent{display:flex;align-items:flex-start;color:var(--ink);border-radius:6px}
+.parent a{flex:1;font-weight:550;padding-right:0}
+.digit{font:500 12px/1.5 ui-monospace,Menlo,monospace;color:var(--teal);min-width:16px}
+.expand{width:28px;height:28px;margin:6px 3px 0 0;flex:none;color:var(--muted)}
+.expand svg{transition:transform .18s}
+.expand[aria-expanded=false] svg{transform:rotate(-90deg)}
+.sub{border-left:1px solid var(--rule);margin:2px 0 6px 17px;padding:0 0 0 8px}
+.sub a{font-size:13px;color:var(--muted);line-height:1.64;padding:6px 8px 6px 10px}
+.sub a[aria-current]{color:var(--teal)}
+.railfoot{padding:19px 10px calc(21px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.railfoot a,.railfoot button,footer a{display:inline-flex;gap:7px;align-items:center}
+main{margin-left:var(--side);padding:calc(var(--bar) + 42px) clamp(36px,6.1vw,120px) 0}
+.fold #rail,.zen #rail{transform:translateX(-100%);visibility:hidden}
+.fold main,.zen main{margin-left:0}
+.heti{max-width:920px;margin:auto;font-family:var(--sans);font-size:var(--size);line-height:1.97;letter-spacing:.014em;hyphens:none;-webkit-font-smoothing:antialiased}
+[data-font=serif] .heti{font-family:var(--song);letter-spacing:.026em}
+.heti :is(h1,h2,h3){color:var(--ink);letter-spacing:0;outline:none}
+.heti h1{margin:0 0 28px;min-height:153px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;line-height:1.25;font-family:var(--song);isolation:isolate}
+.title-line{display:flex;align-items:baseline;gap:4px;line-height:1.06}
+.name{font:700 clamp(52px,4.4vw,70px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.053em}
+.alias{font:400 20px var(--sans);letter-spacing:.012em;color:var(--muted)}
+.subject{font-weight:900;letter-spacing:.032em;font-size:clamp(29px,2.58vw,39px)}
+.plate{position:absolute;inset:50% 0 auto auto;transform:translateY(-50%);width:31%;max-height:180px;color:var(--teal);z-index:-1}
+.heti strong{color:var(--ink);font-weight:600}
+.heti em{color:var(--text);font-weight:500;font-family:var(--song)}
+.heti p{margin:0 0 1.1em;text-align:start}
+.heti :is(p,ul,ol,h2,h3){max-width:46em}
+.heti :is(h2,h3){text-wrap:pretty}
+.heti h2{margin:0 0 22px;font:800 1.65em/1.5 var(--song);letter-spacing:.016em}
+.ordinal{color:var(--teal)}
+.heti h3{font-size:1.21em;line-height:1.65;margin:2em 0 .82em;font-weight:600}
+.heti hr{width:100%;background:var(--line);margin:3.1em 0 2.7em}
+.heti .IMPORTANT+hr{display:none}
+.heti .IMPORTANT+hr+h2{margin-top:1.58em}
+.heti ul,.heti ol{padding-left:1.38em;margin:1em 0 1.35em}
+.heti li{padding-left:.25em;margin-bottom:.88em;text-align:start}
+.heti li::marker{color:var(--teal);font-weight:600}
+.heti li li{font-size:.97em;margin-top:.65em}
+.heti li p{margin:0}
+.heti code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:0;font-size:.83em;color:var(--text);background:var(--code);padding:.1em .26em;border-radius:4px;margin:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:anywhere}
+.heti strong code,.heti code.value{color:inherit}
+.heti strong code.value{color:var(--teal);background:none;letter-spacing:-.02em;font-size:1em;font-family:var(--sans);padding:0;white-space:normal}
+.heti a,.heti a:hover{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--step);text-underline-offset:.24em;border:0;padding-bottom:0;overflow-wrap:anywhere}
+.heti a:hover{text-decoration-color:var(--teal)}
+.heti p.sources{color:var(--muted);font-size:.86em;max-width:none;line-height:2}
+.heti .notice{--accent:var(--teal);--tint:var(--wash);padding:1.24em 1.6em 1.38em;margin:1.65em 0;border-radius:0 8px 8px 0;background:var(--tint);border-left:3px solid var(--accent)}
+.heti .IMPORTANT{margin-top:0}
+.heti .WARNING{--accent:var(--amber);--tint:var(--hot)}
+.heti .CAUTION{--accent:var(--red);--tint:var(--rose)}
+.notice .noticehead{display:block;color:var(--accent);line-height:1.55;font-size:1.08em;margin:0 0 .58em}
+.noticehead .sig{display:inline-block;vertical-align:-.19em;padding-right:.48em}
+.notice .noticehead strong,.notice li::marker{color:var(--accent)}
+.heti .notice :is(p,ol){max-width:none;margin:0}
+.heti .notice li:last-child{margin-bottom:0}
+.heti .notice code{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tablewrap{max-width:100%;overflow-x:auto;margin:1em 0 1.65em;border:1px solid var(--line);border-radius:8px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.heti table{width:100%;margin:0;border:none;font:400 max(14px,calc(var(--size) - 1.5px))/1.8 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.005em;word-break:normal;overflow-wrap:anywhere}
+.heti th,.heti td{vertical-align:top;padding:1em 1.13em;border:0;border-bottom:1px solid var(--line)}
+.heti td+td,.heti th+th{border-left:1px solid var(--line)}
+.heti th{background:var(--tablehead);font-weight:600;color:var(--ink);vertical-align:middle;padding-block:.78em;line-height:1.6;font-size:.94em}
+.heti tbody tr:last-child td{border-bottom:0}
+.heti tbody tr:hover{background:color-mix(in srgb,var(--wash) 60%,transparent)}
+.hypotheses th:first-child{width:24%}.hypotheses th:nth-child(2){width:20%}
+.hypotheses td:nth-child(-n+2)>strong:first-child{color:var(--teal)}
+.numbers table{min-width:51em;font-size:max(13px,calc(var(--size) - 2.5px))}
+.numbers :is(th,td){padding:.86em .85em;vertical-align:middle}
+.numbers th:nth-child(1){width:32%}.numbers th:nth-child(2){width:10%}.numbers th:nth-child(3){width:17%}.numbers th:nth-child(4){width:12%}.numbers th:nth-child(5){width:16%}
+.numbers tbody tr:last-child{background:var(--wash)}
+.numbers td:not(:first-child) strong{color:var(--teal)}
+.heti .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.85em 0;text-align:left;gap:2em;padding:1.4em 0;border-block:1px solid var(--rule);font:400 .92em/1.8 var(--sans)}
+.step{position:relative}
+.step time{display:block;color:var(--teal);font:600 .96em/1.5 ui-monospace,Menlo,monospace}
+.step .phase{display:block;font-weight:600;font-size:1.12em;color:var(--ink);margin:.37em 0 .35em}
+.step .sep{position:absolute;clip-path:inset(50%)}
+.step svg{position:absolute;right:-1.45em;top:2px;color:var(--teal)}
+footer{display:flex;justify-content:center;max-width:920px;margin:64px auto 0;border-top:1px solid var(--line);padding:34px 0 70px;font-size:14px;color:var(--muted)}
+#backTop{position:fixed;bottom:25px;right:18px;border-radius:50%;background:var(--paper);border:1px solid var(--line);width:38px;height:38px;color:var(--teal);box-shadow:0 2px 10px #102d2414}
+@media(max-width:1150px){main{padding-inline:4.4vw}.heti h1{min-height:130px}.subject{font-size:clamp(25px,2.6vw,30px)}.heti td{padding:.86em}.heti th{padding:.72em .85em}}
+@media(max-width:980px){
+ :root{--side:min(330px,86vw);--bar:56px}
+ #rail{transform:translateX(-100%);visibility:hidden}
+ .drawer #rail{transform:none;visibility:visible}
+ #scrim{position:fixed;z-index:7;inset:var(--bar) 0 0;background:#13262148}
+ .drawer body{overflow:hidden}
+ main{margin-left:0;padding:calc(var(--bar) + 30px) 6vw 0}
+ .docname,.crumb{display:none}
+ .heti h1{margin-bottom:24px}
+ .heti h2{font-size:1.48em}
+ .subject{font-size:clamp(24px,3.45vw,31px)}
+ #backTop{bottom:12px;right:10px}
+}
+@media(max-width:740px){
+ .heti .notice{padding:1.06em 1.1em 1.18em}
+ .heti{line-height:1.89;font-size:calc(var(--size) - 1px)}
+ .heti h1{min-height:104px;gap:9px}
+ .name{font-size:43px}.alias{font-size:16px}
+ .heti h2{font-size:1.38em;margin:0 0 .8em}.heti h3{font-size:1.14em}
+ .heti hr{margin-block:2.4em}
+ .heti .timeline{display:block;padding:1.2em 0}.step{padding-left:1.15em;border-left:2px solid var(--step)}.step+.step{margin-top:2.25em}
+ .step svg{top:auto;bottom:-1.73em;left:1em;transform:rotate(90deg)}
+ .hypotheses{border:0;border-radius:0}
+ .hypotheses :is(table,tbody,tr,td){display:block;width:100%;border:0}
+ .hypotheses thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .hypotheses tr{padding:1em 0;border-top:1px solid var(--rule)}
+ .hypotheses tr:last-child{border-bottom:1px solid var(--rule)}
+ .hypotheses td{padding:0}
+ .hypotheses td+td{margin-top:.88em}
+ .hypotheses td::before{content:attr(data-heading);display:block;font-size:.87em;color:var(--muted);font-weight:550;margin-bottom:.2em}
+ .numbers th:first-child,.numbers td:first-child{width:10em;position:sticky;left:0;box-shadow:1px 0 var(--line)}
+ .numbers td:first-child{background:var(--paper)}.numbers tr:last-child td:first-child{background:var(--wash)}
+ .heti ul,.heti ol{padding-left:1.2em}.heti li{padding-left:.04em}
+}
+@media(max-width:600px){
+ :root{--bar:54px}
+ .left{gap:9px}.brand{font-size:20px}.brand svg{display:none}
+ .tools{gap:1px}.tools .divider{margin:0 5px}
+ .toolbar{padding:0 12px 0 17px}
+ .popup{right:12px}
+ .heti h1{gap:8px;margin:0 0 23px;min-height:0}
+ .title-line{display:block;line-height:1}
+ .name{font-size:clamp(38px,10.8vw,49px);display:block}
+ .alias{font-size:14px;margin-left:-.46em;display:block;margin-top:5px}
+ .plate{top:-7px;transform:none;width:clamp(121px,37vw,168px);right:-7px}
+ .subject{font-size:clamp(19px,5.7vw,28px);letter-spacing:.018em;margin-top:6px}
+ main{padding:calc(var(--bar) + 26px) 5.3vw 0}
+ .heti .notice{padding:.94em 1em 1.03em}
+ .notice .noticehead{font-size:1.035em}
+ .heti .IMPORTANT+hr+h2{margin-top:1.65em}
+ .heti h2{font-size:1.29em}
+ .heti .tablewrap{margin-top:0}
+ .heti code{margin-inline:.035em}
+ .heti .hypotheses table{font-size:calc(var(--size) - 1px)}
+ .heti .numbers table{font-size:max(13px,calc(var(--size) - 3px))}
+ #backTop{opacity:.84}
+}
+@media(max-width:355px){#focus{display:none}.tools .divider{margin:0 2px}.notice .noticehead{font-size:1em}.noticehead .sig{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:18mm 16mm}
+ :root{--bar:0px;--paper:white!important;--ink:#172521!important;--text:#202622!important;--muted:#555!important;--teal:#005748!important;--line:#cbd7d2!important;--wash:#eff7f4!important;--sub:#fff!important;--code:#f1f3f2!important;--tablehead:#edf2f0!important;--hot:#fff8ef!important;--rose:#fcf4f2!important;--red:#943231!important;--amber:#805414!important;--size:10.5pt!important;color-scheme:light}
+ #rail,.top,#scrim,footer,#backTop{display:none!important}
+ main{margin:0;padding:0}
+ .drawer body{overflow:visible}
+ .heti{font-size:10.5pt;line-height:1.78;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .heti h1{min-height:111px}.name{font-size:38px}.subject{font-size:25px}.heti h2{font-size:16pt}
+ h1,h2,h3,hr{break-after:avoid-page}
+ tr,.notice,figure{break-inside:avoid-page}
+ .heti .tablewrap{overflow:visible}
+ .heti table,.heti .numbers table{min-width:0;font-size:9pt}
+ .heti tr :is(td,th){padding:.56em .67em}
+ .heti .numbers th:nth-child(1){width:29%}
+ .heti .numbers th:nth-child(3){width:18%}
+ .heti .numbers th:nth-child(5){width:17%}
+ .heti :is(ul,ol,p){max-width:none}
+}
+.zen .heti,.zen footer{max-width:44em}
+.zen :is(.docname,.brand,.crumb,.left .divider){display:none}
+.zen .top:not(:hover,:focus-within){background:var(--paper);border-color:transparent}
+.zen .toolbar{opacity:.15;transition:opacity .2s}.zen .top:is(:hover,:focus-within) .toolbar{opacity:1}
+@media (hover:none){.zen .toolbar{opacity:.55}}
+.numbers .field{display:block;white-space:nowrap;font-size:.91em;letter-spacing:-.01em;color:var(--muted)}
+.numbers .field code{padding:0;background:none;margin:0;color:inherit;font-size:.84em}
+.numbers th:first-child{width:29%}
+.numbers th:nth-child(3){width:18%}
+.numbers th:nth-child(5){width:17%}
+.numbers th{padding-inline:.7em}
+@media (max-width:740px){
+ .numbers table{min-width:48em}
+ .numbers th:first-child,.numbers td:first-child{width:min(10em,36vw)}
+ .numbers th:nth-child(3){width:9.2em}
+ .numbers th:nth-child(5){width:8.2em}
+ .numbers th:nth-child(6){width:7.2em}
+ .numbers th:nth-child(4){width:6.3em}
+ .numbers th:nth-child(2){width:5.2em}
+}
+@media (min-width:430px) and (max-width:600px){.plate{top:-14px}}
+@media screen and (max-width:740px){
+ .heti .hypotheses{overflow:visible}
+ .heti .hypotheses td+td{border:0}
+ .heti .hypotheses td code:not(.value){padding-inline:0;margin:0}
+}
+@media screen and (max-width:355px){.heti h2{font-size:1.15em}.heti h2 .ordinal{letter-spacing:-.12em}}
+.heti h1:not(.cover){min-height:auto;display:block;font-size:1.7em;margin:2em 0 1em}
+.heti h1.cover .single-title{font-size:clamp(31px,3.2vw,46px);font-weight:800;line-height:1.35;max-width:68%;text-wrap:pretty;overflow-wrap:anywhere}
+.heti h1.cover.long .single-title{font-size:clamp(26px,2.4vw,35px)}
+.heti :is(h4,h5,h6){line-height:1.6;font-size:1.06em}
+nav a{overflow-wrap:anywhere}
+nav a>span:last-child{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.sub a{padding-left:calc(10px + var(--depth,0)*.7em);display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-block:0;margin-block:10px}
+.sub a[aria-current]{box-shadow:0 0 0 3px var(--dim)}
+.heti :is(img,video){max-width:100%;height:auto;vertical-align:middle;border-radius:5px}
+.heti p>img:only-child{display:block;margin:1.5em auto}
+.heti pre{background:var(--sub);border:1px solid var(--line);max-width:100%;border-radius:8px;line-height:1.62;margin:1em 0 1.6em;overflow:auto}
+.heti pre code{font-size:.87em;letter-spacing:0;white-space:pre;background:none;word-break:normal}
+.heti blockquote:not(.notice){margin:1.3em 0;border-left:3px solid var(--step);background:var(--sub);padding:.85em 1.1em}
+.heti blockquote>:last-child{margin-bottom:0}
+.heti .notice .noticehead.inline{display:inline}
+.heti .task{list-style:none}
+.heti .task input{margin-left:-1.35em;margin-right:.32em;accent-color:var(--teal)}
+.heti .simple table{table-layout:auto;min-width:min(100%,24em)}
+.heti .simple table:not(.hypotheses table){min-width:min(168em,calc(var(--columns,2)*7em))}
+.heti .simple th{width:auto;min-width:4.8em}
+.heti .simple td{min-width:4.8em}
+.heti figure.timeline{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+.heti figure.vertical{display:block}
+.vertical .step+.step{margin-top:2.3em}.vertical .step svg{top:auto;bottom:-1.73em;left:1em;transform:rotate(90deg)}
+.heti .picture-link{font-size:.9em;overflow-wrap:anywhere}
+#intro:focus{outline:none}
+@media(max-width:740px){
+ .heti .hypotheses td{text-align:left!important}
+ .heti h1.cover .single-title{font-size:clamp(24px,4.9vw,31px);max-width:65%}
+ .heti h1.cover.long .single-title{font-size:clamp(22px,4.7vw,30px)}
+ .heti h1.cover:has(.single-title){min-height:21vw}
+ .heti h1.cover .single-title+.plate{top:50%;transform:translateY(-50%);width:34%}
+ .heti .title-line:has(.alias){max-width:62%}
+ .heti .title-line .name{overflow-wrap:anywhere}
+}
+</style>
+<script>
+const hosted=false;const initial={};const notify=()=>{};
+const root=document.documentElement,pref='moye:clip-9b214649cbbaa733e30e5f3a:';
+function get(k,f){if(hosted)return initial[k]||f;try{return localStorage.getItem(pref+k)||f}catch{return f}}
+function save(k,v){if(hosted){notify('setting',{k,v});return}try{localStorage.setItem(pref+k,v)}catch{}}
+root.dataset.theme=get('theme','plain');root.dataset.font=get('font','sans');root.style.setProperty('--size',get('size',17)+'px');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+</script></head><body>
+<header class="top"><div class="toolbar">
+<div class="left">
+<button id="toggle" aria-label="切换目录" title="切换目录" aria-controls="rail" aria-expanded="true"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+<span class="divider"></span>
+<a href="#intro" class="brand" title="回到开头"><svg width="21" height="21" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg><span>墨页</span></a>
+<span class="crumb">/</span><span class="docname">显化助手（Manifestly）深度案例拆解：增长、流量、产品演化与商业化复盘</span></div>
+<div class="tools"><span id="percentage" aria-label="阅读进度">0%</span><span class="divider"></span>
+<button id="type" aria-label="字体与字号" title="字体与字号" aria-controls="fontbox" aria-expanded="false"><span class="aa">Aa</span></button>
+<button id="theme" aria-label="阅读配色" title="阅读配色" aria-controls="themebox" aria-expanded="false"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg><svg width="19" height="19" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+<button id="focus" aria-label="专注阅读" title="专注阅读" aria-pressed="false"><svg width="18" height="18" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg width="18" height="18" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div></div>
+<div class="progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+<div class="popup" id="fontbox" hidden>
+<div class="row"><label>字号</label><div class="switch adjust"><button id="smaller" aria-label="减小字号" title="减小字号" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="px"></output><button id="larger" aria-label="增大字号" title="增大字号" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div></div>
+<div class="row"><label>字体</label><div class="switch"><button data-font="sans">黑体</button><button data-font="serif">宋体</button></div></div></div>
+<div class="popup" id="themebox" hidden>
+<button data-theme="plain"><i></i>白色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button data-theme="paper"><i></i>米色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button data-theme="dark"><i></i>深色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div></header>
+<div id="scrim" hidden></div><aside id="rail" aria-label="文档导航"><div class="railhead">文档目录<button id="hide" aria-label="收起目录" title="收起目录" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></button></div>
+<nav aria-label="文档目录"><a href="#intro" class="toplink" aria-current="location"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span>核心结论先行</span></a><div class="chapter"><div class="parent"><a href="#part-1" title="0. 审计前置：前序 AI 报告与「点点 AI」的五大误判纠偏"><span class="digit">01</span><span>审计前置：前序 AI 报告与「点点 AI」的五大误判纠偏</span></a></div></div><div class="chapter"><div class="parent"><a href="#part-2" title="1. 全局操盘时间线：从免费蓄水到四次关键转向"><span class="digit">02</span><span>全局操盘时间线：从免费蓄水到四次关键转向</span></a></div></div><div class="chapter"><div class="parent"><a href="#part-3" title="2. 增长（Growth）：为什么它能甩开早发竞品近 10 倍？"><span class="digit">03</span><span>增长（Growth）：为什么它能甩开早发竞品近 10 倍？</span></a></div></div><div class="chapter"><div class="parent"><a href="#part-4" title="3. 流量（Traffic &amp; ASO）：精准截流 iOS 品类大词，安卓端严重折损"><span class="digit">04</span><span>流量（Traffic &amp; ASO）：精准截流 iOS 品类大词，安卓端严重折损</span></a><button class="expand" aria-controls="sub3" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub3"><a href="#part-5" title="3.1 iOS 国区 ASO：吃透第一品类词与差异化方法词" style="--depth:0">1 iOS 国区 ASO：吃透第一品类词与差异化方法词</a><a href="#part-6" title="3.2 外部自然种草 vs 素人铺稿：为什么“英文平替”最能打？" style="--depth:0">2 外部自然种草 vs 素人铺稿：为什么“英文平替”最能打？</a><a href="#part-7" title="3.3 安卓渠道的隐形失血" style="--depth:0">3 安卓渠道的隐形失血</a></div></div><div class="chapter"><div class="parent"><a href="#part-8" title="4. 社交媒体与私域运营：三账号人设矩阵与「教程即招募」"><span class="digit">05</span><span>社交媒体与私域运营：三账号人设矩阵与「教程即招募」</span></a><button class="expand" aria-controls="sub4" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub4"><a href="#part-9" title="社媒运营最值得拆解的 3 个战术细节：" style="--depth:0">社媒运营最值得拆解的 3 个战术细节：</a></div></div><div class="chapter"><div class="parent"><a href="#part-10" title="5. 产品迭代（Product Iteration）：游戏化留存 + 版权危机倒逼出的资产壁垒"><span class="digit">06</span><span>产品迭代（Product Iteration）：游戏化留存 + 版权危机倒逼出的资产壁垒</span></a><button class="expand" aria-controls="sub5" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub5"><a href="#part-11" title="5.1 把枯燥的心理练习做成「可感知的游戏化微交互」" style="--depth:0">1 把枯燥的心理练习做成「可感知的游戏化微交互」</a><a href="#part-12" title="5.2 生死劫破局：从「搬运现成音频」转向「个人句库 + AI 定制 Sub」" style="--depth:0">2 生死劫破局：从「搬运现成音频」转向「个人句库 + AI 定制 Sub」</a><a href="#part-13" title="5.3 全天候多触点渗透与新形态探索" style="--depth:0">3 全天候多触点渗透与新形态探索</a></div></div><div class="chapter"><div class="parent"><a href="#part-14" title="6. 变现（Monetization）：踩过游戏化重氪的坑，退回克制的工具订阅"><span class="digit">07</span><span>变现（Monetization）：踩过游戏化重氪的坑，退回克制的工具订阅</span></a><button class="expand" aria-controls="sub6" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub6"><a href="#part-15" title="6.1 当前定价矩阵与历史遗留内购（国区 App Store 实查）" style="--depth:0">1 当前定价矩阵与历史遗留内购（国区 App Store 实查）</a><a href="#part-16" title="6.2 两次付费墙反噬与一次关键纠偏" style="--depth:0">2 两次付费墙反噬与一次关键纠偏</a></div></div><div class="chapter"><div class="parent"><a href="#part-17" title="7. 竞品格局（Competitors）：前有海外巨头，后有 2026 像素级拆解者"><span class="digit">08</span><span>竞品格局（Competitors）：前有海外巨头，后有 2026 像素级拆解者</span></a></div></div><div class="chapter"><div class="parent"><a href="#part-18" title="8. 总结归纳：它做对了哪些关键事？有什么可直接借鉴？"><span class="digit">09</span><span>总结归纳：它做对了哪些关键事？有什么可直接借鉴？</span></a><button class="expand" aria-controls="sub8" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub8"><a href="#part-19" title="8.1 显化助手做对的 6 件关键事（以及踩过的 3 个大坑）" style="--depth:0">1 显化助手做对的 6 件关键事（以及踩过的 3 个大坑）</a><a href="#part-20" title="8.2 给 AI / 垂直精神消费产品创业者的 4 条可复用打法" style="--depth:0">2 给 AI / 垂直精神消费产品创业者的 4 条可复用打法</a></div></div></nav>
+<div class="railfoot"><a href="data:text/markdown;charset=utf-8;base64,IyDmmL7ljJbliqnmiYvvvIhNYW5pZmVzdGx577yJ5rex5bqm5qGI5L6L5ouG6Kej77ya5aKe6ZW/44CB5rWB6YeP44CB5Lqn5ZOB5ryU5YyW5LiO5ZWG5Lia5YyW5aSN55uYCgo+IFshSU1QT1JUQU5UXQo+ICoq5qC45b+D57uT6K665YWI6KGMKirvvJrmmL7ljJbliqnmiYvvvIhpT1Mg5Zu95Yy6IGAxLDc1NWAg6K+E5YiGIC8gYDQuOWAg5YiG77yM6aKG5YWI5pys5Zyf56ys5LqM5ZCN6L+RICoqMTAg5YCNKirvvInlubbpnZ7lpJbnlYzku6XkuLrnmoTigJzpnaDlsI/nuqLkuaboo4Llj5jniIbnuqLnmoTph47nlJ/ni6znq4vlvIDlj5HlsI/lt6XlhbfigJ3vvIzogIzmmK/kuIDmlK/mi6XmnIkgKirjgIznpL7kuqTmuLjmiI/lpKfljoLmjqfogqHog4zmma/vvIjnjqnlkKfmr43lhazlj7jmjIHogqEgNjcuMzUl77yJKyDmiYvmuLjlj5HooYzlupXlrZAgKyDliY3nvo7lm6Iv5b6u5Y2aL+eZvuW6puS6p+WTgei0n+i0o+S6uui/nue7reWIm+S4muOAjSoqIOWfuuWboOeahOato+inhOWGm+S9nOWTgeOAggo+IOWug+ecn+ato+i3kemAmueahOWinumVv+mjnui9ruaYr++8mioq55SoIDcg5Liq5pyI57qv5YWN6LS55YWo5Yqf6IO96JOE5rC05pSS5LiL5Y+j56KR5bqV5bqnIOKGkiDnsr7lh4blnoTmlq0gQXBwIFN0b3Jl44CM5pi+5YyW44CN5ZOB57G76K+NIEFTTyDnrKzkuIAg4oaSIOeUqOiHquiQpeS4k+WutuWPt++8iOaWueazleiuuuW5sui0p+iAjOmdnuehrOW5v++8ieS9juaIkOacrOaNleiOt+mrmOaEj+WQkeS6uue+pCDihpIg5Zyo6YGt6YGHIEIg56uZ6Z+z6aKR5pCs6L+Q5L+h5Lu75Y2x5py65LiO5ri45oiP6YGT5YW35Y+Y546w5Y+N5Zms5ZCO77yM6Z2g44CM5Liq5Lq65Y+l5bqTICsgQUkg5a6a5Yi2IFN1YiArIOWkmuerr+mrmOmikeeLgiBB44CN5a6M5oiQ5LuO4oCc5YaF5a655raI6ICX5ZOB4oCd5Yiw4oCc5Liq5Lq66LWE5Lqn5aSN55So5bel5YW34oCd55qE5oOK6Zmp6LeD6L+B44CCKioKCi0tLQoKIyMgMC4g5a6h6K6h5YmN572u77ya5YmN5bqPIEFJIOaKpeWRiuS4juOAjOeCueeCuSBBSeOAjeeahOS6lOWkp+ivr+WIpOe6oOWBjwoK5Z+65LqO5pys5Zyw5Y+C6ICD5oql5ZGKIFvmmL7ljJbliqnmiYvmoYjkvovmi4bop6MuaHRtbF0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG9jdW1lbnRzL+aYvuWMluWKqeaJi19SZXNlYXJjaF8yMDI2MTIyNS/mmL7ljJbliqnmiYvmoYjkvovmi4bop6MuaHRtbCnjgIHlsI/nuqLkuablhajph4/ooaXph4for4Hmja7ljIUgW+aYvuWMluWKqeaJi1/lsI/nuqLkuabosIPnoJQubWRdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9kaW5nMS9NYW5pZmVzdGx5X+Wwj+e6ouS5puWPluivgS/mmL7ljJbliqnmiYtf5bCP57qi5Lmm6LCD56CULm1kKeOAgeW3peWVhuepv+mAj+WPiiBBcHAgU3RvcmUgNzYg5p2h6YCQ5a2X6K+E6K665Y6f5paH5Lqk5Y+J5qC46aqM77yM5b+F6aG75YWI5o6o57+75LqU5aSE5p6B5piT6K+v5a+85Yaz562W55qE6ZSZ6K+v6K6k55+l77yaCgp8IOWuoeiuoee7tOW6piB8IOWJjeW6j+aKpeWRiiAvIOeCueeCuSBBSSDnmoTljp/mnInop4LngrkgfCDkuqTlj4nlj5bor4Hov5jljp/nmoTnnJ/lrp7mg4XlhrUgfCDlhbPplK7lrp7or4HmnaXmupAgfAp8LS0tfC0tLXwtLS18LS0tfAp8ICoqMS4g5Zui6Zif5bqV54mMKiogfCDliY3luo/miqXlkYrku4Xms6jmhI/liLDlvIDlj5HogIXlkI3np7Dlj5jmm7TvvIzmjInmma7pgJrni6znq4vlsI/lm6LpmJ/op4bop5Lnu5nlu7rorq4gfCDljp/kuLvkvZMgKirljJfkuqzngbXngbXkuYUqKiDmmK/mi7/ov4fniYjlj7fnmoTmiYvmuLjlm6LpmJ/vvIjljIXlkI3lkKsgYC5nYW1lcy5g77yJ77ybMjAyNi4wMyDmlrDkuLvkvZMgKirljJfkuqzlpKfpgZPnn6XluLgqKiDnlLEgKirjgIznjqnlkKfjgI1BcHAg5q+N5YWs5Y+477yI5YyX5Lqs6buY5aWR56C05Yaw56eR5oqA77yJ5o6n6IKhIDY3LjM1JSoq77yb5Yib5aeL5Lq65Y+36Ieq6L+w5Li6ICoq5YmN576O5ZuiL+W+ruWNmi/nmb7luqbkuqflk4HotJ/otKPkurrjgIHntK/orqHono3otYQgNTAwMCDkuIcqKiB8IOW3peWVhuiusOW9leOAgeWMheWQjSBgY29tLmxsaW5naml1LmdhbWVzLm1hbmlmZXN0bHlg44CBW+S4u+mhtV9jdXJyeeaYvuWMluWKqeaJiy5qc29uXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvZGluZzEvTWFuaWZlc3RseV/lsI/nuqLkuablj5bor4Ev5Y+W6K+BL+WinuihpS/kuLvpobVfY3VycnnmmL7ljJbliqnmiYsuanNvbikgfAp8ICoqMi4g5pen5biW5Zue6K6/55yf55u4KiogfCDliY3luo/miqXlkYrlsIbigJzkuIDlubTlkI7lm57ml6fluJbmlZnnlKjmiLfkuIrmiYvigJ3lpYnkuLrluLjmgIHljJbnsr7nu4bov5DokKXlhbjojIPvvIzkuJTnp7Dml6Dms5Xnoa7orqTkuKTlj7fmmK/lkKblkIzkuIDlm6LpmJ8gfCDpgJDooYzmoLjlr7nor4Torrrml7bpl7Tlj5HnjrDvvJpg5pi+5YyW5Yqp5omLYXBwYCDkuI4gYHNhcmHogIHluIhgIOeahCA4IOadoeaXp+W4luWbnuiuvyoq5YWo6YOo5Y+R55Sf5ZyoIDIwMjYtMTItMjQg5ZCM5LiA5aSpKirvvIzor53mnK/lj6XlvI/pq5jluqbkuIDoh7TvvJvmraTliY3mlbDmnIjlrZjlnKjkuKXph43nmoTlrqLmnI3mlq3moaPvvIjms6jplIDml6DkurrnkIbjgIFCdWcg5peg5Lq65Zue77yJ44CC6ZuG5Lit5oyW5Z2f5Zue6K6/5a6e5Li66YWN5ZCI5a6Y572R44CMMjEg5aSp5pi+5YyW5pWF5LqL44CN6ZW/5paH5pys5a6e6aqM5a6k5pG45bqV6ZyA5rGCIHwgW1N0ZXAyX+WtmOaho+S6pOWPieaguOWvuS5tZF0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL2RpbmcxL01hbmlmZXN0bHlf5bCP57qi5Lmm5Y+W6K+BL+WPluivgS9TdGVwMl/lrZjmoaPkuqTlj4nmoLjlr7kubWQp44CBW+ivhOiuuuWOn+ivneaguOWvueihqC5tZF0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL2RpbmcxL01hbmlmZXN0bHlf5bCP57qi5Lmm5Y+W6K+BL+WPluivgS/or4Torrrljp/or53moLjlr7nooagubWQpIHwKfCAqKjMuIOWklumDqOenjeiNieS4juijguWPmCoqIHwg54K554K5IEFJIOWjsOensOWwj+e6ouS5puebm+ihjOKAnOWhq+mCgOivt+eggemAgSA3IOWkqeS8muWRmOKAneKAnEtPTCDov5TkvaPluKbotKfigJ3igJzmnIjljaEgMzDigJM2MCDlhYPigJ0gfCAqKue6r+WxnuWkp+aooeWei+W5u+iniSoq44CC5YWo56uZ5pyA5aSa54K56LWeIDE1NiDmnaHljrvph43moLfmnKzkuK3vvIzpnZ7lrpjmlrnmjqjojZDku4UgKio1IOevh++8iOWQiOiuoSAyOTIg6LWe77yM5Y2V56+H5Y2gIDcxLjIl77yJKirvvJvlsI/nuqLkuabnq5nlhoXkupLloavpgoDor7fnoIHmoLfmnKzkuLogKiowKirvvIjllK/kuIDnnJ/lrp7pgoDor7fnoIEgYFQ5QTRQMmAg5Ye6546w5ZyoIEFwcCBTdG9yZSDor4TorrrljLrvvInvvJvlm6LpmJ/or5XmsLTntKDkurrmjInnqL/pk7rph4/lm6Dlv5jliKDmj5DnpLror43lvZPlnLrnv7vovaYgfCBbQULmo4DntKLmoLjmn6UubWRdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9kaW5nMS9NYW5pZmVzdGx5X+Wwj+e6ouS5puWPluivgS/lj5bor4Ev5aKe6KGlL0FC5qOA57Si5qC45p+lLm1kKeOAgVtDROajgOe0ouaguOafpS5tZF0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL2RpbmcxL01hbmlmZXN0bHlf5bCP57qi5Lmm5Y+W6K+BL+WPluivgS/lop7ooaUvQ0Tmo4DntKLmoLjmn6UubWQp44CBW+ivpuaDhV/pkrHnqIvkvLzplKYyLmpzb25dKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9kaW5nMS9NYW5pZmVzdGx5X+Wwj+e6ouS5puWPluivgS/lj5bor4Ev5aKe6KGlL+ivpuaDhV/pkrHnqIvkvLzplKYyLmpzb24pIHwKfCAqKjQuIOaguOW/g+WKn+iDveivnueUn+WKqOWboCoqIHwg5YmN5bqP5oql5ZGK5bCG4oCc6Z+z6aKR5raI5aSx4oCd4oCc6LSo55aR6Z+z6aKR5p2l5rqQ4oCd5L2c5Li65a2k56uL6K+E6K6655Wl6L+HIHwgMjAyNSDlubQgNuKAkzcg5pyI54iG5Y+RICoq44CM6Z+z6aKR56qB54S25LiL5p62ICsg55So5oi3IDEg5pif5oyH5o6n55uX55SoIEIg56uZIFN1YiBNYWtlciDpmLLnm5fpn7PpopHjgI0qKiDnmoToh7Tlkb3kv6Hku7vljbHmnLrvvJvov5nnm7TmjqXlgJLpgLzlm6LpmJ/lnKggMyDkuKrmnIjlkI7lkK/liqggKipBSSDkuKrmgKfljJYgU3ViIOWumuWItuWGhea1iyoq77yM5oqK54mI5p2D6buR5rSe5Y+Y5oiQ5LqG5pyA5qC45b+D55qE55WZ5a2Y5LiO5LuY6LS55aOB5Z6SIHwgW+WbveWMuuaWh+Wtl+ivhOiuuue0ouW8lS5jc3ZdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0RvY3VtZW50cy/mmL7ljJbliqnmiYtfUmVzZWFyY2hfMjAyNjEyMjUv5pWw5o2uL+WbveWMuuaWh+Wtl+ivhOiuuue0ouW8lS5jc3Yp77yI6K+E6K66IGAxMjkxNzExNDc3NmAg562J77yJIHwKfCAqKjUuIOWPmOeOsOS4juWuieWNk+aKmOaNnyoqIHwg5YmN5bqP5oql5ZGK5pyq5ouG6KejIDY5LjnigJM5OSDlhYPoo4Xmia7mnKzotKjvvIzkuZ/mnKrnn6XlronljZPkuLrkvZXmkJzkuI3liLAgfCDlm6LpmJ/mm77nhafmkKzmuLjmiI/msKrph5HpgLvovpHllK7ljZYgKiozMCDlpKkgNjkuOeKAkzk5IOWFg+iZmuaLn+eBteWuoC/ms5XlmajvvIjmmJ/lpJzpu5HnjKvjgIHlrojmiqTnmb3ni5DnrYnvvIkqKu+8jOWvvOiHtOWMheaciOS8muWRmOmqguKAnOWFheS6humSsei/mOS4jeiDveeUqOKAne+8jOWQjuWcqCAzLjMuMCDooqvov6vlubblhaXorqLpmIXvvJvlronljZPnq6/liJnlm6DkuLvmtYHllYblupflkIzlkI3or43jgIzmmL7ljJbliqnmiYvjgI3ooqvlroHms6LnlYXmg7Pova/ku7bvvIjnnIvmnb/lt6XlhbfvvInljaDmja4gKyDnsbvnm67lrqHmoLjkuKXvvIzooqvov6votbDlrpjnvZHoo7ggQVBLIOWIhuWPkSB8IEFwcCBTdG9yZSDlhoXotK3muIXljZXjgIHlsI/nsbPlupTnlKjllYblupfmo4DntKLjgIFb5a6Y572R5LiL6L296aG1XShodHRwczovL2xpYW95dTAwOS5jb20vd2ViL3poLUhhbnMvZG93bmxvYWQvaW5kZXguaHRtbCkgfAoKLS0tCgojIyAxLiDlhajlsYDmk43nm5jml7bpl7Tnur/vvJrku47lhY3otLnok4TmsLTliLDlm5vmrKHlhbPplK7ovazlkJEKCuaYvuWMluWKqeaJi+S7jiAyMDI0IOW5tCAxMiDmnIggMTcg5pel6aaW5Y+R6Iez5LuK77yIdjMuNi4w77yJ77yM57uP5Y6G5LqG5p6B5Li65riF5pmw55qE5Zub5Liq5ryU6L+b6Zi25q6177yI5a6M5pW054mI5pys6K6w5b2V6KeBIFvniYjmnKzoioLngrkuY3N2XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb2N1bWVudHMv5pi+5YyW5Yqp5omLX1Jlc2VhcmNoXzIwMjYxMjI1L+aVsOaNri/niYjmnKzoioLngrkuY3N2Ke+8ie+8mgoKYGBgbWVybWFpZApmbG93Y2hhcnQgTFIKICAgIFAxWyLpmLbmrrXkuIDvvJrlhY3otLnok4TmsLTmnJ8gKDIwMjQuMTIgLSAyMDI1LjA2KSJdIC0tPiBQMlsi6Zi25q615LqM77ya5ZWG5Lia5YyW6Zi155eb5pyfICgyMDI1LjA3IC0gMjAyNS4xMCkiXQogICAgUDIgLS0+IFAzWyLpmLbmrrXkuInvvJrnuqDlgY/kuI7lhoXmtYvmnJ8gKDIwMjUuMTEgLSAyMDI2LjA5KSJdCiAgICBQMyAtLT4gUDRbIumYtuauteWbm++8mui1hOS6p+WkjeeUqOS4juWHuua1t+acnyAoMjAyNi4xMCAtIDIwMjYuMTIpIl0KCiAgICBQMSAtLS0gRDFbIue6r+WFjei0ueaXoOW5v+WRiiArIOWRqOabtDLniYg8YnIvPumdoOWuh+WumeadpeS/oeS4juWco+Wkmue6s+mHiuaUvuegtOWciDxici8+Ni035pyI54iG5Y+RQuermemfs+mikeadpea6kOWNseacuiJdCiAgICBQMiAtLS0gRDJbIummluWPkTIyM+WkqSh2Mi4wLjEp5LiK57q/6K6i6ZiFK+mCgOivt+WlluWKsTxici8+56CN5YWN6LS56aKd5bqmK+aOqDMw5aSpOTnlhYPpq5jku7foo4Xmia48YnIvPuaWh+Wtl+ivhOiuuuWdh+aYn+S7jjQuNDTmmrTot4zoh7MzLjY4Il0KICAgIFAzIC0tLSBEM1sidjIuNy4w6YeN5paw5YWN6LS55byA5pS+6YeK5pS+5rOV5LiO5Y6G5Y+y5p2l5L+hPGJyLz7mjqjmlrDnlKjmiLc35aSp5YWN6LS55omT5Y2h6JClPGJyLz4yMDI2LjAz546p5ZCn5q+N5YWs5Y+45o6n6IKh5paw5Li75L2T5oiQ56uLIl0KICAgIFA0IC0tLSBENFsidjIuOS43LTMuMy4w5omT6YCa5Liq5Lq65Y+l5bqTK0FJ5a6a5Yi2U3ViPGJyLz7kuIrnur9BcHBsZSBXYXRjaOW8ukHlkIzmraXkuI436K+t6KiA5Ye65rW3PGJyLz7noI3mjonoo4Xmia7ljZXljZblubblhaXkvJrlkZgr5LiK57q/MjHlpKnmlYXkuovlrp7pqozlrqQiXQpgYGAKCi0tLQoKIyMgMi4g5aKe6ZW/77yIR3Jvd3Ro77yJ77ya5Li65LuA5LmI5a6D6IO955Sp5byA5pep5Y+R56ue5ZOB6L+RIDEwIOWAje+8nwoK5a+55q+U5pep5a6DIDI3IOWkqeS4iue6v+OAgeW5tOi0ueabtOS+v+WunO+8iDQ4IOWFgy/lubTvvInnmoTmnKzlnJ/nq57lk4EgYFlvdSBDYW5g77yIMTc3IOivhOWIhu+8ie+8jOaYvuWMluWKqeaJi+enr+e0r+S6hiAqKjEsNzU1IOS4quWbveWMuuivhOWIhu+8iDkzLjglIOS4uuS6lOaYn++8iSoq77yM5YW25aKe6ZW/6LWi5ZyoKiroioLlpY/pobrluo8qKuS4jioq6auY6aKR5b6u5Lmg5oOv6ZKp5a2QKirvvJoKCjEuICoq6ZW/6L6+IDIyMyDlpKnnmoTjgIzpm7bllYbkuJrljJbok4TmsLTjgI3lu7rnq4vlj6PnopHlir/og70qKgogICAtIOWcqCAyMDI0LjEyIOmmluWPkeiHsyAyMDI1LjA3LjI477yIdjIuMC4x77yJ5pW05pW0IDcg5Liq5aSa5pyI6YeM77yM5Lqn5ZOB5Z2a5oyBKirlrozlhajlhY3otLnjgIHml6Dlub/lkYrjgIHkuIDlkajmm7TmlrDkuKTniYgqKuOAggogICAtIOWcqOKAnOeOhOWtpi/ouqvlv4PngbXigJ3ov5nkuKrlpKnnhLblhYXmu6HlibLpn63oj5zmiJLlpIflv4PnmoTotZvpgZPvvIzigJzlhY3otLnml6DlpZfot68gKyDnlYzpnaLlubLlh4DmsrvmhIjigJ3mnKzouqvlsLHmmK/mnIDlvLroo4Llj5jotKfluIHjgIIyMDI1IOW5tCA1IOaciO+8iOi/nOaXqeS6jumCgOivt+WlluWKseS4iue6v+WJje+8ie+8jOWwseacieeUqOaIt+WcqOWVhuW6l+eVmeiogO+8mirigJzpgJrov4fluJblrZDlronliKnnu5nkuoblh6Dnmb7kuKrkurrov5nkuKphcHDvvIzmmK/miJHop4nlvpfnjrDlnKjluILpnaLkuIrlgZrnmoTmnIDlpb3nmoTpspzoirFhcHDvvIzogIzkuJTlhY3otLnnnJ/nmoTlvojoia/lv4PigJ0q44CCCjIuICoq5YWI55So5L2O6Zeo5qeb44CM5oOF57uq5a6J5oWw5YmC44CN6I635a6i77yM5YaN55So44CM6auY6aKR6K6h5pWw5Zmo44CN6ZSB5L2P5pel5rS7KioKICAgLSDmlrDnlKjmiLfkuI3pnIDopoHmh4LlpI3mnYLnmoTmmL7ljJbmtYHmtL7vvIznrKzkuIDlpKnmiZPlvIDlsLHog73nnIvkuIDlsIHjgIzlroflrpnmnaXkv6HjgI3vvIjmr4/ml6Xlrprml7bkvKDorq/vvIznsbvkvLzpq5jlhbHpuKPlv4PnkIbnrb7mlofvvInmiJbot5/nnYDlgZogMyDliIbpkp/jgIzlnKPlpJrnurPmg4Xnu6rph4rmlL7jgI3jgIIKICAgLSDnlZnlrZjliJnpnaDmnKzlnJ/lnIjlsYLmnoHluqbkuIrnmL7nmoQgKirjgIzlvLogQSAvIOeLgiBB44CN77yI6auY6aKR54K55Ye76IKv5a6a6K+t6K6h5pWw77yM5pyJ5Lq65Zyo6K+E6K665Yy65Y+N6aaI6Ieq5bex54K55Yiw5LqGIDUsNzAwIOasoe+8iSoqICsgKirmoYzpnaLlsI/nu4Tku7YqKu+8jOaKiuS9jumikeiuuOaEv+WPmOaIkOS6huexu+S8vOKAnOaVsueUteWtkOacqOmxvOaUkuWKn+W+t+KAneeahOavj+aXpemrmOmikeW+ruWKqOS9nOOAggozLiAqKumCgOivt+ijguWPmOeahOecn+WunuaViOaenOi+ueeVjO+8mumUpuS4iua3u+iKseiAjOmdnuS4u+W8leaTjioqCiAgIC0gdjIuMC4xIOW8leWFpeKAnOmCgOivt+WlveWPi+iOt+emj+WIqeWlluWKseKAne+8jOiZveWcqCBBcHAgU3RvcmUg6K+E6K665Yy65Y+v6KeB6Zu25pif55So5oi35pmSIDYg5L2N6YKA6K+356CB77yI5aaCIGBUOUE0UDJg77yJ77yM5Lul5Y+K56ys5LiJ5pa55biW5o+Q5Y+K4oCc5Y+v5Lul5YWR5o2i5Lya5ZGY4oCd77yM5L2G5Zyo5bCP57qi5Lmm5YWo56uZ5bm25pyq5b2i5oiQ5LqS5aGr5Yi35bGP5r2u44CC6L+Z6K+05piOKirnp4Hlr4bmgKfovoPlvLrnmoTlv4PnkIYv54G15oCn5bel5YW377yI5b6I5aSa5Lq65LiN5oOz6K6p54af5Lq655+l6YGT6Ieq5bex5Zyo5pi+5YyW5aSN5ZCI5oiW5pq05a+M77yJ5aSp54S25LiN6YCC5ZCI54af5Lq656S+5Lqk5by66KOC5Y+YKirvvIzoh6rnhLblj6PnopHkuI7mkJzntKLmiKrmtYHov5zmr5TpgoDor7fnoIHph43opoHjgIIKCi0tLQoKIyMgMy4g5rWB6YeP77yIVHJhZmZpYyAmIEFTT++8ie+8mueyvuWHhuaIqua1gSBpT1Mg5ZOB57G75aSn6K+N77yM5a6J5Y2T56uv5Lil6YeN5oqY5o2fCgrmiorlpJbpg6jlhoXlrrnmkJzntKLkuI7llYblupflhazlvIDmo4DntKLmlL7lnKjkuIDotbfvvIjljp/lp4vmo4DntKLmlbDmja7op4EgW0FwcGxl5pCc57Si5Y2B6K+N5a+554WnLmNzdl0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG9jdW1lbnRzL+aYvuWMluWKqeaJi19SZXNlYXJjaF8yMDI2MTIyNS/mlbDmja4vQXBwbGXmkJzntKLljYHor43lr7nnhacuY3N2KSDkuI4gW0FwcGxl5pCc57Si5Y6f5aeL6L+U5Zue6aG65bqPLmNzdl0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG9jdW1lbnRzL+aYvuWMluWKqeaJi19SZXNlYXJjaF8yMDI2MTIyNS/mlbDmja4vQXBwbGXmkJzntKLljp/lp4vov5Tlm57pobrluo8uY3N2Ke+8ie+8jOWPr+S7peeci+WIsOS4gOadoSoq5p6B5bqm5YGP56eR5L2G6auY5pWI55qE5ryP5paXKirvvJoKCiMjIyAzLjEgaU9TIOWbveWMuiBBU0/vvJrlkIPpgI/nrKzkuIDlk4Hnsbvor43kuI7lt67lvILljJbmlrnms5Xor40KCnwg5qOA57Si6K+N57G75Z6LIHwg5Luj6KGo5YWz6ZSu6K+NIHwg5Zu95Yy66L+U5Zue6aG65L2NIC8g5oC75pWwIHwg6aaW5L2N56ue5ZOBIHwg5rWB6YeP562W55Wl6K+K5patIHwKfC0tLXwtLS18LS0tfC0tLXwtLS18CnwgKirmoLjlv4Plk4Hnsbvor40gLyDlk4HniYzor40qKiB8IGDmmL7ljJZg44CBYOaYvuWMluWKqeaJi2AgfCAqKuesrCAxIOWQjSoqIC8gNDPjgIEqKuesrCAxIOWQjSoqIC8gNDQgfCAqKuaYvuWMluWKqeaJiyoqIHwgKirnu53lr7nmiqTln47msrMqKuOAguebtOaOpeeUqOi1m+mBk+WQjeOAjOaYvuWMluOAjeWBmuS4u+agh+mimO+8jOaJv+aOpeaJgOacieazm+enjeiNieWQjueahOWVhuW6l+S4u+WKqOaQnOe0oiB8CnwgKirpq5jlo4HlnpLmlrnms5Xorrror40qKiB8IGDlnKPlpJrnurPph4rmlL7ms5Vg44CBYOaDhee7qumHiuaUvmAgfCAqKuesrCAzIOWQjSoqIC8gMTnjgIEqKuesrCA2IOWQjSoqIC8gNDUgfCDph4rmlL7ms5Xnu4PkuaAgfCAqKuaegeS9s+WJr+W8leaTjioq44CC6K+E6K665Yy65aSn6YeP55So5oi35Zug4oCc5Zyj5aSa57qz6YeK5pS+5byV5a+85pyA5rWB55WF4oCd5YWl5Z2R77yM56ue5LqJ5bqm6L+c5L2O5LqO5Yal5oOzIHwKfCAqKuaIkOeGn+azm+W3peWFt+ivjSoqIHwgYOiCr+WumuivrWDjgIFg5oSf5oGp5pel6K6wYCB8IOesrCAyNSDlkI0gLyA0M+OAgeesrCAzOSDlkI0gLyA0MSB8IFllcywgSSBhbeOAgeWwj+eGiuaEn+aBqeaXpeiusCB8IOiAgeeJjOWNleWTgeebmOi4nu+8jOmdoOmAmueUqOivreW9leaIluaXpeiusOivjeW+iOmavuaKouWIsOWJjeaOkuabneWFiSB8CnwgKirpq5jng63lpLHlrojor40gLyDlnIjlsYLpu5Hor50qKiB8IGDlkLjlvJXlipvms5XliJlg44CBYOaEv+aZr+adv2DjgIFg5Yal5oOzYOOAgWBzdWJgIHwgKirliY0gNTAg5pyq5Ye6546wKiogfCDmmL7ljJZWZWxh44CBYmUgaGVy44CBTm935Yal5oOz44CBU3Vi5Lqk5Y+LIHwgKirmmI7mmL7nn63mnb8qKu+8muWJr+agh+mimOWGmeS6hmDlhqXmg7NzdWJg77yM5L2G5pCcIGBzdWJgIOWHuuadpeWFqOaYr+S6muaWh+WMluS6pOWPi+i9r+S7tu+8m+S4lOa8j+aOieS6hiBg5ZC45byV5Yqb5rOV5YiZYCDlkowgYOaEv+aZr+adv2Ag55qE5qCH6aKY5p2D6YeNIHwKCiMjIyAzLjIg5aSW6YOo6Ieq54S256eN6I2JIHZzIOe0oOS6uumTuueov++8muS4uuS7gOS5iOKAnOiLseaWh+W5s+abv+KAneacgOiDveaJk++8nwoK5Zyo5bCP57qi5Lmm5YWo56uZ5pyA5aSa54K56LWe5qC35pys77yIW0FC5qOA57Si5qC45p+lLm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvZGluZzEvTWFuaWZlc3RseV/lsI/nuqLkuablj5bor4Ev5Y+W6K+BL+WinuihpS9BQuajgOe0ouaguOafpS5tZCnvvInkuK3vvIznnJ/mraPot5Hlh7rmnaXnmoTlpJbpg6jpq5jovazljJbliIflhaXngrnlj6rmnInkuKTkuKrvvJoKMS4gKirjgIzmtbflpJboi7HmlofmmL7ljJYgQXBwIOeahOS4reaWh+WFqOiDveW5s+abv+OAjSoq77yI5Luj6KGo5L2c77yaYOeQs3ph5piv5oiRYOOAiuS4gOS4quS4reaWh+aYvuWMlmFwcOOAi++8jOS7hSAxMDkg57KJ5Lid5Y205ou/5YiwICoqMjA4IOi1niAvIDg5IOiXjyoq77yM5pS26JePL+eCuei1nuavlOmrmOi+viA0Mi44Je+8ie+8muatpOWJjeWwj+e6ouS5puaYvuWMluWciOa1geihjOaOqOiNkOa1t+WkluiLseaWh+eJiCBgTWFuaWZlc3Q6IDI0LzdgIOaIlumrmOS7t+eahCBgSSBhbWDvvIjmnIjotLkgNjgg5YWD77yJ77yM5aSn6YeP5Zu95YaF55So5oi35Y2h5Zyo4oCc55yL5LiN5oeC6Iux5paH55WM6Z2iICsg6LS14oCd77yM5pi+5YyW5Yqp5omL5Lul4oCc5Y6f55Sf5Lit5paHICsg5YaF572uIEFJIOS4jiBTdWIgKyDmm7TkvY7ku7fmoLzigJ3nsr7lh4bmib/mjqXkuobov5nmibnnjrDmiJDpnIDmsYLjgIIKMi4gKirjgIzop6PlhrPpgJrnlKggQUkg5YGa5LiN5aW955qE5Z6C55u055eb54K544CNKirvvIjku6PooajkvZzvvJpg8J+SkOaYvuWMlueOqeWutueOsuWtkGDvvInvvJrnlKjmiLfoh6rlt7HnlKggQ2hhdEdQVC/osYbljIXlgZrlnKPlpJrnurPph4rmlL7ml7bigJxBSSDlup/or53lpKrlpJrlrrnmmJPliIblv4PigJ3vvIzogIzmmL7ljJbliqnmiYvlm7rljJbkuobmoIflh4bkuInpl67lj6Uv5Lmd5aSn5oOF57uq5rWB56iL77yM6ZqP5byA6ZqP57uD44CCCgo+IFshV0FSTklOR10KPiAqKuWPjemdouaVmeadkO+8mue0oOS6uuehrOW5v+mTuueov+WHoOS5jumbtui9rOWMlioqCj4g5Y+W6K+B5oqT5Yiw5LqG6LSm5Y+3IGDpkrHnqIvkvLzplKZg77yIMiDnsonkuJ3vvInlnKggMjAyNSDlubQgMTAg5pyI6L+e5Y+R5Lik56+H55aR5Ly85oyJ56i/5o6o5bm/5biW77yIW+ivpuaDhV/pkrHnqIvkvLzplKYuanNvbl0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL2RpbmcxL01hbmlmZXN0bHlf5bCP57qi5Lmm5Y+W6K+BL+WPluivgS/lop7ooaUv6K+m5oOFX+mSseeoi+S8vOmUpi5qc29uKeOAgVvor6bmg4Vf6ZKx56iL5Ly86ZSmMi5qc29uXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvZGluZzEvTWFuaWZlc3RseV/lsI/nuqLkuablj5bor4Ev5Y+W6K+BL+WinuihpS/or6bmg4Vf6ZKx56iL5Ly86ZSmMi5qc29uKe+8ie+8jOato+aWh+ern+acquWIoOaOieWPkeeov+aMh+S7pCAqKmDigJzvvIjlr7nnnYDlsY/luZXmvJTnpLrvvInigJ1gKiog5ZKMICoqYOKAnOWuneWtkOS7rCBJT1MgMi4154mI5pysIOabtOaWsOS6hiDku4rlpKnlj6/ku6Xlj5HkuIDnr4cg5YWz5LqO5pi+5YyW5Yqp5omLMi4154mI5pys55qE5YaF5a654oCdYCoq77yM57uT5p6c5LuF6I63IDE1IOi1nuS4jiAzIOi1nuOAgTAg5p2h6K+E6K6644CC5Zyo5bCP57qi5Lmm6YeN5bqm5Z6C55u05ZyI5bGC77yM5rKh5pyJ55yf5a6e57uD5Lmg5L2T5oSf6IOM5Lmm55qE56Gs5bm/6YCa56i/5a6M5YWo5peg5pWI44CCCgojIyMgMy4zIOWuieWNk+a4oOmBk+eahOmakOW9ouWkseihgAror4TorrrljLrpq5jpopHlh7rnjrAgKuKAnOWuieWNk+W6lOeUqOWVhuW6l+aJvuS4jeWIsOKAnSrjgIEq4oCc5a6J5Y2T546w5Zyo5oCO5LmI5LiN6IO95LiL6L295LqG4oCdKuOAgue7j+aguOafpe+8jOWbveWGheWwj+exs+W6lOeUqOWVhuW6l+S4reOAjOaYvuWMluWKqeaJi+OAjeWQjeensOW3suiiq+WPpuS4gOasvuaXoOWFs+WKnuWFrOeci+adv+i9r+S7tu+8iOWugeazoueVheaDs+i9r+S7tu+8ieWNoOaNru+8jOWKoOS4iuWbveWGheWuieWNk+WVhuW6l+WvueWhlOe9ly/mmL7ljJbnsbvlhoXlrrnlrqHmoLjmnoHkuKXvvIzlm6LpmJ/lj6rog73pgJrov4flrpjnvZEgW2xpYW95dTAwOS5jb21dKGh0dHBzOi8vbGlhb3l1MDA5LmNvbS93ZWIvemgtSGFucy9kb3dubG9hZC9pbmRleC5odG1sKSDlvJXlr7znlKjmiLfigJzot7Plh7rlvq7kv6HmtY/op4jlmagg4oaSIOS4i+i9vSAxNTMuNyBNQiDlronoo4XljIXvvIjkuJTml6fniYggMi45LjUg5peg5rOV6KaG55uW5a6J6KOF77yM5Y246L296YeN6KOF5Lya5Lii5pys5Zyw5pWw5o2u77yJ4oCd77yM5bm25pu+5ZyoIDIwMjUg5bm05bqV5YmN6KKr6L+r6YeH5Y+W4oCc5a6J5Y2T5YWN6LS544CBaU9TIOiuoumYheaUtui0ueKAneeahOWmpeWNj+etlueVpe+8jOmAoOaIkOaYvuiRl+eahOi3qOerr+a1geWkseOAggoKLS0tCgojIyA0LiDnpL7kuqTlqpLkvZPkuI7np4Hln5/ov5DokKXvvJrkuInotKblj7fkurrorr7nn6npmLXkuI7jgIzmlZnnqIvljbPmi5vli5/jgI0KCuihpem9kOesrOS4ieWdl+aLvOWbvuWQju+8jOaYvuWMluWKqeaJi+WcqOWwj+e6ouS5pueahOecn+WunuiHquiQpeebmOS4jeaYr+KAnOWPjOi0puWPt+KAne+8jOiAjOaYryoq44CM5Yib5aeL5Lq6IElQICsg5Lqn5ZOB57uP55CG5pWZ57uDIElQICsg5ZOB54mM5a6i5pyN5a6Y5Y+344CN55qE5LiJ5Y+355+p6Zi1KirvvIjmgLvorqHnuqYgKioxLjEg5LiH57KJ5Lid44CBMjYuOCDkuIfojrfotZ7kuI7mlLbol48qKu+8jOivpuingSBb6LSm5Y+35o6S5p+lLm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvZGluZzEvTWFuaWZlc3RseV/lsI/nuqLkuablj5bor4Ev5Y+W6K+BL+WinuihpS/otKblj7fmjpLmn6UubWQp77yJ77yaCgp8IOefqemYteinkuiJsiB8IOi0puWPt+aYteensO+8iOWwj+e6ouS5puWPt++8iSB8IOeyieS4nSAvIOi1nuiXjyB8IOWGheWuueWumuS9jeS4jueIhuasvuaVsOaNriB8IOaJv+aLheeahOa8j+aWl+iBjOiDvSB8CnwtLS18LS0tfC0tLXwtLS18LS0tfAp8ICoq5Yib5aeL5Lq65LiT5a625Y+3KiogfCBgY3VycnnmmL7ljJbliqnmiYtg77yIYG1pdHN1aTA1MTBg77yJIHwgKio3LDI5NCoqIC8gKioxMy42IOS4hyoqIHwg6K6y5bqV5bGC6K6k55+l77yI44CK56We57uP5Y+v5aGR5oCn44CL44CK6KeG6KeJ5YyW5a6M5YWo5pS755Wl44CL44CK5ZC45byV5Yqb5rOV5YiZ5pyA5aSn6K+v5Yy644CL77yJ44CB5a6e6aqM5a6k5paw546p5rOV77yM5Li75Yqo5Y6756ys5LiJ5pa55a6J5Yip5biW5LiL6Zeu55So5oi3ICrigJznlKjnmoTlkovor7TlkYDigJ0qIHwgKirlu7rnq4vkuJPkuJrkv6Hku7vog4zkuaYqKuOAgeaLm+WLn+WHuua1t+S4juaguOW/g+enjeWtkOWFseWIm+eUqOaItyB8CnwgKipQTSAvIOWvvOW4iOW5sui0p+WPtyoqIHwgYOaYvuWMluWKqeaJi3NhcmHogIHluIhg77yIYDExMDY3MTA0MDQ0YO+8iSB8ICoqMywwNTMqKiAvICoqMTIuNSDkuIcqKiB8IOaXqeacn+mdoOWklue9keeIhueBqyBBU01SIOWKqeecoOmfs+mike+8iDEzNOKAkzQ1MSDotZ7vvInotbflj7fmlJLnsonvvJvmoLjlv4PniIbmrL7lhajmmK8qKuehrOaguOaWueazleaLhuinoyoq77yI44CK5rW35aSW5peg6ISR5b+15pi+5YyW5rOV44CLKioxLDAzNCDotZ4qKuOAgeOAiuWfuuS6jkFJ55qEc3Vi5a6a5Yi25rWB56iL44CLKio4MTgg6LWeLzIwMCDor4QqKuOAgeOAiumrmOmYtnN1YuenkeWtpuWItuS9nOatpemqpOOAiyoqNzQ4IOi1nioq44CB44CK5pi+5YyW5Li76KaB5rWB5rS+44CLKio2MDEg6LWeKirvvIkgfCAqKumhtuWxguWFrOWfn+a1gemHj+aKk+aJiyArIOaWsOWKn+iDveWGhea1i+aLm+WLn+axoCoq77yI572u6aG26K+E6K665a+85rWBYOS6pOa1gTbnvqRg77yJIHwKfCAqKuWTgeeJjOWuouacjeWumOWPtyoqIHwgYOaYvuWMluWKqeaJi2FwcGDvvIhgNDkzMjgxNzQzODVg77yJIHwgKio2MDYqKiAvICoqNywyNDkqKiB8IOe9rumhtuaWsOS6uiAzIOWkqeWunuaTjeaVmeeoi++8iDIzMCDotZ7vvInjgIHkuqflk4Hoh6rov7DnrZTnlpHvvIgzNzYg6LWe77yJ44CB5ZyI5bGC6K+v5Yy657qg5YGP77yI44CK6LSi5a+M5pyA5aSn6K+v5Yy644CLMjMxIOi1nu+8ieOAgeeJiOacrOabtOaWsOmAmuefpe+8iOS7hSAx4oCTOCDotZ7vvIkgfCAqKuaQnOe0ouiQveeCueaJv+aOpSArIOWuieijhS/llK7lkI7nrZTnlpEgKyDnp4Hln5/liIbmtYEqKu+8iOivhOiuuuKAnOaWsOaJi+KAnemihiA3IOWkqea4heWNleOAgeaVhemanOW8leWvvOaJvuWuouacjSBgRW1tYWDvvIkgfAoKKijms6jvvJrlrpjnvZHigJzlhbPms6jmiJHku6zigJ3pnZnmgIHpobXlj6bmoIfmnInlsI/nuqLkuablj7cgYDYzODEyOTYwMzcxYO+8jOS9huaMiemSruS7hei3s+Wwj+e6ouS5pummlumhte+8jOS4juS4iui/sOS4ieWPt+Wdh+S4jeWMuemFje+8jOezu+acquabtOaWsOeahOaXp+WPt+aIlumdmeaAgeWNoOS9jeOAgikqCgojIyMg56S+5aqS6L+Q6JCl5pyA5YC85b6X5ouG6Kej55qEIDMg5Liq5oiY5pyv57uG6IqC77yaCgoxLiAqKuOAjOaWueazleW5sui0p+W4luOAjeS4juOAjOeJiOacrOabtOaWsOW4luOAjemrmOi+viA2MCDlgI3nmoTkupLliqjlt64qKgogICAtIOWcqCBgc2FyYeiAgeW4iGAg5Y+35LiK77yMNyDnr4fmlrnms5XorrrorrLop6PnmoTngrnotZ7kuK3kvY3mlbDpq5jovr4gKio2MDEg6LWeKirvvIzogIznm7TmjqXllorjgIrwn5KQ5Yqp5omL5pSv5oyB5a6a5Yi2c3Vi5LqG44CL44CK5Lya5pyJ5q+U6L6D5aSn55qE5pu05paw44CL5LuFICoqNu+9njE1IOi1nioq77yb5a6Y5Y+355u05o6l5Y+R44CK5pi+5YyW5Yqp5omLMy4044CL5LuFICoqMiDotZ4qKuOAggogICAtICoq5omT5rOV5ZCv56S6KirvvJrlhazln5/nrpfms5Xlj6rnu5nigJznlKjmiLfoh6rlt7Hog73nlKjnmoTmlrnms5Uv6YG/5Z2R4oCd5o6o5rWB77yM5LiN57uZ4oCc5L2g55qE6L2v5Lu25pu05paw5LqG4oCd5o6o5rWB44CC5pyA6auY5pWI55qE5LiA56+H56yU6K6w44CK5Z+65LqOQUnnmoRzdWLlrprliLbmtYHnqIvjgIvvvIg4MTgg6LWeIC8gNDIzIOiXjyAvIDIwMCDor4TvvInmraPmmK8qKuWFiOaKiiBTdWIg5Yi25L2c55qE5a6M5pW05q2l6aqk5ouG5piO55m977yM5YaN6aG65rC05o6o6Iif6K+04oCc5oiR5Lus5q2j5Zyo5YGaIEFJIOWumuWItuW3peWFt++8jOaDs+ivleeahOWuneWtkOaJozHov5vlhoXmtYvigJ0qKuKAlOKAlOaKiuS4gOevh+eIhuasvuW5sui0p+W4luWQjOaXtuWPmOaIkOS6hiAyMDAg5p2h6K+E6K6655qE6ZyA5rGC6LCD56CU5rGg5LiO56eN5a2Q55So5oi3576k5YWl5Y+j44CCCjIuICoq5ZyI5bGC6buR6K+d5LiO56ym5Y+35L2T57O755qE54af57uD6L+Q55So77yIYPCfkpBgIC8gYOmynOiKsWAgLyBga2R5YCAvIGDni4JBYCAvIGBzcGDvvIkqKgogICAtIOWumOWPt+S4jiBQTSDlj7cgNjAg56+H6L+R5pyf5qC35pys5Lit77yMKio0MCXvvIgyNCDnr4fvvInlnKjmoIfpopjkuK3kvb/nlKggYPCfkpBgIOabv+S7o+aIluS8tOmaj+KAnOaYvuWMluKAnSoq77yM5q2j5paH5LiO55So5oi36K+E6K666auY6aKR5L2/55SoIGBrZHlg77yI6IKv5a6a6K+t77yJ44CBYOeLgkFg77yI6auY6aKR54K55Ye7L+m7mOW/teiCr+Wumuivre+8ieOAgWBzcGDvvIjnibnlrprlr7nosaEv5aSN5ZCI5pi+5YyW77yJ44CBYDNE5Y+N5YqoYO+8iOeOsOWunumYu+WKm++8ieOAguWQjOi1m+mBk+W8gOWPkeiAheebtOiogCAq4oCc5Liq5Yir5a2X5pWF5oSP5YaZ6ZSZ5LiN54S25a655piT6L+d6KeE4oCdKuOAgueUqOWvueWciOWxgum7keivne+8jOaXouaYr+inhOmBv+W5s+WPsOeOhOWtpuWuoeaguOmjjuaOp+eahOS/neaKpOiJsu+8jOS5n+aYr+iuqeaguOW/g+eOqeWutuS4gOecvOiupOWHuuKAnOiHquW3seS6uuKAneeahOi6q+S7veaal+WPt+OAggozLiAqKuengeWfn+i9u+mSqeWtkOS4juaXp+W4luKAnOaMluWdn+Wbnuiuv+KAneeahOWPjOWIg+WJkSoqCiAgIC0gKirovbvpkqnlrZDorr7orqEqKu+8mumAmui/h+OAiuesrOS4gOasoeeUqOaYvuWMluWKqeaJi++8jOW7uuiuruWFiOWBmjPku7bkuovjgIvlvJXlr7zor7vogIXlnKjor4TorrrljLrmiaPigJzmlrDmiYvigJ3pooblj5bjgIw3IOWkqeaYvuWMluaJk+WNoea4heWNleOAje+8jOWQjOaXtuWcqCBBcHAg5YaF572u4oCc5paw5rOo5YaM5YWN6LS56L+bIDcg5aSp5omT5Y2h6JCl4oCd5Y+K5a6Y572R5LyB5b6u5a6i5pyN6ZO+77yIYHdvcmsud2VpeGluLnFxLmNvbS9rZmlkLy4uLmDvvInjgIIKICAgLSAqKuaMluWdn+Wbnuiuv+eahOW+l+S4juWksSoq77yaMjAyNiDlubQgMTIg5pyIIDI0IOaXpeWboumYn+mbhuS4reWbnuiuv+S4pOi0puWPt+WOhuWPsuivhOiuuu+8jOi/vemXrueUqOaItyAq4oCc5Lik5LiH5a2X5piv5YaZ5oiQ5LiA5pW05q615pWF5LqL6L+Y5piv55+t5Y+l77yf4oCdKuOAgSrigJzplIHlsY/lgZzov5jmmK/kuq7lsY/lgZzvvJ/igJ0q77yM5o+Q6Zeu5pa55byP6Z2e5bi45LiT5Lia77yI55u05o6l5Yy65YiGIEJ1ZyDlpI3njrDkuI7kuqflk4Horr7orqHliIbmlK/vvInvvJvkvYbplb/ovr7mlbDmnIjnmoTlm57lpI3nqbrnqpfkuZ/mj5DphpLliJvkuJrogIXvvJoqKuWmguaenOaKiuivhOiuuuWMuuW9k+WuouacjeWFpeWPo++8jOWTjeW6lOaXtuaViOS4gOaXpuaWreaho++8jOWwseS8muebtOaOpeWklua6ouaIkCBBcHAgU3RvcmUg55qEIDEg5pif5beu6K+E44CCKioKCi0tLQoKIyMgNS4g5Lqn5ZOB6L+t5Luj77yIUHJvZHVjdCBJdGVyYXRpb27vvInvvJrmuLjmiI/ljJbnlZnlrZggKyDniYjmnYPljbHmnLrlgJLpgLzlh7rnmoTotYTkuqflo4HlnpIKCuWuoeinhuaYvuWMluWKqeaJi+S7jiAxLjAg5YiwIDMuNi4wIOeahCAzNyDkuKrniYjmnKzoioLngrnkuI7nlKjmiLfor4TorrrvvIhb6K+B5o2u6K+05piOLmpzb25dKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0RvY3VtZW50cy/mmL7ljJbliqnmiYtfUmVzZWFyY2hfMjAyNjEyMjUv5pWw5o2uL+ivgeaNruivtOaYji5qc29uKe+8ie+8jOWug+WcqOS6p+WTgeiuvuiuoeS4iuWBmuWvueS6huS4ieS7tuaegeWFt+WQq+mHkemHj+eahOS6i++8mgoKIyMjIDUuMSDmiormnq/nh6XnmoTlv4PnkIbnu4PkuaDlgZrmiJDjgIzlj6/mhJ/nn6XnmoTmuLjmiI/ljJblvq7kuqTkupLjgI0K5b6X55uK5LqO5Zui6Zif55qE5ri45oiP5LiO56S+5Lqk5aix5LmQ5Z+65Zug77yM5a6D5rKh5pyJ5oqK6IKv5a6a6K+t5YGa5oiQ6Z2Z5oCB6bih5rGk6ZiF6K+75Zmo77yM6ICM5piv6K6+6K6h5LqGICoq44CM5by6IEHvvIjni4IgQe+8ieaMieWOi+WPjemmiOezu+e7n+OAjSoq77yaCi0g55So5oi35q+P54K55Ye75LiA5qyh4oCc5by6IEHigJ3vvIzkvLTmnIkqKuWPr+WumuWItueahOinpuiniemch+WKqO+8iEhhcHRpY3PvvInkuI7mloflrZfmjInljovliqjmlYgqKu+8jOW5tuWunuaXtue0r+WKoOS4quS6uue7g+S5oOasoeaVsO+8iOeUqOaIt+S8muS4uuS6huaUkuWknyA1LDAwMCsg5qyh5q+P5aSp5Li75Yqo5omT5byA54K55oyJ77yM55Sa6Iez5Zug6K6h5pWw5LuOIDUsNzAwIOaOieWbniA1LDIxMiDkuJPpl6jlhpnor4Torrrlj43ppojvvInjgIIKLSDlj6DliqDjgIzmr4/ml6XlroflrpnmnaXkv6HjgI3jgIznrZTmoYjkuYvkuabjgI3jgIzloZTnvZfmtJfniYwv57+754mM6Z+z5pWI44CN5LiO44CM6IO96YeP56m66Ze044CN77yM57K+5YeG5o+Q5L6b5LqG5bm06L275aWz5oCn55So5oi35p6B5bqm55yL6YeN55qEKirmg4Xnu6rpmarkvLTmhJ/kuI7ku6rlvI/mhJ8qKuOAggoKIyMjIDUuMiDnlJ/mrbvliqvnoLTlsYDvvJrku47jgIzmkKzov5DnjrDmiJDpn7PpopHjgI3ovazlkJHjgIzkuKrkurrlj6XlupMgKyBBSSDlrprliLYgU3Vi44CNCi0gKirml6nmnJ/nl5vngrnkuI7ljbHmnLoqKu+8muaYvuWMluWciOWQrCBTdWLvvIjmvZzmhI/or4bpn7PpopHvvIzljbPkurrlo7Dogq/lrpror63mt7flhaXnmb3lmarpn7Mv6LWr5YW56Z+z5LmQ77yJ5pyJ5Lik5aSn5Yia6ZyA55eb54K54oCU4oCU56ys5LiA77yMKirkv6Hku7vmhJ8qKu+8iOWklue9kS9CIOermeeOsOaIkOmfs+mikeWQrOS4jea4heW6leeov++8jOeUqOaIt+aegeaAlea3t+WFpei0n+mdouW/g+eQhuaal+ekuu+8mzIwMjUg5bm0IDcg5pyI6KKr55So5oi36LSo55aR5pCs6L+QIEIg56uZ6Z+z6aKR5pu055u05o6l5Yay5Ye75L+h5Lu75bqV57q/77yJ77yb56ys5LqM77yMKirmnoHnq6/kuKrmgKfljJYqKu+8iOavj+S4quS6uueahOWFt+S9k+ebruagh+iWqui1hOOAgeiAg+ivlemZouagoeOAgeeQhuaDs+WFs+ezu+e7huiKguWujOWFqOS4jeWQjO+8jOmAmueUqOmfs+mikemalOmdtOaQlOeXku+8ieOAggotICoq5bqV5bGC5pWw5o2u5omT6YCa77yIdjIuOS43IOKAkyB2My4yLjDvvIkqKu+8muWboumYn+ayoeacieWtpOeri+WcsOWBmuS4gOS4qiBUVFMg6YWN6Z+z5bel5YW377yM6ICM5pivKirmiorjgIzlhazlhbHmtY/op4jmlLbol48gKyDoh6rlhpnogq/lrpror60gKyBBSSDluK7lhpnvvIjkuIDmrKHnlJ/miJAgMTAg5p2h5oyR6YCJ77yJ44CN5rKJ5reA5Li657uf5LiA55qE44CM5Liq5Lq65YWx55So5Y+l5bqT44CNKirvvIzkuIDplK7pgIHlhaXkuKrmgKfljJYgU3ViIOW8leaTjuiHqumAieS6uuWjsOOAgeivremAn+S4juiDjOaZr+mfs++8jOW5tuaUu+WFi+WQjuWPsOS4jumUgeWxj+W+queOr+aSreaUvuOAggotICoq55WZ5a2Y6LSo5Y+Y6YC76L6RKirvvJoqKueUqOaIt+eahOi/geenu+aIkOacrOS7juatpOS4jeWGjeaYr+WKn+iDve+8jOiAjOaYr+iHquW3seS6suaJi+WGmeS4i+W5tuiwg+WlvemFjemfs+eahOmCo+WHoOWNgeWPpeW/g+aEv+i1hOS6p+OAgioqCgojIyMgNS4zIOWFqOWkqeWAmeWkmuinpueCuea4l+mAj+S4juaWsOW9ouaAgeaOoue0ogotICoq56KO54mH5YyW6Kem54K55YWo6KaG55uWKirvvJrnmb3lpKnpnaAgKirmoYzpnaLlsI/nu4Tku7YgKyDlrprml7YgUHVzaCoqIOiiq+WKqOWUpOmGku+8m+mAmuWLpC/kuIrnj63kuI3kvr/mjo/miYvmnLrml7bvvIzpgJrov4cgKipBcHBsZSBXYXRjaCDni6znq4vnq68qKiDmu5HliqjmjaLlj6XjgIHmiqzohZXngrnigJzlvLogQeKAneiuoeaVsO+8iOemu+e6v+e7g+S5oOmHjei/nuiHquWKqOWbnuS8oO+8ie+8m+edoeWJjeeUqCAqKumUgeWxj+WumuWItiBTdWIqKiDkvLTnnaHjgIIKLSAqKuWQkeWkluS4juWQkea3seW7tuWxlSoq77yaCiAgLSAqKuaoquWQkeWHuua1tyoq77yadjIuOS43IOi1t+aJqeWxleiHs+eugC/nuYHkuK3jgIHoi7HjgIHml6XjgIHpn6njgIHopb/jgIHokaEgKio3IOenjeivreiogCoq77yI5rW35aSW5LiK5p625ZCNICpNYW5pZmVzdGx5LVNwaXJpdHVhbCByZWFsbS4q77yM576O5Yy6IDI2IOivhCAvIOa4r+WMuiAyOSDor4QgLyDlj7DljLogMjAg6K+E77yM5L2G5qC45b+DIEFJIFN1YiDkuI7nn6Xor4blupPnm67liY3ku43ku4XpmZDkuK3mlofnlYzpnaLvvIzlpITkuo7lh7rmtbfml6nmnJ/or5XmsLTvvInjgIIKICAtICoq57q15ZCR6ZW/5paH5pys5a6e6aqMKirvvJrlrpjnvZHni6znq4vkuIrnur8gKipb5pi+5YyW5a6e6aqM5a6kIMK3IDIxIOWkqeaYvuWMluaVheS6i10oaHR0cHM6Ly9saWFveXUwMDkuY29tL2xhYi8pKirvvIhXZWIg56uv5YaZ6L+e57ut5pWF5LqLIOKGkiBBSSDnlJ/miJDkuJPlsZ7lo7Dpn7Mg4oaSIOWcqOe6v+aSreaUvuS4juS4i+i9vemfs+mike+8ie+8jOS4k+mXqOaJv+aOpeivhOiuuuWMuumHjeW6pueOqeWutuKAnOS4gOWGmeWwseaYr+S4pOS4h+Wtl+aYvuWMluWJp+acrOKAneeahOmrmOmYtumcgOaxguOAggoKLS0tCgojIyA2LiDlj5jnjrDvvIhNb25ldGl6YXRpb27vvInvvJrouKnov4fmuLjmiI/ljJbph43msKrnmoTlnZHvvIzpgIDlm57lhYvliLbnmoTlt6XlhbforqLpmIUKCuaYvuWMluWKqeaJi+eahOWVhuS4muWMluWOhueoi++8jOaYr+S4gOmDqOmdnuW4uOeUn+WKqOeahCoq44CM5bel5YW357G75Lqn5ZOB5aaC5L2V5om+5YeG5LuY6LS55aKZ5L2N572u44CN55qE6K+V6ZSZ5Y+yKirjgIIKCiMjIyA2LjEg5b2T5YmN5a6a5Lu355+p6Zi15LiO5Y6G5Y+y6YGX55WZ5YaF6LSt77yI5Zu95Yy6IEFwcCBTdG9yZSDlrp7mn6XvvIkKCnwg5YaF6LSt57G75YirIHwg5YW35L2T5ZWG5ZOB5ZCN5LiO5qCH5Lu3IHwg5b2T5YmN54q25oCB5LiO562W55Wl6Kej5p6QIHwKfC0tLXwtLS18LS0tfAp8ICoq5Li75Yqb6L+e57ut6K6i6ZiFKiogfCDov57nu63ljIXmnIggKirCpTE4LjAwKiogLyDov57nu63ljIXlraMgKirCpTU4LjAwKiogLyDov57nu63ljIXlubQgKirCpTEyOC4wMCoqIHwg5b2T5YmN5qCH5YeG5Lu35qC86ZSa54K577yI5bm05LuY5oqY5ZCIIMKlMTAuNy/mnIjvvIzovoPov57nu63ljIXmnIjnnIEgNDEl77yM56ysIDgg5Liq5pyI5Zue5pys77yJIHwKfCAqKuW5s+ihjC/kv4PplIDmoaPkvY0qKiB8IOi/nue7reWMheaciOS8muWRmCAqKsKlMjUuMDAqKiAvIOW5tOW6puS8muWRmCAqKsKlODguMDAqKiB8IOWOhuWPsuiwg+S7t+S4juS/g+mUgOi9rOWMluaho++8iOaXqeacnyAyLjAg5LiK57q/5pe25bm05Y2h5pu+5o6oIMKlODjvvIzkuI7mnIjku5jDlzEyIOW3rumineW9ouaIkOW8uumUmuWumu+8iSB8CnwgKirlt7Llup/lvIPnmoTmuLjmiI/ljJbljZXlk4EqKiB8IGDmmJ/lpJzpu5HnjKsoMzDlpKkpYCAqKsKlOTkqKuOAgWDlrojmiqTnmb3ni5AoMzDlpKkpYCAqKsKlOTkqKuOAgWDmnIjlrqvnjonlhZQoMzDlpKkpYCAqKsKlNzkuOSoq44CBYOmdmeW/g+migumStSgzMOWkqSlgICoqwqU3OS45KirjgIFg5Liw55ub5qCRKDMw5aSpKWAgKirCpTY5LjkqKiB8ICoq6YeN5aSn5ZWG5Lia5YyW5byv6LevKirvvJrmm77mjInmuLjmiI/nmq7ogqTpgLvovpHljZXljZYgMzAg5aSp6auY5Lu36Jma5ouf56m66Ze05pGG5Lu277yMKip2My4zLjDvvIgyMDI2LjEwLjI577yJ5piO56Gu5a6j5biD4oCc5Lya5ZGY6KOF5omu5bm25YWl5Lya5ZGY77yM5LiN5YaN5Y2V54us5pS26LS54oCdKiogfAoKIyMjIDYuMiDkuKTmrKHku5jotLnlopnlj43lmazkuI7kuIDmrKHlhbPplK7nuqDlgY8K5LuOIDc2IOadoeaWh+Wtl+ivhOiuuue7n+iuoeeci++8jCoqMS54IOWFjei0ueacn+Wdh+aYnyA0LjQ0IOaYn++8iDHigJMyIOaYn+WNoCA4Ljkl77yJ77yMMi54IOWVhuS4muWMluacn+Wdh+aYn+mqpOmZjeiHsyAzLjY4IOaYn++8iDHigJMyIOaYn+WNoCAyNS44Je+8iSoq77yM5qC45b+D6Lip5LqG5LiJ5Liq5Z2R77yaCjEuICoq5oqK4oCc5Z+656GA5Y+v5pu/5Luj5Yqf6IO94oCd6ZSB5b6X5aSq5q27KirvvJoyLjAg5Yia5pS26LS55pe277yM5LiA5YiA5YiH6ZSB5L2PIDcwJSDkuLvpopjogq/lrpror63vvIzkuJTigJzoh6rlrprkuYnogq/lrpror63lj6rnu5nlhY3otLnlhpkgMiDmnaHigJ3vvIznlKjmiLflvZPlnLrljbjovb3ooajnpLogKuKAnOaUtui0ueWKn+iDveWPr+abv+S7o+aAp+WkqumrmOS6hu+8jOWNuOi9veivtyBBSSDnlJ/miJDogq/lrpror63kuobigJ0q44CCCjIuICoq5by556qX6L+H54ybICsg5Lya5ZGY5aSW5YaN5aWX6auY5Lu36YGT5YW3KirvvJp2Mi404oCTMi41IOS4gOi/m+mmlumhteWwseW8ueS7mOi0ueW8leWvvO+8jOS4lOS5sOS6huWMheaciOS8muWRmOWQjuWPkeeOsOmDqOWIhuWKn+iDvS/og73ph4/nqbrpl7Too4Xmia7ov5jopoHlj6bku5ggNjkuOeKAkzk5IOWFgy/mnIjvvIzlj6DliqDmlrDnibnmlYjlr7zoh7TogIHmnLrlnovljaHpob/jgIHpn7PpopHmnInpm6roirHlo7DvvIzlvJXlj5HpgIDotLnlt67or4TjgIIKMy4gKip2Mi43LjAg5LiOIHYzLjMuMCDnmoTmlZnnp5HkuabnuqfnuqDlgY8qKu+8mgogICAtICoq5pS+5a695YWN6LS555WZ5a2Y5bqV57q/KirvvJrkv53nlZnlhY3otLnigJzlhajpg6jmt7flkIjmtY/op4jigJ3vvIzlubblsIbljp/mnKzplIHlhaXkvJrlkZjnmoQqKuOAjOWco+Wkmue6s+mHiuaUvue7g+S5oOOAjeS4juOAjOWOhuWPsuWuh+WumeadpeS/oeWbnueci+OAjemHjeaWsOWQkeWFqOS9k+eUqOaIt+WFjei0ueW8gOaUvioq77yM56Gu5L+d5YWN6LS555So5oi35q+P5aSp5pyJ5YWF5YiG55CG55Sx55WZ5LiL5p2l44CCCiAgIC0gKirmiorku5jotLnngrnplJrlrprlnKjjgIzlrprlkJHmlYjnjofkuI7pq5jnuqflrprliLbjgI0qKu+8muWPquacieW9k+eUqOaIt+aDsyoq5oyJ54m55a6a5YiG57G777yI5aaC5LiT5pS76LSi5a+ML+WkjeWQiO+8ieWumuWQkeWIt+WPpeOAgeeUqCBBSSDluK7lhpnogq/lrpror63jgIHlrprliLbkuJPlsZ4gU3ViIOa3t+mfs+OAgeino+mUgeWFqOWll+S8muWRmOiDjOaZr+S4juepuumXtOijheaJrioq5pe25omN6ZyA5LuY6LS577yb5ZCM5pe256CN5o6J5omA5pyJ5Y2V54us5pS26LS56KOF5omu77yM5raI6Zmk5LqG5LuY6LS55Lya5ZGY55qE4oCc5LqM5qyh6KKr5Ymy5oSf4oCd44CCCgotLS0KCiMjIDcuIOernuWTgeagvOWxgO+8iENvbXBldGl0b3Jz77yJ77ya5YmN5pyJ5rW35aSW5beo5aS077yM5ZCO5pyJIDIwMjYg5YOP57Sg57qn5ouG6Kej6ICFCgrmi4npgJrlm73ljLogQXBwIFN0b3JlIDEzIOasvuaguOW/g+ebuOWFs+W6lOeUqOWFg+aVsOaNruS4juermeWGheeUqOaIt+ecn+Wunuabv+S7o+aWueahiO+8jOW9k+WJjeernuS6ieagvOWxgOW3suWIhuWMluS4uuWbm+Wkp+mYteiQpe+8mgoKfCDpmLXokKXliIbnsbsgfCDku6Pooajkuqflk4HvvIjlm73ljLrpppblj5HvvIkgfCDlm73ljLror4TliIbmlbAgLyDlnYfliIYgfCDlhbjlnovlrprku7fvvIjkurrmsJHluIHvvIkgfCDmoLjlv4PliIflhaXngrnkuI7lkIzmmL7ljJbliqnmiYvnmoTnq57kuonlhbPns7sgfAp8LS0tfC0tLXwtLS06fC0tLXwtLS18CnwgKirlhajnkIPlk4HnsbvpnLjkuLsqKiB8ICoqSSBhbSAtIOavj+aXpeiHquaIkeiCr+Wumioq77yIMjAxNC4wNe+8iSB8ICoqMTMsMjk1KiogLyA0LjgzIHwg5pyIIDY4IC8g5bm0IDE0OCAvIOe7iOi6qyA1OTggfCDmnoHnroDmoYzpnaLkuI7miYvooajor63lvZXmjqjpgIHpvLvnpZbvvJsqKui0teOAgeWBj+iLseaWh+e/u+ivkeaEn+OAgeaXoOmHiuaUvuazleS4juiHquWItiBTdWIqKu+8jOS4uuaYvuWMluWKqeaJi+eVmeWHuuS6huacgOWkp+acrOWcn+WMluW5s+abv+epuumXtCB8CnwgKirmnKzlnJ/nu7zlkIjpoobot5HogIUqKiB8ICoq5pi+5YyW5Yqp5omLKirvvIgyMDI0LjEy77yJIHwgKioxLDc1NSoqIC8gNC45MCB8IOaciCAxOCAvIOW5tCA4OOKAkzEyOCB8ICoq5aSn6ICM5YWo6Zet546vKirvvJrogq/lrpror63lvLogQSArIOWco+Wkmue6s+mHiuaUviArIOS4quS6uuWPpeW6k+i9rCBBSSBTdWIgKyDmhL/mma/mnb8gKyDlroflrpnmnaXkv6EgKyDmiYvooajlkIzmraXvvIzljaDmja4gYOaYvuWMlmAg5pCc57Si56ysIDEgfAp8ICoq5ZCM5pyf5Y2V54K55YiH5YWl6ICFKiogfCAqKmJlIGhlciAtIOaEv+aZr+adv+Wwj+e7hOS7tioq77yIMjAyNC4xMO+8iTxicj4qKllvdSBDYW4qKu+8iDIwMjQuMTHvvIkgfCAqKjIxNioqIC8gNC44Mzxicj4qKjE3NyoqIC8gNC44NyB8IOaciCA0OCAvIOW5tCAzMjg8YnI+5pyIIDggLyDlubQgNDggLyDnu4jouqsgNjggfCBgYmUgaGVyYCDlkIPpgI/moYzpnaLop4bop4nmhL/mma/mnb/kvYbku7fmoLzmnoHpq5jvvJtgWW91IENhbmAg5pep5Y+R5LiU57uI6Lqr5LuFIDY4IOWFg++8jOS9huWBnOeVmeWcqCB2MS4xLjXvvIjkvY7popHov63ku6PvvInvvIzooqvmmL7ljJbliqnmiYvpq5jpopHmm7TmlrDmi4nlvIDov5EgMTAg5YCN6Lqr5L2NIHwKfCAqKjIwMjYg5paw6ZSQ6L+96ZqP5LiO5ouG6Kej6ICFKiogfCAqKumHiuaUvuazlee7g+S5oCoq77yIMjAyNS4xMO+8iTxicj4qKuaYvuWMllZlbGEqKu+8iDIwMjYuMDnvvIk8YnI+Kirlv4PmtYHmmL7ljJYqKu+8iDIwMjYuMDTvvIk8YnI+KirpspzoirHml6XorrAqKu+8iDIwMjYuMDbvvIk8YnI+KirlvpfmhL8t5Yi25L2c5pi+5YyW6Z+z6aKRKirvvIgyMDI2LjEy77yJIHwgKio2NioqIC8gNC44Mjxicj4qKjI4KiogLyA0Ljk2PGJyPioqMTYqKiAvIDQuMTI8YnI+Kio2KiogLyA1LjAwPGJyPioqNSoqIC8gNS4wMCB8IOWeguebtOiuoumYhTxicj7mlrDplJDorqLpmIU8YnI+5pyIIDM4IC8g5bm0IDEyOCArIDblhYPngrnmlbA8YnI+5pyIIDE4IC8g5bm0IDEyODxicj7mlrDkuIrnur8gfCAqKuato+WcqOS7juS4pOS4quaWueWQkeialemjnyoq77ya4pGgIGDpspzoirHml6XorrBgIOebtOaOpeeUqOWciOWxguiwkOmfs+WRveWQje+8jOWDj+e0oOe6p+WkjeWIu+KAnOmHiuaUvivoh6rliLZTdWIr5oS/5pmv5p2/KzE4LzEyOOWumuS7t+KAne+8m+KRoSAqKuWNleeCueaLhuino++8iFVuYnVuZGxpbmfvvIkqKu+8mmDph4rmlL7ms5Xnu4PkuaBgIOaKoui1sOKAnOWco+Wkmue6s+KAneaQnOe0ouesrCAx77yMYOaYvuWMllZlbGFgIOaKoui1sOKAnOWQuOW8leWKm+azleWImeKAneesrCAx77yMYOadjuaWh+WNjmAg5Zui6Zif5ZyoIGDlv4PmtYHmmL7ljJZgIOWkluWPiOWNleeLrOaLhuWHuiBg5b6X5oS/YCDkuJPmlLvigJzliLbkvZzmmL7ljJbpn7PpopHigJ0gfAoKPiBbIVRJUF0KPiAqKuS4jeWPr+W/veinhueahOOAjOmdniBBcHAg5YWN6LS55ou86KOF5a+55omL44CNKirvvJrlsI/nuqLkuablrp7mn6XvvIjlpoIgYOS4mOWxseWxseS4u2Ag6LCD6aKR5bel5YW35biW5Y+K5ZWG5bqX5beu6K+E77yJ6KGo5piO77yM5Lu35qC85pWP5oSf55So5oi355qE55yf5a6e5pu/5Luj5pa55qGI5LiN5piv5Y+m5LiA5qy+5pS26LS5IEFwcO+8jOiAjOaYryAqKuOAjENoYXRHUFQv6LGG5YyF5YaZ6IKv5a6a6K+tICsg55S15a2Q5pyo6bG8IEFwcCDni4IgQSDorqHmlbAgKyBCIOermS/lsI/lroflrpnlhY3otLkgU3ViIOmfs+mikSArIOWkh+W/mOW9lS9mbG9tbyDlhpnmhJ/mganml6XorrDjgI0qKuOAguaYvuWMluWKqeaJi+ecn+ato+eahOaKpOWfjuays++8jOWcqOS6jioq5oqK6L+Z5aWX6LeoIDQg5Liq6L2v5Lu255qE57mB55CQ5ou86KOF5Y6L57yp6L+b4oCc552h5YmN5LiN5YiHIEFwcCDkuIDplK7mkq3oh6rlt7HlhpnnmoTlj6XlrZDigJ3nmoTpm7bmkanmk6bkvZPpqowqKuOAggoKLS0tCgojIyA4LiDmgLvnu5PlvZLnurPvvJrlroPlgZrlr7nkuoblk6rkupvlhbPplK7kuovvvJ/mnInku4DkuYjlj6/nm7TmjqXlgJ/pibTvvJ8KCiMjIyA4LjEg5pi+5YyW5Yqp5omL5YGa5a+555qEIDYg5Lu25YWz6ZSu5LqL77yI5Lul5Y+K6Lip6L+H55qEIDMg5Liq5aSn5Z2R77yJCgotICoq5YGa5a+555qEIDYg5Lu25LqLKirvvJoKICAxLiAqKuWNoeS9jeKAnOa1t+WkluW3sumqjOivgSArIOWbveWGhee8uuWOn+eUn+eyvuWTgeKAneeahOaXtumXtOeqlyoq77ya556E5YeG5rW35aSW5pyI5rWB5rC05pWw5Y2B5LiH576O5YWD55qEIE1hbmlmZXN0YXRpb24vQWZmaXJtYXRpb24g6LWb6YGT77yM55So5pys5Zyf5paH5YyW6K+t5aKD77yI5Zyj5aSa57qz6YeK5pS+44CB54uCIEHjgIHlroflrpnmnaXkv6HvvInlgZrmt7HmsYnljJbph43mnoTvvIzogIzpnZ7nroDljZXmnLrnv7vjgIIKICAyLiAqKkFTTyDkuLvmoIfpopjnm7Tlj5bnrKzkuIDlk4Hnsbvor40qKu+8muaUueWQjemUgeWumuOAjOaYvuWMluWKqeaJi+OAje+8jOmVv+acn+mcuOWNoCBpT1Mg5Zu95Yy64oCc5pi+5YyW4oCd5pCc57Si6aaW5L2N77yM5ZCD6YCP5YWo572R5rOb56eR5pmu57qi5Yip44CCCiAgMy4gKirlhYjlgZogNyDkuKrmnIjnuq/lhY3otLnlj6PnopHok4TmsLTmsaAqKu+8muWcqOS9juS/oeS7u+W6pui1m+mBk+WFiOmdoOKAnOWFjei0uSvpq5jpopHov63ku6PigJ3otaLlvpfoh6rmnaXmsLTlronliKnkuI7ov5HkuKTljYPmnaHpq5jliIbor4Tku7fvvIzlho3lvIDllYbkuJrljJbjgIIKICA0LiAqKueUqOOAjOS4k+WutuaWueazleiuuuWPt+OAjeiAjOmdnuOAjOehrOW5v+WumOWPt+OAjeaLv+WFrOWfn+a1gemHjyoq77yaUE0g5LiO5Yib5aeL5Lq65Lqy6Ieq5LiL5Zy65ouG6Kej6auY6Zi25Yi25L2c5q2l6aqk77yI5Y2V56+HIDYwMOKAkzEwMDArIOi1nu+8ie+8jOeUqOW5sui0p+W4lumhuuW4puWujOaIkOaWsOWKn+iDvemcgOaxguiwg+eglOS4juWGhea1i+aLm+WLn+OAggogIDUuICoq5oqK54mI5p2D5Y2x5py66L2s5YyW5Li644CM5Liq5Lq66LWE5Lqn5Z6LIEFJIOWKn+iDveOAjSoq77ya5pS+5byD5pyJ54mI5p2D5LiO5L+h5Lu76ZqQ5oKj55qE5pCs6L+Q6Z+z6aKR77yM5omT6YCa4oCc6Ieq5YaZL+aUtuiXj+WPpeW6kyDihpIgQUkg5a6a5Yi2IFN1YuKAne+8jOiuqeeUqOaIt+eVmeS4i+W4puS4jei1sOeahOS4quS6uuaVsOaNrui1hOS6p+OAggogIDYuICoq5ri45oiP5YyW6auY6aKR5b6u5Lqk5LqSICsg5aSa56uv6Kem54K577yIV2lkZ2V0IC8gV2F0Y2jvvIkqKu+8mueUqOKAnOW8uiBBIOmch+WKqOiuoeaVsOKAneino+WGs+W/g+eQhuexu+W3peWFt+aJk+W8gOeOh+S9juOAgeasoeeVmeW3rueahOmAmueXheOAggoKLSAqKui4qei/h+eahCAzIOS4quWkp+Wdke+8iOWJjei9puS5i+mJtO+8iSoq77yaCiAgMS4gKirplJnmiorlt6XlhbflvZPnp4DlnLrmuLjmiI/ljZbpq5jku7fpmZDml7bnmq7ogqQqKu+8iDMwIOWkqSA5OSDlhYPomZrmi5/ngbXlrqDnm7TmjqXmv4DmgJLorqLpmIXkvJrlkZjvvIzmnIDnu4jkuI3lvpfkuI3noI3mjonlubblhaXkvJrlkZjvvInjgIIKICAyLiAqKuWVhuaghy/ova/okZfkuI7lronljZPliIblj5HliY3nva7nrbnlpIfkuI3otrMqKu+8iOS4u+a1geWuieWNk+WVhuW6l+WQjOWQjeivjeiiq+WNoO+8jOiiq+i/q+i1sOijuCBBUEsg5LiL6L2977yM5oqY5o2f5aSn5om55a6J5Y2T5rWB6YeP77yJ44CCCiAgMy4gKirlrqLmnI3kuI7ln7rnoYDnqLPlrprmgKflnKjmlLbotLnlkI7mjonpk77lrZAqKu+8iOeZu+W9lemqjOivgeeggeWkseaViOOAgeaNouacuuS4ouaVsOaNruOAgeazqOmUgOmCruS7tuS4jeWbnu+8jOebtOaOpeaLieS9jiAyLngg6K+E5YiG77yJ44CCCgotLS0KCiMjIyA4LjIg57uZIEFJIC8g5Z6C55u057K+56We5raI6LS55Lqn5ZOB5Yib5Lia6ICF55qEIDQg5p2h5Y+v5aSN55So5omT5rOVCgoxLiAqKumAieWTgeeri+mhueWFrOW8j++8muWOu+ernuWTgeS4juekvuWMuuivhOiuuuWMuuaJvuOAjOeUqOaIt+ato+WcqOaJi+W3peaLvOijhSAzIOS4quW3peWFt+WujOaIkOeahOS7u+WKoeOAjSoqCiAgIC0g5b2T5L2g55yL5Yiw55So5oi35YWI5Zyo5aSH5b+Y5b2V5YaZ5Lik5Y2D5a2X5paH5qGI44CB5YaN5Y675Ymq5pigL1RUUyDphY3pn7PjgIHlho3mt7fnmb3lmarpn7Plr7zov5vmkq3mlL7lmajlvqrnjq/lkKzml7bvvIwqKuKAnOaKiuS4ieatpeWQiOaIkOS4gOmUruS4lOaUr+aMgemaj+aXtuW+ruiwg+KAnSoq5bCx5piv5aSp54S25YW35aSH6auY55WZ5a2Y5LiO5LuY6LS55oSP5oS/55qEIE1WUOOAggoyLiAqKuWFrOWfn+WGheWuuemTgeW+i++8muOAjOS6pOS7mOS4gOasoeWPr+W+kuaJi+eFp+WBmueahOaWueazleOAjeawuOi/nOavlOOAjOWuo+S8oOS6p+WTgeWKn+iDveabtOaWsOOAjemrmOS4gOS4quaVsOmHj+e6pyoqCiAgIC0g5bCP5Zui6Zif5Ya35ZCv5Yqo5bCP57qi5Lmm5pe277yM5LiN6KaB5Y+R4oCc5oiR5Lus55qEIEFwcCB2MS4yIOS4iue6v+WVpuKAne+8iOW/heaJkeihl++8jOWdh+WAvCA8MTAg6LWe77yJ44CC5YWI5oqK55So5oi35pyA5oOz5a2m55qE5pON5L2c5YaZ5oiQ5LiA56+H57qv5bmy6LSn5pWZ56iL77yM5oqK5pyA6ICX5pe255qE5pyA5ZCO5LiA5q2l55WZ57uZ5L2g55qE5bel5YW377yM5bm25Zyo6K+E6K665Yy655So5YW35L2T5Zy65pmv5o+Q6Zeu77yI5aaCKuKAnOS9oOW5s+aXtuWGmeefreWPpei/mOaYr+mVv+aVheS6i++8n+S4iuasoeWNoeWcqOWTquS4gOatpe+8n+KAnSrvvInnm7TmjqXnrZvpgInlhoXmtYvnp43lrZDnlKjmiLfjgIIKMy4gKipBSSDml7bku6Plt6Xlhbfku5jotLnlopnorr7orqHvvJrkuI3opoHlr7njgIznlJ/miJDlh6Dlj6XmlofmnKzjgI3mlLbotLnvvIzopoHlr7njgIzmjIHnu63lpI3nlKjkuI7lpJrmqKHmgIHnp4Hkuqvlt6XkvZzmtYHjgI3mlLbotLkqKgogICAtIOWHoeaYr+ixhuWMhS9DaGF0R1BUIOS4gOWPpSBQcm9tcHQg6IO95YWN6LS55pu/5Luj55qE6IO95Yqb77yI5aaC55Sf5oiQ6IKv5a6a6K+t44CB5pmu6YCa6Zeu562U77yJ77yM6K6+5oiQ5LuY6LS55aKZ5b+F6YGt5Y246L295Y+N5Zms77yb55yf5q2j55qE5LuY6LS554K55bqU6K+l6K6+5ZyoKirnlKjmiLflt7Lnu4/lrZjkuIvkuoboh6rlt7HnmoTlhoXlrrnjgIHlubbpnIDopoHot6jlnLrmma/pq5jpopHosIPnlKjvvIjkuJPlsZ7phY3pn7Pmt7fpn7PjgIHlrprlkJHkuLvpopjorq3nu4PjgIHlpJrnq6/ml6DnvJ3lkIzmraXvvIkqKueahOesrOS6jOatpeOAggo0LiAqKuS4iuaetuWJjeW/heWBmuOAjOWPjOerr+WQjOWQjeaOkumbtyArIOaguOW/g+mrmOmikeivjSBBU08g5Y2h5L2N44CNKioKICAgLSDlrprlkI3ml7blkIzmraXmoLjmn6UgaU9TIEFwcCBTdG9yZSDkuI7lm73lhoXlm5vlpKflronljZPllYblupfvvIjljY7nsbMgT1bvvInlj4rova/okZfljaDnlKjmg4XlhrXvvIzkuLvlia/moIfpopjkvJjlhYjlkIPpgI/jgIzlk4HnsbvmoLjlv4Por40gKyDkvY7nq57kuonpq5jovazljJblhbfkvZPmtYHmtL4v5pa55rOV6K+N77yI5aaC4oCc5Zyj5aSa57qz6YeK5pS+5rOV4oCd5LmL5LqO5rOb4oCc5Yal5oOz4oCd77yJ44CN77yM6YG/5YWN6Zm35YWl5aSn6K+N57qi5rW35oiW5a6J5Y2T5pCc5LiN5Yiw55qE6KKr5Yqo5bGA6Z2i44CCCg==" download="显化助手（Manifestly）深度案例拆解：增长、流量、产品演化与商业化复盘.md" title="下载原始 Markdown"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>下载原文</a>
+<button id="print"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印</button></div></aside>
+<main><article class="heti" id="article"><h1 class="cover" id="intro" tabindex="-1"><span class="single-title">显化助手（Manifestly）深度案例拆解：增长、流量、产品演化与商业化复盘</span><svg class="plate" viewBox="0 0 320 200" aria-hidden="true" focusable="false" fill="none">
+<defs>
+<pattern id="etch" patternUnits="userSpaceOnUse" width="2.65" height="5"><path d="M0 0V5" stroke="var(--wash)" stroke-width=".94"></path></pattern>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="7" height="7"><circle r=".65" cx="1" cy="1" fill="currentColor" opacity=".38"></circle></pattern>
+<pattern id="hatch" width="7" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-18.43)"><path d="M0 0H7" stroke="currentColor" stroke-width=".9"></path></pattern>
+<linearGradient id="shadow"><stop stop-color="currentColor" stop-opacity=".75"></stop><stop offset="1" stop-color="currentColor" stop-opacity="0"></stop></linearGradient>
+<clipPath id="sky"><path d="M103 36L181 10V99L103 125Z"></path></clipPath>
+</defs>
+<path d="M33 45h68v72H33zM199 46h70v70h-70z" fill="url(#dots)" opacity=".65"></path>
+<g stroke="currentColor" stroke-width=".65" opacity=".38">
+<path d="M13 155L284 64.66M53 166L301 83.3M88 181L310 107M133 191L304 134M4 89L272 186.45M33 73L312 174.45M7 111L231 192.45M78 57L291 134.45"></path>
+<path d="M32 50L169 4M38 146.7L235 81M98 21V164M185 3V188M224 15V158M265 86V153" stroke-dasharray="2 3"></path>
+<path d="M63 98V53L90 44M77 134v8m-4-4h8M262 125h8m-4-4v8M32 90h8m-4-4v8"></path>
+</g>
+<path d="M104 125L184 98 308 143 247 155 152 139Z" fill="url(#shadow)" opacity=".25"></path>
+<g stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+<path d="M104 126L95 123V33L174 6 182 9 182 99Z" fill="var(--paper)"></path>
+<path d="M103 36L95 33V123L103 126Z" fill="currentColor"></path>
+<path d="M103 36L95 33V123L103 126Z" fill="url(#etch)"></path>
+<path d="M103 36L182 9V99L103 126Z" fill="var(--wash)"></path>
+</g>
+<g clip-path="url(#sky)">
+<circle cx="152" cy="51" r="10" fill="currentColor" opacity=".82"></circle>
+<path d="M98 93 Q117 68 133 75 T185 54" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 95.1 Q117 70.1 133 76.8 T185 56.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 97.2 Q117 72.2 133 78.6 T185 58.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 99.3 Q117 74.3 133 80.4 T185 61.2" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 101.4 Q117 76.4 133 82.2 T185 63.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 103.5 Q117 78.5 133 84 T185 66" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 105.6 Q117 80.6 133 85.8 T185 68.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 107.7 Q117 82.7 133 87.6 T185 70.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 109.8 Q117 84.8 133 89.4 T185 73.2" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 111.9 Q117 86.9 133 91.2 T185 75.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 114 Q117 89 133 93 T185 78" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 116.1 Q117 91.1 133 94.8 T185 80.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 118.2 Q117 93.2 133 96.6 T185 82.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 120.3 Q117 95.3 133 98.4 T185 85.2" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 122.4 Q117 97.4 133 100.2 T185 87.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 124.5 Q117 99.5 133 102 T185 90" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 126.6 Q117 101.6 133 103.8 T185 92.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 128.7 Q117 103.7 133 105.6 T185 94.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 130.8 Q117 105.80000000000001 133 107.4 T185 97.19999999999999" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 132.9 Q117 107.9 133 109.2 T185 99.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 135 Q117 110 133 111 T185 102" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 137.1 Q117 112.1 133 112.80000000000001 T185 104.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 139.2 Q117 114.2 133 114.6 T185 106.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 141.3 Q117 116.30000000000001 133 116.4 T185 109.19999999999999" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 143.4 Q117 118.4 133 118.2 T185 111.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 145.5 Q117 120.5 133 120 T185 114" stroke="currentColor" opacity=".65" stroke-width=".64"></path>
+<path d="M98 121 Q135 119 182 77" stroke="currentColor" stroke-width=".82"></path><path d="M98 120.2 Q135 117 182 77.8" stroke="currentColor" stroke-width=".82"></path><path d="M98 119.4 Q135 115 182 78.6" stroke="currentColor" stroke-width=".82"></path><path d="M98 118.6 Q135 113 182 79.4" stroke="currentColor" stroke-width=".82"></path><path d="M98 117.8 Q135 111 182 80.2" stroke="currentColor" stroke-width=".82"></path><path d="M98 117 Q135 109 182 81" stroke="currentColor" stroke-width=".82"></path><path d="M98 116.2 Q135 107 182 81.8" stroke="currentColor" stroke-width=".82"></path><path d="M98 115.4 Q135 105 182 82.6" stroke="currentColor" stroke-width=".82"></path><path d="M98 114.6 Q135 103 182 83.4" stroke="currentColor" stroke-width=".82"></path><path d="M98 113.8 Q135 101 182 84.2" stroke="currentColor" stroke-width=".82"></path><path d="M98 113 Q135 99 182 85" stroke="currentColor" stroke-width=".82"></path><path d="M98 112.2 Q135 97 182 85.8" stroke="currentColor" stroke-width=".82"></path><path d="M98 111.4 Q135 95 182 86.6" stroke="currentColor" stroke-width=".82"></path><path d="M98 110.6 Q135 93 182 87.4" stroke="currentColor" stroke-width=".82"></path><path d="M98 109.8 Q135 91 182 88.2" stroke="currentColor" stroke-width=".82"></path><path d="M98 109 Q135 89 182 89" stroke="currentColor" stroke-width=".82"></path>
+</g>
+<g stroke="currentColor" stroke-width="1.05" stroke-linejoin="round">
+<path d="M103 36L182 9V99L103 126Z" stroke-width="2.3"></path>
+<path d="M182 9L188 7 231 29V119L225 121 182 99Z" fill="var(--paper)"></path>
+<path d="M182 9L225 31V121L182 99Z" fill="currentColor"></path>
+<path d="M184 11L223 31V119L184 99Z" fill="url(#etch)" opacity=".48"></path>
+<path d="M225 121V31L231 29"></path>
+<path d="M210 70L218 74V78L210 74Z" fill="var(--wash)"></path>
+<path d="M103 126L169 150V180L103 156Z" fill="var(--paper)"></path>
+<path d="M103 126L169 150V180L103 156Z" fill="url(#hatch)"></path>
+<g transform="translate(0 0)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(11 9)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(22 18)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(33 27)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(44 36)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(55 45)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g>
+</g>
+</svg></h1>
+<blockquote class="notice IMPORTANT">
+<p><span class="noticehead"><span class="sig" title="[!IMPORTANT]" role="img" aria-label="IMPORTANT"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></svg><span class="sr">[!IMPORTANT]</span></span><strong>核心结论先行</strong>：</span>显化助手（iOS 国区 <code class="value">1,755</code> 评分 / <code class="value">4.9</code> 分，领先本土第二名近 <strong>10 倍</strong>）并非外界以为的“靠小红书裂变爆红的野生独立开发小工具”，而是一支拥有 <strong>「社交游戏大厂控股背景（玩吧母公司持股 67.35%）+ 手游发行底子 + 前美团/微博/百度产品负责人连续创业」</strong> 基因的正规军作品。
+它真正跑通的增长飞轮是：<strong>用 7 个月纯免费全功能蓄水攒下口碑底座 → 精准垄断 App Store「显化」品类词 ASO 第一 → 用自营专家号（方法论干货而非硬广）低成本捕获高意向人群 → 在遭遇 B 站音频搬运信任危机与游戏道具变现反噬后，靠「个人句库 + AI 定制 Sub + 多端高频狂 A」完成从“内容消耗品”到“个人资产复用工具”的惊险跃迁。</strong></p>
+</blockquote>
+<hr>
+<h2 id="part-1" tabindex="-1">0. 审计前置：前序 AI 报告与「点点 AI」的五大误判纠偏</h2>
+<p>基于本地参考报告 <a href="file:///Users/huangdong/Documents/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B_Research_20261225/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B%E6%A1%88%E4%BE%8B%E6%8B%86%E8%A7%A3.html" target="_blank" rel="noopener noreferrer">显化助手案例拆解.html</a>、小红书全量补采证据包 <a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E8%B0%83%E7%A0%94.md" target="_blank" rel="noopener noreferrer">显化助手_小红书调研.md</a>、工商穿透及 App Store 76 条逐字评论原文交叉核验，必须先推翻五处极易误导决策的错误认知：</p>
+<div role="region" aria-label="审计维度 · 前序报告 / 点点 AI 的原有观点 · 交叉取证还原的真实情况 · 关键实证来源" tabindex="0" class="tablewrap hypotheses simple"><table>
+<thead>
+<tr>
+<th>审计维度</th>
+<th>前序报告 / 点点 AI 的原有观点</th>
+<th>交叉取证还原的真实情况</th>
+<th>关键实证来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="审计维度"><strong>1. 团队底牌</strong></td>
+<td data-heading="前序报告 / 点点 AI 的原有观点">前序报告仅注意到开发者名称变更，按普通独立小团队视角给建议</td>
+<td data-heading="交叉取证还原的真实情况">原主体 <strong>北京灵灵久</strong> 是拿过版号的手游团队（包名含 <code>.games.</code>）；2026.03 新主体 <strong>北京大道知常</strong> 由 <strong>「玩吧」App 母公司（北京默契破冰科技）控股 67.35%</strong>；创始人号自述为 <strong>前美团/微博/百度产品负责人、累计融资 5000 万</strong></td>
+<td data-heading="关键实证来源">工商记录、包名 <code>com.llingjiu.games.manifestly</code>、<a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/%E4%B8%BB%E9%A1%B5_curry%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B.json" target="_blank" rel="noopener noreferrer">主页_curry显化助手.json</a></td>
+</tr>
+<tr>
+<td data-heading="审计维度"><strong>2. 旧帖回访真相</strong></td>
+<td data-heading="前序报告 / 点点 AI 的原有观点">前序报告将“一年后回旧帖教用户上手”奉为常态化精细运营典范，且称无法确认两号是否同一团队</td>
+<td data-heading="交叉取证还原的真实情况">逐行核对评论时间发现：<code>显化助手app</code> 与 <code>sara老师</code> 的 8 条旧帖回访<strong>全部发生在 2026-12-24 同一天</strong>，话术句式高度一致；此前数月存在严重的客服断档（注销无人理、Bug 无人回）。集中挖坟回访实为配合官网「21 天显化故事」长文本实验室摸底需求</td>
+<td data-heading="关键实证来源"><a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/Step2_%E5%AD%98%E6%A1%A3%E4%BA%A4%E5%8F%89%E6%A0%B8%E5%AF%B9.md" target="_blank" rel="noopener noreferrer">Step2_存档交叉核对.md</a>、<a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E8%AF%84%E8%AE%BA%E5%8E%9F%E8%AF%9D%E6%A0%B8%E5%AF%B9%E8%A1%A8.md" target="_blank" rel="noopener noreferrer">评论原话核对表.md</a></td>
+</tr>
+<tr>
+<td data-heading="审计维度"><strong>3. 外部种草与裂变</strong></td>
+<td data-heading="前序报告 / 点点 AI 的原有观点">点点 AI 声称小红书盛行“填邀请码送 7 天会员”“KOL 返佣带货”“月卡 30–60 元”</td>
+<td data-heading="交叉取证还原的真实情况"><strong>纯属大模型幻觉</strong>。全站最多点赞 156 条去重样本中，非官方推荐仅 <strong>5 篇（合计 292 赞，单篇占 71.2%）</strong>；小红书站内互填邀请码样本为 <strong>0</strong>（唯一真实邀请码 <code>T9A4P2</code> 出现在 App Store 评论区）；团队试水素人按稿铺量因忘删提示词当场翻车</td>
+<td data-heading="关键实证来源"><a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/AB%E6%A3%80%E7%B4%A2%E6%A0%B8%E6%9F%A5.md" target="_blank" rel="noopener noreferrer">AB检索核查.md</a>、<a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/CD%E6%A3%80%E7%B4%A2%E6%A0%B8%E6%9F%A5.md" target="_blank" rel="noopener noreferrer">CD检索核查.md</a>、<a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/%E8%AF%A6%E6%83%85_%E9%92%B1%E7%A8%8B%E4%BC%BC%E9%94%A62.json" target="_blank" rel="noopener noreferrer">详情_钱程似锦2.json</a></td>
+</tr>
+<tr>
+<td data-heading="审计维度"><strong>4. 核心功能诞生动因</strong></td>
+<td data-heading="前序报告 / 点点 AI 的原有观点">前序报告将“音频消失”“质疑音频来源”作为孤立评论略过</td>
+<td data-heading="交叉取证还原的真实情况">2025 年 6–7 月爆发 <strong>「音频突然下架 + 用户 1 星指控盗用 B 站 Sub Maker 防盗音频」</strong> 的致命信任危机；这直接倒逼团队在 3 个月后启动 <strong>AI 个性化 Sub 定制内测</strong>，把版权黑洞变成了最核心的留存与付费壁垒</td>
+<td data-heading="关键实证来源"><a href="file:///Users/huangdong/Documents/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B_Research_20261225/%E6%95%B0%E6%8D%AE/%E5%9B%BD%E5%8C%BA%E6%96%87%E5%AD%97%E8%AF%84%E8%AE%BA%E7%B4%A2%E5%BC%95.csv" target="_blank" rel="noopener noreferrer">国区文字评论索引.csv</a>（评论 <code class="value">12917114776</code> 等）</td>
+</tr>
+<tr>
+<td data-heading="审计维度"><strong>5. 变现与安卓折损</strong></td>
+<td data-heading="前序报告 / 点点 AI 的原有观点">前序报告未拆解 69.9–99 元装扮本质，也未知安卓为何搜不到</td>
+<td data-heading="交叉取证还原的真实情况">团队曾照搬游戏氪金逻辑售卖 <strong>30 天 69.9–99 元虚拟灵宠/法器（星夜黑猫、守护白狐等）</strong>，导致包月会员骂“充了钱还不能用”，后在 3.3.0 被迫并入订阅；安卓端则因主流商店同名词「显化助手」被宁波畅想软件（看板工具）占据 + 类目审核严，被迫走官网裸 APK 分发</td>
+<td data-heading="关键实证来源">App Store 内购清单、小米应用商店检索、<a href="https://liaoyu009.com/web/zh-Hans/download/index.html" target="_blank" rel="noopener noreferrer">官网下载页</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="part-2" tabindex="-1">1. 全局操盘时间线：从免费蓄水到四次关键转向</h2>
+<p>显化助手从 2024 年 12 月 17 日首发至今（v3.6.0），经历了极为清晰的四个演进阶段（完整版本记录见 <a href="file:///Users/huangdong/Documents/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B_Research_20261225/%E6%95%B0%E6%8D%AE/%E7%89%88%E6%9C%AC%E8%8A%82%E7%82%B9.csv" target="_blank" rel="noopener noreferrer">版本节点.csv</a>）：</p>
+<pre><code class="language-mermaid">flowchart LR
+    P1["阶段一：免费蓄水期 (2024.12 - 2025.06)"] --&gt; P2["阶段二：商业化阵痛期 (2025.07 - 2025.10)"]
+    P2 --&gt; P3["阶段三：纠偏与内测期 (2025.11 - 2026.09)"]
+    P3 --&gt; P4["阶段四：资产复用与出海期 (2026.10 - 2026.12)"]
+
+    P1 --- D1["纯免费无广告 + 周更2版&lt;br/&gt;靠宇宙来信与圣多纳释放破圈&lt;br/&gt;6-7月爆发B站音频来源危机"]
+    P2 --- D2["首发223天(v2.0.1)上线订阅+邀请奖励&lt;br/&gt;砍免费额度+推30天99元高价装扮&lt;br/&gt;文字评论均星从4.44暴跌至3.68"]
+    P3 --- D3["v2.7.0重新免费开放释放法与历史来信&lt;br/&gt;推新用户7天免费打卡营&lt;br/&gt;2026.03玩吧母公司控股新主体成立"]
+    P4 --- D4["v2.9.7-3.3.0打通个人句库+AI定制Sub&lt;br/&gt;上线Apple Watch强A同步与7语言出海&lt;br/&gt;砍掉装扮单卖并入会员+上线21天故事实验室"]
+</code></pre>
+<hr>
+<h2 id="part-3" tabindex="-1">2. 增长（Growth）：为什么它能甩开早发竞品近 10 倍？</h2>
+<p>对比早它 27 天上线、年费更便宜（48 元/年）的本土竞品 <code>You Can</code>（177 评分），显化助手积累了 <strong>1,755 个国区评分（93.8% 为五星）</strong>，其增长赢在<strong>节奏顺序</strong>与<strong>高频微习惯钩子</strong>：</p>
+<ol>
+<li><strong>长达 223 天的「零商业化蓄水」建立口碑势能</strong>
+<ul>
+<li>在 2024.12 首发至 2025.07.28（v2.0.1）整整 7 个多月里，产品坚持<strong>完全免费、无广告、一周更新两版</strong>。</li>
+<li>在“玄学/身心灵”这个天然充满割韭菜戒备心的赛道，“免费无套路 + 界面干净治愈”本身就是最强裂变货币。2025 年 5 月（远早于邀请奖励上线前），就有用户在商店留言：<em>“通过帖子安利给了几百个人这个app，是我觉得现在市面上做的最好的鲜花app，而且免费真的很良心”</em>。</li>
+</ul>
+</li>
+<li><strong>先用低门槛「情绪安慰剂」获客，再用「高频计数器」锁住日活</strong>
+<ul>
+<li>新用户不需要懂复杂的显化流派，第一天打开就能看一封「宇宙来信」（每日定时传讯，类似高共鸣心理签文）或跟着做 3 分钟「圣多纳情绪释放」。</li>
+<li>留存则靠本土圈层极度上瘾的 <strong>「强 A / 狂 A」（高频点击肯定语计数，有人在评论区反馈自己点到了 5,700 次）</strong> + <strong>桌面小组件</strong>，把低频许愿变成了类似“敲电子木鱼攒功德”的每日高频微动作。</li>
+</ul>
+</li>
+<li><strong>邀请裂变的真实效果边界：锦上添花而非主引擎</strong>
+<ul>
+<li>v2.0.1 引入“邀请好友获福利奖励”，虽在 App Store 评论区可见零星用户晒 6 位邀请码（如 <code>T9A4P2</code>），以及第三方帖提及“可以兑换会员”，但在小红书全站并未形成互填刷屏潮。这说明<strong>私密性较强的心理/灵性工具（很多人不想让熟人知道自己在显化复合或暴富）天然不适合熟人社交强裂变</strong>，自然口碑与搜索截流远比邀请码重要。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="part-4" tabindex="-1">3. 流量（Traffic &amp; ASO）：精准截流 iOS 品类大词，安卓端严重折损</h2>
+<p>把外部内容搜索与商店公开检索放在一起（原始检索数据见 <a href="file:///Users/huangdong/Documents/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B_Research_20261225/%E6%95%B0%E6%8D%AE/Apple%E6%90%9C%E7%B4%A2%E5%8D%81%E8%AF%8D%E5%AF%B9%E7%85%A7.csv" target="_blank" rel="noopener noreferrer">Apple搜索十词对照.csv</a> 与 <a href="file:///Users/huangdong/Documents/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B_Research_20261225/%E6%95%B0%E6%8D%AE/Apple%E6%90%9C%E7%B4%A2%E5%8E%9F%E5%A7%8B%E8%BF%94%E5%9B%9E%E9%A1%BA%E5%BA%8F.csv" target="_blank" rel="noopener noreferrer">Apple搜索原始返回顺序.csv</a>），可以看到一条<strong>极度偏科但高效的漏斗</strong>：</p>
+<h3 id="part-5" tabindex="-1">3.1 iOS 国区 ASO：吃透第一品类词与差异化方法词</h3>
+<div role="region" aria-label="检索词类型 · 代表关键词 · 国区返回顺位 / 总数 · 首位竞品 · 流量策略诊断" tabindex="0" class="tablewrap simple"><table style="--columns: 5;">
+<thead>
+<tr>
+<th>检索词类型</th>
+<th>代表关键词</th>
+<th>国区返回顺位 / 总数</th>
+<th>首位竞品</th>
+<th>流量策略诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心品类词 / 品牌词</strong></td>
+<td><code>显化</code>、<code>显化助手</code></td>
+<td><strong>第 1 名</strong> / 43、<strong>第 1 名</strong> / 44</td>
+<td><strong>显化助手</strong></td>
+<td><strong>绝对护城河</strong>。直接用赛道名「显化」做主标题，承接所有泛种草后的商店主动搜索</td>
+</tr>
+<tr>
+<td><strong>高壁垒方法论词</strong></td>
+<td><code>圣多纳释放法</code>、<code>情绪释放</code></td>
+<td><strong>第 3 名</strong> / 19、<strong>第 6 名</strong> / 45</td>
+<td>释放法练习</td>
+<td><strong>极佳副引擎</strong>。评论区大量用户因“圣多纳释放引导最流畅”入坑，竞争度远低于冥想</td>
+</tr>
+<tr>
+<td><strong>成熟泛工具词</strong></td>
+<td><code>肯定语</code>、<code>感恩日记</code></td>
+<td>第 25 名 / 43、第 39 名 / 41</td>
+<td>Yes, I am、小熊感恩日记</td>
+<td>老牌单品盘踞，靠通用语录或日记词很难抢到前排曝光</td>
+</tr>
+<tr>
+<td><strong>高热失守词 / 圈层黑话</strong></td>
+<td><code>吸引力法则</code>、<code>愿景板</code>、<code>冥想</code>、<code>sub</code></td>
+<td><strong>前 50 未出现</strong></td>
+<td>显化Vela、be her、Now冥想、Sub交友</td>
+<td><strong>明显短板</strong>：副标题写了<code>冥想sub</code>，但搜 <code>sub</code> 出来全是亚文化交友软件；且漏掉了 <code>吸引力法则</code> 和 <code>愿景板</code> 的标题权重</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="part-6" tabindex="-1">3.2 外部自然种草 vs 素人铺稿：为什么“英文平替”最能打？</h3>
+<p>在小红书全站最多点赞样本（<a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/AB%E6%A3%80%E7%B4%A2%E6%A0%B8%E6%9F%A5.md" target="_blank" rel="noopener noreferrer">AB检索核查.md</a>）中，真正跑出来的外部高转化切入点只有两个：</p>
+<ol>
+<li><strong>「海外英文显化 App 的中文全能平替」</strong>（代表作：<code>琳za是我</code>《一个中文显化app》，仅 109 粉丝却拿到 <strong>208 赞 / 89 藏</strong>，收藏/点赞比高达 42.8%）：此前小红书显化圈流行推荐海外英文版 <code>Manifest: 24/7</code> 或高价的 <code>I am</code>（月费 68 元），大量国内用户卡在“看不懂英文界面 + 贵”，显化助手以“原生中文 + 内置 AI 与 Sub + 更低价格”精准承接了这批现成需求。</li>
+<li><strong>「解决通用 AI 做不好的垂直痛点」</strong>（代表作：<code>💐显化玩家玲子</code>）：用户自己用 ChatGPT/豆包做圣多纳释放时“AI 废话太多容易分心”，而显化助手固化了标准三问句/九大情绪流程，随开随练。</li>
+</ol>
+<blockquote class="notice WARNING">
+<p><span class="noticehead"><span class="sig" title="[!WARNING]" role="img" aria-label="WARNING"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><span class="sr">[!WARNING]</span></span><strong>反面教材：素人硬广铺稿几乎零转化</strong></span>
+取证抓到了账号 <code>钱程似锦</code>（2 粉丝）在 2025 年 10 月连发两篇疑似按稿推广帖（<a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/%E8%AF%A6%E6%83%85_%E9%92%B1%E7%A8%8B%E4%BC%BC%E9%94%A6.json" target="_blank" rel="noopener noreferrer">详情_钱程似锦.json</a>、<a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/%E8%AF%A6%E6%83%85_%E9%92%B1%E7%A8%8B%E4%BC%BC%E9%94%A62.json" target="_blank" rel="noopener noreferrer">详情_钱程似锦2.json</a>），正文竟未删掉发稿指令 <strong><code>“（对着屏幕演示）”</code></strong> 和 <strong><code>“宝子们 IOS 2.5版本 更新了 今天可以发一篇 关于显化助手2.5版本的内容”</code></strong>，结果仅获 15 赞与 3 赞、0 条评论。在小红书重度垂直圈层，没有真实练习体感背书的硬广通稿完全无效。</p>
+</blockquote>
+<h3 id="part-7" tabindex="-1">3.3 安卓渠道的隐形失血</h3>
+<p>评论区高频出现 <em>“安卓应用商店找不到”</em>、<em>“安卓现在怎么不能下载了”</em>。经核查，国内小米应用商店中「显化助手」名称已被另一款无关办公看板软件（宁波畅想软件）占据，加上国内安卓商店对塔罗/显化类内容审核极严，团队只能通过官网 <a href="https://liaoyu009.com/web/zh-Hans/download/index.html" target="_blank" rel="noopener noreferrer">liaoyu009.com</a> 引导用户“跳出微信浏览器 → 下载 153.7 MB 安装包（且旧版 2.9.5 无法覆盖安装，卸载重装会丢本地数据）”，并曾在 2025 年底前被迫采取“安卓免费、iOS 订阅收费”的妥协策略，造成显著的跨端流失。</p>
+<hr>
+<h2 id="part-8" tabindex="-1">4. 社交媒体与私域运营：三账号人设矩阵与「教程即招募」</h2>
+<p>补齐第三块拼图后，显化助手在小红书的真实自营盘不是“双账号”，而是<strong>「创始人 IP + 产品经理教练 IP + 品牌客服官号」的三号矩阵</strong>（总计约 <strong>1.1 万粉丝、26.8 万获赞与收藏</strong>，详见 <a href="file:///Users/huangdong/Downloads/ding1/Manifestly_%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8F%96%E8%AF%81/%E5%8F%96%E8%AF%81/%E5%A2%9E%E8%A1%A5/%E8%B4%A6%E5%8F%B7%E6%8E%92%E6%9F%A5.md" target="_blank" rel="noopener noreferrer">账号排查.md</a>）：</p>
+<div role="region" aria-label="矩阵角色 · 账号昵称（小红书号） · 粉丝 / 赞藏 · 内容定位与爆款数据 · 承担的漏斗职能" tabindex="0" class="tablewrap simple"><table style="--columns: 5;">
+<thead>
+<tr>
+<th>矩阵角色</th>
+<th>账号昵称（小红书号）</th>
+<th>粉丝 / 赞藏</th>
+<th>内容定位与爆款数据</th>
+<th>承担的漏斗职能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>创始人专家号</strong></td>
+<td><code>curry显化助手</code>（<code>mitsui0510</code>）</td>
+<td><strong>7,294</strong> / <strong>13.6 万</strong></td>
+<td>讲底层认知（《神经可塑性》《视觉化完全攻略》《吸引力法则最大误区》）、实验室新玩法，主动去第三方安利帖下问用户 <em>“用的咋说呀”</em></td>
+<td><strong>建立专业信任背书</strong>、招募出海与核心种子共创用户</td>
+</tr>
+<tr>
+<td><strong>PM / 导师干货号</strong></td>
+<td><code>显化助手sara老师</code>（<code class="value">11067104044</code>）</td>
+<td><strong>3,053</strong> / <strong>12.5 万</strong></td>
+<td>早期靠外网爆火 ASMR 助眠音频（134–451 赞）起号攒粉；核心爆款全是<strong>硬核方法拆解</strong>（《海外无脑念显化法》<strong>1,034 赞</strong>、《基于AI的sub定制流程》<strong>818 赞/200 评</strong>、《高阶sub科学制作步骤》<strong>748 赞</strong>、《显化主要流派》<strong>601 赞</strong>）</td>
+<td><strong>顶层公域流量抓手 + 新功能内测招募池</strong>（置顶评论导流<code>交流6群</code>）</td>
+</tr>
+<tr>
+<td><strong>品牌客服官号</strong></td>
+<td><code>显化助手app</code>（<code class="value">49328174385</code>）</td>
+<td><strong>606</strong> / <strong>7,249</strong></td>
+<td>置顶新人 3 天实操教程（230 赞）、产品自述答疑（376 赞）、圈层误区纠偏（《财富最大误区》231 赞）、版本更新通知（仅 1–8 赞）</td>
+<td><strong>搜索落点承接 + 安装/售后答疑 + 私域分流</strong>（评论“新手”领 7 天清单、故障引导找客服 <code>Emma</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(注：官网“关注我们”静态页另标有小红书号 <code class="value">63812960371</code>，但按钮仅跳小红书首页，与上述三号均不匹配，系未更新的旧号或静态占位。)</em></p>
+<h3 id="part-9" tabindex="-1">社媒运营最值得拆解的 3 个战术细节：</h3>
+<ol>
+<li><strong>「方法干货帖」与「版本更新帖」高达 60 倍的互动差</strong>
+<ul>
+<li>在 <code>sara老师</code> 号上，7 篇方法论讲解的点赞中位数高达 <strong>601 赞</strong>，而直接喊《💐助手支持定制sub了》《会有比较大的更新》仅 <strong>6～15 赞</strong>；官号直接发《显化助手3.4》仅 <strong>2 赞</strong>。</li>
+<li><strong>打法启示</strong>：公域算法只给“用户自己能用的方法/避坑”推流，不给“你的软件更新了”推流。最高效的一篇笔记《基于AI的sub定制流程》（818 赞 / 423 藏 / 200 评）正是<strong>先把 Sub 制作的完整步骤拆明白，再顺水推舟说“我们正在做 AI 定制工具，想试的宝子扣1进内测”</strong>——把一篇爆款干货帖同时变成了 200 条评论的需求调研池与种子用户群入口。</li>
+</ul>
+</li>
+<li><strong>圈层黑话与符号体系的熟练运用（<code>💐</code> / <code>鲜花</code> / <code>kdy</code> / <code>狂A</code> / <code>sp</code>）</strong>
+<ul>
+<li>官号与 PM 号 60 篇近期样本中，<strong>40%（24 篇）在标题中使用 <code>💐</code> 替代或伴随“显化”</strong>，正文与用户评论高频使用 <code>kdy</code>（肯定语）、<code>狂A</code>（高频点击/默念肯定语）、<code>sp</code>（特定对象/复合显化）、<code>3D反动</code>（现实阻力）。同赛道开发者直言 <em>“个别字故意写错不然容易违规”</em>。用对圈层黑话，既是规避平台玄学审核风控的保护色，也是让核心玩家一眼认出“自己人”的身份暗号。</li>
+</ul>
+</li>
+<li><strong>私域轻钩子与旧帖“挖坟回访”的双刃剑</strong>
+<ul>
+<li><strong>轻钩子设计</strong>：通过《第一次用显化助手，建议先做3件事》引导读者在评论区扣“新手”领取「7 天显化打卡清单」，同时在 App 内置“新注册免费进 7 天打卡营”及官网企微客服链（<code>work.weixin.qq.com/kfid/...</code>）。</li>
+<li><strong>挖坟回访的得与失</strong>：2026 年 12 月 24 日团队集中回访两账号历史评论，追问用户 <em>“两万字是写成一整段故事还是短句？”</em>、<em>“锁屏停还是亮屏停？”</em>，提问方式非常专业（直接区分 Bug 复现与产品设计分支）；但长达数月的回复空窗也提醒创业者：<strong>如果把评论区当客服入口，响应时效一旦断档，就会直接外溢成 App Store 的 1 星差评。</strong></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="part-10" tabindex="-1">5. 产品迭代（Product Iteration）：游戏化留存 + 版权危机倒逼出的资产壁垒</h2>
+<p>审视显化助手从 1.0 到 3.6.0 的 37 个版本节点与用户评论（<a href="file:///Users/huangdong/Documents/%E6%98%BE%E5%8C%96%E5%8A%A9%E6%89%8B_Research_20261225/%E6%95%B0%E6%8D%AE/%E8%AF%81%E6%8D%AE%E8%AF%B4%E6%98%8E.json" target="_blank" rel="noopener noreferrer">证据说明.json</a>），它在产品设计上做对了三件极具含金量的事：</p>
+<h3 id="part-11" tabindex="-1">5.1 把枯燥的心理练习做成「可感知的游戏化微交互」</h3>
+<p>得益于团队的游戏与社交娱乐基因，它没有把肯定语做成静态鸡汤阅读器，而是设计了 <strong>「强 A（狂 A）按压反馈系统」</strong>：</p>
+<ul>
+<li>用户每点击一次“强 A”，伴有<strong>可定制的触觉震动（Haptics）与文字按压动效</strong>，并实时累加个人练习次数（用户会为了攒够 5,000+ 次每天主动打开点按，甚至因计数从 5,700 掉回 5,212 专门写评论反馈）。</li>
+<li>叠加「每日宇宙来信」「答案之书」「塔罗洗牌/翻牌音效」与「能量空间」，精准提供了年轻女性用户极度看重的<strong>情绪陪伴感与仪式感</strong>。</li>
+</ul>
+<h3 id="part-12" tabindex="-1">5.2 生死劫破局：从「搬运现成音频」转向「个人句库 + AI 定制 Sub」</h3>
+<ul>
+<li><strong>早期痛点与危机</strong>：显化圈听 Sub（潜意识音频，即人声肯定语混入白噪音/赫兹音乐）有两大刚需痛点——第一，<strong>信任感</strong>（外网/B 站现成音频听不清底稿，用户极怕混入负面心理暗示；2025 年 7 月被用户质疑搬运 B 站音频更直接冲击信任底线）；第二，<strong>极端个性化</strong>（每个人的具体目标薪资、考试院校、理想关系细节完全不同，通用音频隔靴搔痒）。</li>
+<li><strong>底层数据打通（v2.9.7 – v3.2.0）</strong>：团队没有孤立地做一个 TTS 配音工具，而是<strong>把「公共浏览收藏 + 自写肯定语 + AI 帮写（一次生成 10 条挑选）」沉淀为统一的「个人共用句库」</strong>，一键送入个性化 Sub 引擎自选人声、语速与背景音，并攻克后台与锁屏循环播放。</li>
+<li><strong>留存质变逻辑</strong>：<strong>用户的迁移成本从此不再是功能，而是自己亲手写下并调好配音的那几十句心愿资产。</strong></li>
+</ul>
+<h3 id="part-13" tabindex="-1">5.3 全天候多触点渗透与新形态探索</h3>
+<ul>
+<li><strong>碎片化触点全覆盖</strong>：白天靠 <strong>桌面小组件 + 定时 Push</strong> 被动唤醒；通勤/上班不便掏手机时，通过 <strong>Apple Watch 独立端</strong> 滑动换句、抬腕点“强 A”计数（离线练习重连自动回传）；睡前用 <strong>锁屏定制 Sub</strong> 伴睡。</li>
+<li><strong>向外与向深延展</strong>：
+<ul>
+<li><strong>横向出海</strong>：v2.9.7 起扩展至简/繁中、英、日、韩、西、葡 <strong>7 种语言</strong>（海外上架名 <em>Manifestly-Spiritual realm.</em>，美区 26 评 / 港区 29 评 / 台区 20 评，但核心 AI Sub 与知识库目前仍仅限中文界面，处于出海早期试水）。</li>
+<li><strong>纵向长文本实验</strong>：官网独立上线 <strong><a href="https://liaoyu009.com/lab/" target="_blank" rel="noopener noreferrer">显化实验室 · 21 天显化故事</a></strong>（Web 端写连续故事 → AI 生成专属声音 → 在线播放与下载音频），专门承接评论区重度玩家“一写就是两万字显化剧本”的高阶需求。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="part-14" tabindex="-1">6. 变现（Monetization）：踩过游戏化重氪的坑，退回克制的工具订阅</h2>
+<p>显化助手的商业化历程，是一部非常生动的<strong>「工具类产品如何找准付费墙位置」的试错史</strong>。</p>
+<h3 id="part-15" tabindex="-1">6.1 当前定价矩阵与历史遗留内购（国区 App Store 实查）</h3>
+<div role="region" aria-label="内购类别 · 具体商品名与标价 · 当前状态与策略解析" tabindex="0" class="tablewrap hypotheses"><table>
+<thead>
+<tr>
+<th>内购类别</th>
+<th>具体商品名与标价</th>
+<th>当前状态与策略解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="内购类别"><strong>主力连续订阅</strong></td>
+<td data-heading="具体商品名与标价">连续包月 <strong>¥18.00</strong> / 连续包季 <strong>¥58.00</strong> / 连续包年 <strong>¥128.00</strong></td>
+<td data-heading="当前状态与策略解析">当前标准价格锚点（年付折合 ¥10.7/月，较连续包月省 41%，第 8 个月回本）</td>
+</tr>
+<tr>
+<td data-heading="内购类别"><strong>平行/促销档位</strong></td>
+<td data-heading="具体商品名与标价">连续包月会员 <strong>¥25.00</strong> / 年度会员 <strong>¥88.00</strong></td>
+<td data-heading="当前状态与策略解析">历史调价与促销转化档（早期 2.0 上线时年卡曾推 ¥88，与月付×12 差额形成强锚定）</td>
+</tr>
+<tr>
+<td data-heading="内购类别"><strong>已废弃的游戏化单品</strong></td>
+<td data-heading="具体商品名与标价"><code>星夜黑猫(30天)</code> <strong>¥99</strong>、<code>守护白狐(30天)</code> <strong>¥99</strong>、<code>月宫玉兔(30天)</code> <strong>¥79.9</strong>、<code>静心颂钵(30天)</code> <strong>¥79.9</strong>、<code>丰盛树(30天)</code> <strong>¥69.9</strong></td>
+<td data-heading="当前状态与策略解析"><strong>重大商业化弯路</strong>：曾按游戏皮肤逻辑单卖 30 天高价虚拟空间摆件，<strong>v3.3.0（2026.10.29）明确宣布“会员装扮并入会员，不再单独收费”</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="part-16" tabindex="-1">6.2 两次付费墙反噬与一次关键纠偏</h3>
+<p>从 76 条文字评论统计看，<strong>1.x 免费期均星 4.44 星（1–2 星占 8.9%），2.x 商业化期均星骤降至 3.68 星（1–2 星占 25.8%）</strong>，核心踩了三个坑：</p>
+<ol>
+<li><strong>把“基础可替代功能”锁得太死</strong>：2.0 刚收费时，一刀切锁住 70% 主题肯定语，且“自定义肯定语只给免费写 2 条”，用户当场卸载表示 <em>“收费功能可替代性太高了，卸载请 AI 生成肯定语了”</em>。</li>
+<li><strong>弹窗过猛 + 会员外再套高价道具</strong>：v2.4–2.5 一进首页就弹付费引导，且买了包月会员后发现部分功能/能量空间装扮还要另付 69.9–99 元/月，叠加新特效导致老机型卡顿、音频有雪花声，引发退费差评。</li>
+<li><strong>v2.7.0 与 v3.3.0 的教科书级纠偏</strong>：
+<ul>
+<li><strong>放宽免费留存底线</strong>：保留免费“全部混合浏览”，并将原本锁入会员的<strong>「圣多纳释放练习」与「历史宇宙来信回看」重新向全体用户免费开放</strong>，确保免费用户每天有充分理由留下来。</li>
+<li><strong>把付费点锚定在「定向效率与高级定制」</strong>：只有当用户想<strong>按特定分类（如专攻财富/复合）定向刷句、用 AI 帮写肯定语、定制专属 Sub 混音、解锁全套会员背景与空间装扮</strong>时才需付费；同时砍掉所有单独收费装扮，消除了付费会员的“二次被割感”。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="part-17" tabindex="-1">7. 竞品格局（Competitors）：前有海外巨头，后有 2026 像素级拆解者</h2>
+<p>拉通国区 App Store 13 款核心相关应用元数据与站内用户真实替代方案，当前竞争格局已分化为四大阵营：</p>
+<div role="region" aria-label="阵营分类 · 代表产品（国区首发） · 国区评分数 / 均分 · 典型定价（人民币） · 核心切入点与同显化助手的竞争关系" tabindex="0" class="tablewrap simple"><table style="--columns: 5;">
+<thead>
+<tr>
+<th>阵营分类</th>
+<th>代表产品（国区首发）</th>
+<th style="text-align:right">国区评分数 / 均分</th>
+<th>典型定价（人民币）</th>
+<th>核心切入点与同显化助手的竞争关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>全球品类霸主</strong></td>
+<td><strong>I am - 每日自我肯定</strong>（2014.05）</td>
+<td style="text-align:right"><strong>13,295</strong> / 4.83</td>
+<td>月 68 / 年 148 / 终身 598</td>
+<td>极简桌面与手表语录推送鼻祖；<strong>贵、偏英文翻译感、无释放法与自制 Sub</strong>，为显化助手留出了最大本土化平替空间</td>
+</tr>
+<tr>
+<td><strong>本土综合领跑者</strong></td>
+<td><strong>显化助手</strong>（2024.12）</td>
+<td style="text-align:right"><strong>1,755</strong> / 4.90</td>
+<td>月 18 / 年 88–128</td>
+<td><strong>大而全闭环</strong>：肯定语强 A + 圣多纳释放 + 个人句库转 AI Sub + 愿景板 + 宇宙来信 + 手表同步，占据 <code>显化</code> 搜索第 1</td>
+</tr>
+<tr>
+<td><strong>同期单点切入者</strong></td>
+<td><strong>be her - 愿景板小组件</strong>（2024.10）&lt;br&gt;<strong>You Can</strong>（2024.11）</td>
+<td style="text-align:right"><strong>216</strong> / 4.83&lt;br&gt;<strong>177</strong> / 4.87</td>
+<td>月 48 / 年 328&lt;br&gt;月 8 / 年 48 / 终身 68</td>
+<td><code>be her</code> 吃透桌面视觉愿景板但价格极高；<code>You Can</code> 早发且终身仅 68 元，但停留在 v1.1.5（低频迭代），被显化助手高频更新拉开近 10 倍身位</td>
+</tr>
+<tr>
+<td><strong>2026 新锐追随与拆解者</strong></td>
+<td><strong>释放法练习</strong>（2025.10）&lt;br&gt;<strong>显化Vela</strong>（2026.09）&lt;br&gt;<strong>心流显化</strong>（2026.04）&lt;br&gt;<strong>鲜花日记</strong>（2026.06）&lt;br&gt;<strong>得愿-制作显化音频</strong>（2026.12）</td>
+<td style="text-align:right"><strong>66</strong> / 4.82&lt;br&gt;<strong>28</strong> / 4.96&lt;br&gt;<strong>16</strong> / 4.12&lt;br&gt;<strong>6</strong> / 5.00&lt;br&gt;<strong>5</strong> / 5.00</td>
+<td>垂直订阅&lt;br&gt;新锐订阅&lt;br&gt;月 38 / 年 128 + 6元点数&lt;br&gt;月 18 / 年 128&lt;br&gt;新上线</td>
+<td><strong>正在从两个方向蚕食</strong>：① <code>鲜花日记</code> 直接用圈层谐音命名，像素级复刻“释放+自制Sub+愿景板+18/128定价”；② <strong>单点拆解（Unbundling）</strong>：<code>释放法练习</code> 抢走“圣多纳”搜索第 1，<code>显化Vela</code> 抢走“吸引力法则”第 1，<code>李文华</code> 团队在 <code>心流显化</code> 外又单独拆出 <code>得愿</code> 专攻“制作显化音频”</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="notice TIP">
+<p><span class="noticehead"><span class="sig" title="[!TIP]" role="img" aria-label="TIP"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg><span class="sr">[!TIP]</span></span><strong>不可忽视的「非 App 免费拼装对手」</strong>：</span>小红书实查（如 <code>丘山山主</code> 调频工具帖及商店差评）表明，价格敏感用户的真实替代方案不是另一款收费 App，而是 <strong>「ChatGPT/豆包写肯定语 + 电子木鱼 App 狂 A 计数 + B 站/小宇宙免费 Sub 音频 + 备忘录/flomo 写感恩日记」</strong>。显化助手真正的护城河，在于<strong>把这套跨 4 个软件的繁琐拼装压缩进“睡前不切 App 一键播自己写的句子”的零摩擦体验</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="part-18" tabindex="-1">8. 总结归纳：它做对了哪些关键事？有什么可直接借鉴？</h2>
+<h3 id="part-19" tabindex="-1">8.1 显化助手做对的 6 件关键事（以及踩过的 3 个大坑）</h3>
+<ul>
+<li>
+<p><strong>做对的 6 件事</strong>：</p>
+<ol>
+<li><strong>卡位“海外已验证 + 国内缺原生精品”的时间窗</strong>：瞄准海外月流水数十万美元的 Manifestation/Affirmation 赛道，用本土文化语境（圣多纳释放、狂 A、宇宙来信）做深汉化重构，而非简单机翻。</li>
+<li><strong>ASO 主标题直取第一品类词</strong>：改名锁定「显化助手」，长期霸占 iOS 国区“显化”搜索首位，吃透全网泛科普红利。</li>
+<li><strong>先做 7 个月纯免费口碑蓄水池</strong>：在低信任度赛道先靠“免费+高频迭代”赢得自来水安利与近两千条高分评价，再开商业化。</li>
+<li><strong>用「专家方法论号」而非「硬广官号」拿公域流量</strong>：PM 与创始人亲自下场拆解高阶制作步骤（单篇 600–1000+ 赞），用干货帖顺带完成新功能需求调研与内测招募。</li>
+<li><strong>把版权危机转化为「个人资产型 AI 功能」</strong>：放弃有版权与信任隐患的搬运音频，打通“自写/收藏句库 → AI 定制 Sub”，让用户留下带不走的个人数据资产。</li>
+<li><strong>游戏化高频微交互 + 多端触点（Widget / Watch）</strong>：用“强 A 震动计数”解决心理类工具打开率低、次留差的通病。</li>
+</ol>
+</li>
+<li>
+<p><strong>踩过的 3 个大坑（前车之鉴）</strong>：</p>
+<ol>
+<li><strong>错把工具当秀场游戏卖高价限时皮肤</strong>（30 天 99 元虚拟灵宠直接激怒订阅会员，最终不得不砍掉并入会员）。</li>
+<li><strong>商标/软著与安卓分发前置筹备不足</strong>（主流安卓商店同名词被占，被迫走裸 APK 下载，折损大批安卓流量）。</li>
+<li><strong>客服与基础稳定性在收费后掉链子</strong>（登录验证码失效、换机丢数据、注销邮件不回，直接拉低 2.x 评分）。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="part-20" tabindex="-1">8.2 给 AI / 垂直精神消费产品创业者的 4 条可复用打法</h3>
+<ol>
+<li><strong>选品立项公式：去竞品与社区评论区找「用户正在手工拼装 3 个工具完成的任务」</strong>
+<ul>
+<li>当你看到用户先在备忘录写两千字文案、再去剪映/TTS 配音、再混白噪音导进播放器循环听时，<strong>“把三步合成一键且支持随时微调”</strong>就是天然具备高留存与付费意愿的 MVP。</li>
+</ul>
+</li>
+<li><strong>公域内容铁律：「交付一次可徒手照做的方法」永远比「宣传产品功能更新」高一个数量级</strong>
+<ul>
+<li>小团队冷启动小红书时，不要发“我们的 App v1.2 上线啦”（必扑街，均值 &lt;10 赞）。先把用户最想学的操作写成一篇纯干货教程，把最耗时的最后一步留给你的工具，并在评论区用具体场景提问（如<em>“你平时写短句还是长故事？上次卡在哪一步？”</em>）直接筛选内测种子用户。</li>
+</ul>
+</li>
+<li><strong>AI 时代工具付费墙设计：不要对「生成几句文本」收费，要对「持续复用与多模态私享工作流」收费</strong>
+<ul>
+<li>凡是豆包/ChatGPT 一句 Prompt 能免费替代的能力（如生成肯定语、普通问答），设成付费墙必遭卸载反噬；真正的付费点应该设在<strong>用户已经存下了自己的内容、并需要跨场景高频调用（专属配音混音、定向主题训练、多端无缝同步）</strong>的第二步。</li>
+</ul>
+</li>
+<li><strong>上架前必做「双端同名排雷 + 核心高频词 ASO 卡位」</strong>
+<ul>
+<li>定名时同步核查 iOS App Store 与国内四大安卓商店（华米 OV）及软著占用情况，主副标题优先吃透「品类核心词 + 低竞争高转化具体流派/方法词（如“圣多纳释放法”之于泛“冥想”）」，避免陷入大词红海或安卓搜不到的被动局面。</li>
+</ul>
+</li>
+</ol>
+</article>
+<footer><a href="#intro"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>回到开头</a></footer></main>
+<button id="backTop" aria-label="回到开头" title="回到开头" hidden><svg width="19" height="19" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<script>(()=>{
+'use strict';
+const $=sel=>document.querySelector(sel), all=sel=>[...document.querySelectorAll(sel)], id=s=>document.getElementById(s);
+const narrow=matchMedia('(max-width:980px)'), motion=matchMedia('(prefers-reduced-motion:reduce)');
+const rail=id('rail'),nav=$('nav'),doc=$('article'),links=all('nav a'),heads=links.map(a=>id(a.hash.slice(1)));
+const anchors=all('article > *,article>ul>li,article>ol>li,article tr');
+if(!anchors.length)anchors.push(doc);
+const bar=()=>$('.top').offsetHeight,limit=()=>Math.max(root.scrollHeight-innerHeight,1);
+let active=null, pending=false,scrollTimer, ready=false;
+function lastBefore(nodes,bottom){
+ let lo=0,hi=nodes.length;
+ while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().top<=bottom)lo=mid+1;else hi=mid}
+ return Math.max(0,lo-1);
+}
+function mark(){
+ const pos=scrollY+bar()+45;
+ const i=lastBefore(anchors,pos-scrollY);
+ const offset=pos-scrollY-anchors[i].getBoundingClientRect().top;
+ return [i,offset/Math.max(1,anchors[i].offsetHeight),scrollY<3,scrollY>=limit()-2];
+}
+function resume(v){
+ if(!v)return;
+ const [i,f,start,end]=v;
+ if(!anchors[i]||!Number.isFinite(f))return;
+ const top=anchors[i].getBoundingClientRect().top+scrollY+anchors[i].offsetHeight*f-bar()-45;
+ scrollTo(0,start?0:end?limit():Math.max(0,top));
+}
+function persist(){if(ready)save('place',JSON.stringify(mark()))}
+function sync(){
+ pending=false;
+ const p=Math.max(0,Math.min(scrollY/limit(),1)),end=p>.9998;
+ const percent=end?100:Math.min(99,Math.round(p*100));
+ $('.progress div').style.transform='scaleX('+p+')';
+ $('.progress').setAttribute('aria-valuenow',percent);
+ id('percentage').textContent=percent+'%';
+ id('backTop').hidden=scrollY<innerHeight*.9||end||innerWidth<480;
+ const index=end?heads.length-1:lastBefore(heads,bar()+Math.min(72,innerHeight*.11));
+ if(active!==index){
+  active=index;
+  const dest=links[index];
+  for(const a of links)a.removeAttribute('aria-current');
+  const main=dest.closest('.sub[hidden]')?.parentElement.querySelector('a')||dest;
+  main.setAttribute('aria-current','location');
+  if(!rail.inert){
+   const rect=main.getBoundingClientRect(),list=nav.getBoundingClientRect();
+   if(rect.top<list.top+5||rect.bottom>list.bottom-5)nav.scrollTop+=rect.top-list.top-0.34*list.height;
+  }
+ }
+}
+function schedule(){
+ if(!pending){requestAnimationFrame(sync);pending=true}
+ clearTimeout(scrollTimer);scrollTimer=setTimeout(persist,230);
+}
+function jump(el){
+ if(narrow.matches)drawer(false);
+ el.focus({preventScroll:true});
+ scrollTo({top:el.id==='intro'?0:el.getBoundingClientRect().top+scrollY-bar()-30,behavior:motion.matches?'instant':'smooth'});
+}
+for(const a of all('a[href^="#"]')){
+ a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const target=id(a.hash.substring(1));if(!target)return;e.preventDefault();jump(target);
+ });
+}
+id('backTop').onclick=()=>jump(id('intro'));
+all('.expand').forEach(b=>b.onclick=()=>{
+ const sub=id(b.getAttribute('aria-controls'));
+ sub.hidden=!sub.hidden;b.setAttribute('aria-expanded',String(!sub.hidden));active=null;sync();
+});
+function layout(){
+ const show=narrow.matches?root.classList.contains('drawer'):!root.classList.contains('fold')&&!root.classList.contains('zen');
+ rail.inert=!show;id('scrim').hidden=!narrow.matches||!show;
+ $('main').inert=show&&narrow.matches;
+ id('toggle').setAttribute('aria-expanded',show);
+ id('focus').setAttribute('aria-pressed',root.classList.contains('zen'));
+ id('focus').title=root.classList.contains('zen')?'退出专注阅读':'专注阅读';
+ id('focus').setAttribute('aria-label',id('focus').title);
+ active=null;sync();
+}
+function drawer(show){
+ root.classList.toggle('drawer',show);
+ layout();
+ if(show)id('hide').focus({preventScroll:true});
+}
+function toggle(){
+ closePopup();
+ if(narrow.matches){drawer(!root.classList.contains('drawer'));return}
+ const at=mark();
+ if(root.classList.contains('zen')){root.classList.remove('zen','fold')}
+ else root.classList.toggle('fold');
+ layout();resume(at);
+}
+id('toggle').onclick=toggle;
+id('hide').onclick=()=>{toggle();id('toggle').focus({preventScroll:true})};
+id('scrim').onclick=()=>{drawer(false);id('toggle').focus({preventScroll:true})};
+narrow.addEventListener('change',()=>{root.classList.remove('drawer','zen');layout()});
+id('print').onclick=()=>{if(narrow.matches)drawer(false);if(hosted)notify('reveal');else window.print()};
+if(hosted){
+ document.querySelector('[download]').onclick=e=>{e.preventDefault();notify('original')};
+ doc.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||a.getAttribute('href').startsWith('#'))return;
+  e.preventDefault();if(e.isTrusted)notify('link',a.getAttribute('href'));
+ });
+ document.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text/plain');if(t)notify('paste',t)});
+}
+
+id('focus').onclick=()=>{
+ closePopup();
+ if(narrow.matches)drawer(false);
+ const at=mark();
+ root.classList.toggle('zen');layout();resume(at);
+};
+const size=()=>parseInt(root.style.getPropertyValue('--size'),10)||17;
+function highlight(){
+ const n=size();
+ id('px').textContent=getComputedStyle(doc).fontSize.replace('px',' px');id('smaller').disabled=n<=15;id('larger').disabled=n>=23;
+ for(const a of all('button[data-theme]'))a.setAttribute('aria-pressed',a.dataset.theme===root.dataset.theme);
+ for(const a of all('button[data-font]'))a.setAttribute('aria-pressed',a.dataset.font===root.dataset.font);
+}
+function setSize(delta){
+ const at=mark(),n=Math.min(23,Math.max(size()+delta,15));
+ root.style.setProperty('--size',n+'px');save('size',n);
+ highlight();resume(at);sync()
+}
+id('smaller').onclick=()=>setSize(-1);id('larger').onclick=()=>setSize(1);
+for(const a of all('button[data-font],button[data-theme]'))a.onclick=()=>{
+ const at=mark(),name=a.dataset.font?'font':'theme';
+ root.dataset[name]=a.dataset[name];save(name,a.dataset[name]);highlight();resume(at);sync();
+ if(name==='theme'){closePopup();id('theme').focus({preventScroll:true})}
+};
+let which=null;
+function closePopup(){
+ if(!which)return;
+ id(which.getAttribute('aria-controls')).hidden=true;which.setAttribute('aria-expanded','false');which=null;
+}
+for(const b of [id('type'),id('theme')]){
+ b.onclick=e=>{
+  const open=which!==b;closePopup();if(narrow.matches)drawer(false);
+  if(open){
+    which=b;const pop=id(b.getAttribute('aria-controls'));pop.hidden=false;b.setAttribute('aria-expanded','true');
+    if(e.detail===0)pop.querySelector('button:not(:disabled)').focus();
+  }
+ };
+}
+function outside(e){if(which&&!which.contains(e.target)&&!e.target.closest('.popup'))closePopup()}
+document.addEventListener('pointerdown',outside);document.addEventListener('focusin',outside);
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(which){const who=which;closePopup();who.focus();return}
+ if(root.classList.contains('drawer')){drawer(false);id('toggle').focus();return}
+ if(root.classList.contains('zen'))id('focus').click();
+});
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{schedule();highlight()},{passive:true});addEventListener('pagehide',persist);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+layout();highlight();
+const target=location.hash?id(location.hash.slice(1)):null;
+function init(){
+ if(target&&heads.includes(target))target.scrollIntoView();
+ else try{resume(JSON.parse(get('place','null')))}catch{}
+ ready=true;sync();
+}
+if(document.fonts.status==='loaded')init();else document.fonts.ready.then(init);
+})();
+</script></body></html>
