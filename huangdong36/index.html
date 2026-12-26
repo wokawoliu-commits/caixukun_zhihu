@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="plain"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>大陆影视与 AI 漫剧“卖番外”渠道全景拆解及 ReelFork 破局复盘</title><link rel="icon" href="data:,">
+<style>
+/* MIT License
+
+Copyright (c) 2020 Sivan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+﻿/*!
+ * Project: Heti
+ * URL: https://github.com/sivan/heti
+ * Author: Sivan [sun.sivan@gmail.com]
+ */@font-face{font-family:"Heti Hei";src:"Heti Hei SC","Heti Hei TC","Heti Hei JP","Heti Hei KR"}@font-face{font-family:"Heti Hei SC";src:local("PingFang SC Regular"),local("Heiti SC Regular"),local("Microsoft YaHei"),local("Source Han Sans CN Regular"),local("Noto Sans CJK SC Regular"),local("WenQuanYi Micro Hei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei TC";src:local("PingFang TC Regular"),local("Heiti TC Regular"),local("Microsoft Jhenghei"),local("Source Han Sans HK Regular"),local("Source Han Sans TW Regular"),local("Noto Sans CJK TC Regular"),local("WenQuanYi Micro Hei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei JP";src:local("Hiragino Sans GB W3"),local("Source Han Sans JP Regular"),local("Noto Sans CJK JP Regular"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei KR";src:local("Source Han Sans KR Regular"),local("Noto Sans CJK KR Regular"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei";font-weight:200;src:"Heti Hei SC Light","Heti Hei TC Light","Heti Hei JP Light","Heti Hei KR Light"}@font-face{font-family:"Heti Hei SC Light";font-weight:200;src:local("PingFang SC Light"),local("Heiti SC Light"),"Heti Hei SC Light Fallback",local("Source Han Sans CN Light"),local("Noto Sans CJK SC Light")}@font-face{font-family:"Heti Hei TC Light";font-weight:200;src:local("PingFang TC Light"),local("Heiti TC Light"),local("Microsoft Jhenghei Light"),local("Source Han Sans HK Light"),local("Source Han Sans TW Light"),local("Noto Sans CJK TC Light")}@font-face{font-family:"Heti Hei JP Light";font-weight:200;src:local("Source Han Sans JP Light"),local("Noto Sans CJK JP Light")}@font-face{font-family:"Heti Hei KR Light";font-weight:200;src:local("Source Han Sans KR Light"),local("Noto Sans CJK KR Light")}@font-face{font-family:"Heti Hei SC Light Fallback";font-weight:200;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei";font-weight:600;src:"Heti Hei SC Bold","Heti Hei TC Bold","Heti Hei JP Bold","Heti Hei KR Bold"}@font-face{font-family:"Heti Hei SC Bold";font-weight:600;src:local("PingFang SC Medium"),local("Heiti SC Medium"),"Heti Hei SC Bold Fallback",local("Source Han Sans CN Bold"),local("Noto Sans CJK SC Bold")}@font-face{font-family:"Heti Hei TC Bold";font-weight:600;src:local("PingFang TC Medium"),local("Heiti TC Medium"),local("Microsoft Jhenghei Bold"),local("Source Han Sans HK Bold"),local("Source Han Sans TW Bold"),local("Noto Sans CJK TC Bold")}@font-face{font-family:"Heti Hei JP Bold";font-weight:600;src:local("Hiragino Sans GB W6"),local("Source Han Sans JP Bold"),local("Noto Sans CJK JP Bold")}@font-face{font-family:"Heti Hei KR Bold";font-weight:600;src:local("Source Han Sans KR Bold"),local("Noto Sans CJK KR Bold")}@font-face{font-family:"Heti Hei SC Bold Fallback";font-weight:600;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Hei Black";font-weight:800;src:"Heti Hei SC Black","Heti Hei TC Black","Heti Hei JP Black","Heti Hei KR Black"}@font-face{font-family:"Heti Hei SC Black";font-weight:800;src:local("Lantinghei SC Heavy"),local("PingFang SC Semibold"),local("Heiti SC Medium"),"Heti Hei SC Black Fallback",local("Source Han Sans CN Heavy"),local("Noto Sans CJK SC Heavy")}@font-face{font-family:"Heti Hei TC Black";font-weight:800;src:local("Lantinghei TC Heavy"),local("PingFang TC Semibold"),local("Heiti TC Medium"),local("Microsoft Jhenghei Bold"),local("Source Han Sans HK Heavy"),local("Source Han Sans TW Heavy"),local("Noto Sans CJK TC Heavy")}@font-face{font-family:"Heti Hei JP Black";font-weight:800;src:local("Hiragino Sans GB W6"),local("Source Han Sans JP Heavy"),local("Noto Sans CJK JP Heavy")}@font-face{font-family:"Heti Hei KR Black";font-weight:800;src:local("Source Han Sans KR Heavy"),local("Noto Sans CJK KR Heavy")}@font-face{font-family:"Heti Hei SC Black Fallback";font-weight:800;src:local("Microsoft YaHei"),local("Droid Sans Fallback")}@font-face{font-family:"Heti Song";src:local("Songti SC Regular"),local("Songti TC Regular"),local("SimSun")}@font-face{font-family:"Heti Song";font-weight:200;src:local("Songti SC Light"),local("Songti TC Light"),"Heti Song Light Fallback"}@font-face{font-family:"Heti Song Light Fallback";font-weight:200;src:local("SimSun")}@font-face{font-family:"Heti Song";font-weight:600;src:local("Songti SC Bold"),local("Songti TC Bold"),"Heti Song Bold Fallback"}@font-face{font-family:"Heti Song Bold Fallback";font-weight:600;src:local("SimSun")}@font-face{font-family:"Heti Song Black";font-weight:800;src:local("Songti SC Black"),local("SimSun")}@font-face{font-family:"Heti Kai";src:local("Kaiti SC Regular"),local("Kaiti TC Regular"),local("STKaiti"),local("Kaiti"),local("BiauKai")}@font-face{font-family:"Heti Kai";font-weight:600;src:local("Kaiti SC Bold"),local("Kaiti TC Bold")}@font-face{font-family:"Heti Kai Bold Fallback";font-weight:600;src:local("STKaiti"),local("Kaiti") local("BiauKai")}@font-face{font-family:"Heti Kai Black";font-weight:800;src:local("Kaiti SC Black"),local("Kaiti TC Black"),local("STKaiti"),local("Kaiti")}.heti{max-width:42em;font-size:16px;font-weight:400;-webkit-font-smoothing:subpixel-antialiased;line-height:1.5;overflow-wrap:break-word;word-wrap:break-word;hyphens:auto;letter-spacing:.02em}.heti::before,.heti::after{content:"";display:table}.heti::after{clear:both}.heti>*:first-child,.heti section>*:first-child,.heti td>*:first-child{margin-block-start:0 !important}.heti>*:last-child,.heti section>*:last-child,.heti td>*:last-child{margin-block-end:0 !important}.heti blockquote{margin-block-start:12px;margin-block-end:24px;margin-inline-start:32px;margin-inline-end:32px;padding-block-start:12px;padding-block-end:12px;padding-inline-start:16px;padding-inline-end:16px;background-color:rgba(0,0,0,.054)}@media(prefers-color-scheme: dark){.heti blockquote{background-color:rgba(255,255,255,.054)}}.heti figure{display:block;text-align:center}.heti figure>img{display:block;margin-inline-start:auto;margin-inline-end:auto}.heti hr{inline-size:30%;block-size:1px;margin-block-start:48px;margin-block-end:47px;margin-inline-start:auto;margin-inline-end:auto;border:0;background-color:#ccc}@media(prefers-color-scheme: dark){.heti hr{background-color:#404040}}.heti p{margin-block-start:12px;margin-block-end:24px;text-align:justify}.heti p:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti p:not(:lang(zh)){text-align:start}.heti pre{margin-block-start:12px;margin-block-end:12px;margin-inline-start:0;margin-inline-end:0;padding-block-start:12px;padding-block-end:12px;padding-inline-start:16px;padding-inline-end:16px;overflow:auto;font-family:"SFMono-Regular",consolas,"Liberation Mono",menlo,courier,monospace,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";white-space:pre;word-wrap:normal;border-radius:4px;background-color:rgba(0,0,0,.054)}@media(prefers-color-scheme: dark){.heti pre{background-color:rgba(255,255,255,.054)}}.heti pre code{margin:0;padding:0;border:0;border-radius:0;background-color:rgba(0,0,0,0);color:inherit}.heti:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti:not(:lang(zh)){letter-spacing:0}.heti a,.heti abbr,.heti code,.heti heti-spacing,.heti [lang=en-US]{letter-spacing:normal}.heti h1,.heti h2,.heti h3,.heti h4,.heti h5,.heti h6{position:relative;margin:0;margin-block-start:24px;margin-block-end:12px;font-weight:600}.heti h1{margin-block-end:24px;font-size:32px;line-height:48px}.heti h2{font-size:24px;line-height:36px}.heti h3{font-size:20px;line-height:36px}.heti h4{font-size:18px;line-height:24px}.heti h5{font-size:16px;line-height:24px}.heti h6{font-size:14px;line-height:24px}.heti h1,.heti h2,.heti h3{letter-spacing:.05em}.heti h1:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h1:not(:lang(zh)),.heti h2:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h2:not(:lang(zh)),.heti h3:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti h3:not(:lang(zh)){letter-spacing:0}.heti h1+h2,.heti h2+h3,.heti h3+h4,.heti h4+h5,.heti h5+h6{margin-block-start:12px}.heti ul,.heti ol,.heti dl{margin-block-start:12px;margin-block-end:24px}.heti ul,.heti ol{padding-inline-start:32px}.heti ul ul,.heti ul ol,.heti ol ul,.heti ol ol{margin-block-start:0;margin-block-end:0}.heti ul{list-style-type:disc}.heti ol{list-style-type:decimal}.heti ul ul,.heti ol ul{list-style-type:circle}.heti ul ul ul,.heti ul ol ul,.heti ol ul ul,.heti ol ol ul{list-style-type:square}.heti li{list-style-type:unset}.heti table{box-sizing:border-box;table-layout:fixed;margin-block-start:12px;margin-block-end:24px;margin-inline-start:auto;margin-inline-end:auto;border-collapse:collapse;border-width:1px;border-style:solid;border-color:#ccc;word-break:break-word}@media(prefers-color-scheme: dark){.heti table{border-color:#404040}}.heti th,.heti td{padding-block-start:6px;padding-block-end:6px;padding-inline-start:8px;padding-inline-end:8px;border-width:1px;border-style:solid;border-color:#ccc}@media(prefers-color-scheme: dark){.heti th,.heti td{border-color:#404040}}.heti caption{caption-side:bottom;margin-block-start:2px;margin-block-end:-4px;font-size:14px;line-height:24px}.heti a{text-decoration:none}.heti a:hover{padding-block-end:1px;border-block-end:1px solid currentColor;text-decoration:none}.heti abbr[title]{padding-block-end:1px;border-block-end:1px dotted;text-decoration:none;cursor:help}.heti b,.heti strong{font-weight:600}.heti code{margin-inline-start:.25em;margin-inline-end:.25em;font-family:"SFMono-Regular",consolas,"Liberation Mono",menlo,courier,monospace,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-size:.875em}.heti dfn{font-weight:600}.heti dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dfn:not(:lang(zh)){font-weight:400}.heti em{font-weight:600}.heti figcaption{display:inline-block;vertical-align:top;font-size:14px;text-align:start}.heti i{font-style:italic}.heti ins,.heti u{padding-block-end:1px;border-block-end:1px solid;text-decoration:none}.heti mark{padding-block-start:2px;padding-block-end:2px;padding-inline-start:1px;padding-inline-end:1px;margin-inline-start:1px;margin-inline-end:1px;background-color:rgba(255,247,0,.88);color:inherit}@media(prefers-color-scheme: dark){.heti mark{background-color:rgba(77,74,0,.88)}}.heti q{quotes:"「" "」" "『" "』"}.heti q:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti q:not(:lang(zh)){quotes:initial;quotes:auto}.heti rt{font-size:.875em;font-weight:400}.heti small{font-size:.875em}.heti strong{font-weight:600}.heti sub,.heti sup{position:relative;margin-inline-start:.25em;margin-inline-end:.25em;font-size:.75em;font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-style:normal;line-height:1;vertical-align:baseline}.heti sub{bottom:-0.25em}.heti sup{top:-0.5em}.heti sup:target,.heti sup a:target{background-color:#dbedff}@media(prefers-color-scheme: dark){.heti sup:target,.heti sup a:target{background-color:#3a6188}}.heti summary{padding-inline-start:1em;outline:0;cursor:pointer}.heti summary::-webkit-details-marker{width:.6em;margin-inline-end:.4em}.heti u[title]{cursor:help;border-block-end-width:3px;border-block-end-style:double;border-block-end-color:rgba(0,0,0,.54)}@media(prefers-color-scheme: dark){.heti u[title]{border-block-end-color:rgba(255,255,255,.54)}}.heti address,.heti cite,.heti dfn,.heti dt,.heti em{font-style:normal}.heti address:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti address:not(:lang(zh)),.heti cite:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti cite:not(:lang(zh)),.heti dfn:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dfn:not(:lang(zh)),.heti dt:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti dt:not(:lang(zh)),.heti em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti em:not(:lang(zh)){font-style:italic}.heti abbr[title],.heti del,.heti ins,.heti s,.heti u{margin-inline-start:1px;margin-inline-end:1px}.heti,.heti--sans{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--serif{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic h1,.heti--classic h2,.heti--classic h3,.heti--classic h4,.heti--classic h5,.heti--classic h6{font-family:"Times New Roman",times,"Heti Kai Black",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-weight:800}.heti--classic blockquote,.heti--classic cite,.heti--classic q{font-family:"Times New Roman",times,"Heti Kai",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--classic figcaption,.heti--classic caption,.heti--classic th{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--hei{font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--song{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--kai{font-family:"Times New Roman",times,"Heti Kai",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--columns-1,.heti--columns-2,.heti--columns-3,.heti--columns-4,.heti--columns-16em,.heti--columns-20em,.heti--columns-24em,.heti--columns-28em,.heti--columns-32em,.heti--columns-36em,.heti--columns-40em,.heti--columns-44em,.heti--columns-48em,.heti comma{max-width:none;column-gap:2em}.heti--columns-1 p,.heti--columns-2 p,.heti--columns-3 p,.heti--columns-4 p,.heti--columns-16em p,.heti--columns-20em p,.heti--columns-24em p,.heti--columns-28em p,.heti--columns-32em p,.heti--columns-36em p,.heti--columns-40em p,.heti--columns-44em p,.heti--columns-48em p,.heti comma p{margin-block-start:6px;margin-block-end:12px;text-indent:2em}.heti--columns-1{column-count:1}.heti--columns-2{column-count:2}.heti--columns-3{column-count:3}.heti--columns-4{column-count:4}.heti--columns-16em{column-width:16em}.heti--columns-20em{column-width:20em}.heti--columns-24em{column-width:24em}.heti--columns-28em{column-width:28em}.heti--columns-32em{column-width:32em}.heti--columns-36em{column-width:36em}.heti--columns-40em{column-width:40em}.heti--columns-44em{column-width:44em}.heti--columns-48em{column-width:48em}.heti--vertical{max-width:none;max-height:42em;writing-mode:vertical-rl;letter-spacing:.125em}.heti--vertical h1,.heti--vertical h2,.heti--vertical h3,.heti--vertical h4,.heti--vertical h5,.heti--vertical h6{text-align:start}.heti--vertical q{quotes:"「" "」" "『" "』"}.heti--ancient,.heti--poetry{font-family:"Times New Roman",times,"Heti Song",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.heti--ancient h1,.heti--ancient h2,.heti--ancient h3,.heti--ancient h4,.heti--ancient h5,.heti--ancient h6,.heti--poetry h1,.heti--poetry h2,.heti--poetry h3,.heti--poetry h4,.heti--poetry h5,.heti--poetry h6{font-family:"Times New Roman",times,"Heti Kai Black",serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-weight:800;text-align:center}.heti--ancient h1 .heti-meta,.heti--ancient h2 .heti-meta,.heti--ancient h3 .heti-meta,.heti--ancient h4 .heti-meta,.heti--ancient h5 .heti-meta,.heti--ancient h6 .heti-meta,.heti--poetry h1 .heti-meta,.heti--poetry h2 .heti-meta,.heti--poetry h3 .heti-meta,.heti--poetry h4 .heti-meta,.heti--poetry h5 .heti-meta,.heti--poetry h6 .heti-meta{font-weight:400}@media screen and (min-width: 640px){.heti--ancient h1 .heti-meta,.heti--ancient h2 .heti-meta,.heti--ancient h3 .heti-meta,.heti--ancient h4 .heti-meta,.heti--ancient h5 .heti-meta,.heti--ancient h6 .heti-meta,.heti--poetry h1 .heti-meta,.heti--poetry h2 .heti-meta,.heti--poetry h3 .heti-meta,.heti--poetry h4 .heti-meta,.heti--poetry h5 .heti-meta,.heti--poetry h6 .heti-meta{position:absolute;line-height:inherit;text-indent:0;display:inline;margin-block-start:4px;margin-inline-start:8px}}.heti--ancient .heti-meta,.heti--poetry .heti-meta{line-height:24px;text-align:center;text-indent:0}.heti--ancient p{text-indent:2em}.heti--poetry p{text-align:center;text-indent:0}.heti--annotation p{margin-block-start:0;margin-block-end:0;line-height:2.25;text-indent:2em}.heti--annotation em{-webkit-text-emphasis:filled circle;-webkit-text-emphasis-position:under;text-emphasis:filled circle;text-emphasis-position:under right;font-weight:400}.heti--annotation em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti--annotation em:not(:lang(zh)){-webkit-text-emphasis:none;text-emphasis:none}.heti--annotation .heti-meta{margin-block-start:12px;margin-block-end:24px}.heti .heti-meta{display:block;text-indent:0}.heti .heti-verse{text-align:center;text-indent:0}.heti .heti-large{font-size:18px;line-height:24px}.heti .heti-x-large{font-size:20px;line-height:30px;letter-spacing:.05em}.heti .heti-small{font-size:14px;line-height:24px}.heti .heti-x-small{font-size:12px;line-height:18px}.heti .heti-list-latin{list-style-type:upper-latin}.heti .heti-list-latin ol{list-style-type:lower-roman}.heti .heti-list-latin ol ol{list-style-type:lower-latin}.heti .heti-list-han{list-style-type:cjk-ideographic}.heti .heti-list-han ol{list-style-type:decimal}.heti .heti-list-han ol ol{list-style-type:decimal-leading-zero}.heti .heti-fn{margin-block-start:59px;border-block-start:1px solid;border-block-start-color:#ccc;font-size:14px;font-family:"Helvetica Neue",helvetica,arial,"Heti Hei",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";line-height:24px}@media(prefers-color-scheme: dark){.heti .heti-fn{border-block-start-color:#404040}}.heti .heti-fn ol{margin-block-start:12px;margin-block-end:0}.heti .heti-fn li:target{background-color:#dbedff}@media(prefers-color-scheme: dark){.heti .heti-fn li:target{background-color:#3a6188}}.heti .heti-hang{position:absolute;line-height:inherit;text-indent:0}.heti .heti-em{-webkit-text-emphasis:filled circle;-webkit-text-emphasis-position:under;text-emphasis:filled circle;text-emphasis-position:under right}.heti .heti-em:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)),.heti .heti-em:not(:lang(zh)){-webkit-text-emphasis:none;text-emphasis:none}.heti .heti-ruby--inline{display:inline-flex;flex-direction:column-reverse;height:1.5em;vertical-align:top}.heti .heti-ruby--inline rt{display:inline;margin-bottom:-0.25em;line-height:1;text-align:center}.heti heti-spacing{display:inline}.heti heti-spacing+sup,.heti heti-spacing+sub{margin-inline-start:0}.heti .heti-spacing-start{margin-inline-end:.25em}.heti .heti-spacing-end{margin-inline-start:.25em}.heti heti-adjacent{display:inline;text-spacing-trim:space-all;unicode-bidi:isolate}.heti .heti-adjacent-half{margin-inline-end:-0.5em}.heti .heti-adjacent-quarter{margin-inline-end:-0.25em}
+
+:root{
+ --paper:#fff;--sub:#f8f9f8;--ink:#192b2b;--text:#31403e;--muted:#65716f;
+ --teal:#076f63;--wash:#eff7f4;--step:#9bc5b9;--dim:#e6f1ed;--line:#e0e7e4;--rule:#cddbd6;
+ --code:#f1f4f3;--tablehead:#f2f6f5;--amber:#986222;--red:#a04134;--hot:#fff8ef;--rose:#fcf4f2;
+ --bar:62px;--side:clamp(255px,21.7vw,316px);--size:17px;
+ --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Heti Hei",sans-serif;
+ --song:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Heti Song",serif;
+ color-scheme:light;scroll-padding-top:calc(var(--bar) + 32px);-webkit-text-size-adjust:100%;
+}
+:root[data-theme=paper]{--paper:#faf4e6;--sub:#f5efdf;--ink:#302d21;--text:#483f30;--muted:#766e5c;--teal:#526649;--wash:#eff0dd;--step:#adba98;--dim:#e5e8d2;--line:#e6ddcb;--rule:#d5cbb5;--code:#f0e9d8;--tablehead:#f2eddd;--hot:#f8ead4;--rose:#f8e9dc}
+:root[data-theme=dark]{color-scheme:dark;--paper:#18201f;--sub:#151c1b;--ink:#eff4f2;--text:#d4dcda;--muted:#a0b2af;--teal:#79d0b8;--wash:#1f312e;--step:#466d63;--dim:#243e39;--line:#2f403c;--rule:#445750;--code:#293532;--tablehead:#23312e;--hot:#362e23;--rose:#362725;--amber:#f0bb72;--red:#f49682}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{border:none;background:transparent;padding:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:inherit;border-radius:7px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),button[aria-expanded=true]:not(#toggle,.expand){background:var(--dim);color:var(--teal)}
+button,a{transition:background-color .16s,color .16s}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+::selection{background:var(--step);color:var(--ink)}
+.icon{display:block;flex-shrink:0}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.top{position:fixed;inset:0 0 auto;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);height:var(--bar)}
+.toolbar,.left,.tools,.brand{display:flex;align-items:center}
+.toolbar{height:100%;justify-content:space-between;padding-inline:clamp(17px,2vw,40px);gap:14px}
+.left{gap:17px;min-width:0}.tools{gap:5px}
+.toolbar button{width:36px;height:36px}
+#toggle{margin-left:-8px}
+.brand{gap:9px;color:var(--ink);font:700 22px/1 Georgia,serif;letter-spacing:-.8px}
+.brand svg{color:var(--teal);stroke-width:2.1}
+.docname{font-size:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted)}
+.crumb{color:var(--rule);font-weight:500}
+.divider{width:1px;height:18px;background:var(--line);flex:none}
+.tools .divider{margin-inline:10px 7px}
+#percentage{color:var(--teal);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.aa{font:500 21px/1 Georgia,serif;letter-spacing:-1px}
+#theme svg,#focus svg+svg,.zen #focus svg:first-child{display:none}
+[data-theme=plain] #theme svg:first-child,[data-theme=paper] #theme svg:nth-child(2),[data-theme=dark] #theme svg:last-child,.zen #focus svg+svg{display:block}
+.progress{position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none}
+.progress div{height:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform 80ms linear}
+.popup{position:absolute;right:22px;top:calc(100% + 8px);border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px;box-shadow:0 10px 32px #102d2417;animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px;font-size:14px}
+.switch{display:flex;align-items:center;background:var(--sub);border:1px solid var(--line);padding:3px;border-radius:8px;width:146px}
+.switch>button,.switch output{height:32px;flex:1;text-align:center;line-height:32px}
+.switch button[aria-pressed=true]{background:var(--dim);color:var(--teal);font-weight:600}
+.switch [data-font=serif]{font:600 15px var(--song)}
+#themebox button{display:flex;justify-content:flex-start;font-size:14px;gap:10px;padding:10px 12px;width:146px}
+#themebox i{width:19px;height:19px;border:1px solid #9996;border-radius:50%;background:#fff}
+#themebox [data-theme=paper] i{background:#f4ebd3}#themebox [data-theme=dark] i{background:#18201f}
+#themebox svg{visibility:hidden;margin-left:auto;color:var(--teal)}
+#themebox [aria-pressed=true] svg{visibility:visible}
+#rail{position:fixed;inset:var(--bar) auto 0 0;width:var(--side);z-index:8;background:var(--sub);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0 clamp(14px,1.4vw,22px);transition:transform .2s ease,visibility .2s}
+.railhead,.railfoot{display:flex;align-items:center;justify-content:space-between}
+.railhead{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.06em;padding:25px 7px 15px 10px}
+.railhead button{width:28px;height:28px;color:var(--muted)}
+nav{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding:3px 0 22px;flex:1;font-size:14px}
+nav a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;line-height:1.6;border-radius:6px}
+.toplink{align-items:center;font-weight:500;gap:10px}
+nav a:hover,.railfoot a:hover,.railfoot button:hover,footer a:hover,.brand:hover{color:var(--teal)}
+nav a[aria-current],.parent:has(a[aria-current]){background:var(--dim);color:var(--teal);font-weight:600}
+.chapter{margin-top:10px}
+.parent{display:flex;align-items:flex-start;color:var(--ink);border-radius:6px}
+.parent a{flex:1;font-weight:550;padding-right:0}
+.digit{font:500 12px/1.5 ui-monospace,Menlo,monospace;color:var(--teal);min-width:16px}
+.expand{width:28px;height:28px;margin:6px 3px 0 0;flex:none;color:var(--muted)}
+.expand svg{transition:transform .18s}
+.expand[aria-expanded=false] svg{transform:rotate(-90deg)}
+.sub{border-left:1px solid var(--rule);margin:2px 0 6px 17px;padding:0 0 0 8px}
+.sub a{font-size:13px;color:var(--muted);line-height:1.64;padding:6px 8px 6px 10px}
+.sub a[aria-current]{color:var(--teal)}
+.railfoot{padding:19px 10px calc(21px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.railfoot a,.railfoot button,footer a{display:inline-flex;gap:7px;align-items:center}
+main{margin-left:var(--side);padding:calc(var(--bar) + 42px) clamp(36px,6.1vw,120px) 0}
+.fold #rail,.zen #rail{transform:translateX(-100%);visibility:hidden}
+.fold main,.zen main{margin-left:0}
+.heti{max-width:920px;margin:auto;font-family:var(--sans);font-size:var(--size);line-height:1.97;letter-spacing:.014em;hyphens:none;-webkit-font-smoothing:antialiased}
+[data-font=serif] .heti{font-family:var(--song);letter-spacing:.026em}
+.heti :is(h1,h2,h3){color:var(--ink);letter-spacing:0;outline:none}
+.heti h1{margin:0 0 28px;min-height:153px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;line-height:1.25;font-family:var(--song);isolation:isolate}
+.title-line{display:flex;align-items:baseline;gap:4px;line-height:1.06}
+.name{font:700 clamp(52px,4.4vw,70px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.053em}
+.alias{font:400 20px var(--sans);letter-spacing:.012em;color:var(--muted)}
+.subject{font-weight:900;letter-spacing:.032em;font-size:clamp(29px,2.58vw,39px)}
+.plate{position:absolute;inset:50% 0 auto auto;transform:translateY(-50%);width:31%;max-height:180px;color:var(--teal);z-index:-1}
+.heti strong{color:var(--ink);font-weight:600}
+.heti em{color:var(--text);font-weight:500;font-family:var(--song)}
+.heti p{margin:0 0 1.1em;text-align:start}
+.heti :is(p,ul,ol,h2,h3){max-width:46em}
+.heti :is(h2,h3){text-wrap:pretty}
+.heti h2{margin:0 0 22px;font:800 1.65em/1.5 var(--song);letter-spacing:.016em}
+.ordinal{color:var(--teal)}
+.heti h3{font-size:1.21em;line-height:1.65;margin:2em 0 .82em;font-weight:600}
+.heti hr{width:100%;background:var(--line);margin:3.1em 0 2.7em}
+.heti .IMPORTANT+hr{display:none}
+.heti .IMPORTANT+hr+h2{margin-top:1.58em}
+.heti ul,.heti ol{padding-left:1.38em;margin:1em 0 1.35em}
+.heti li{padding-left:.25em;margin-bottom:.88em;text-align:start}
+.heti li::marker{color:var(--teal);font-weight:600}
+.heti li li{font-size:.97em;margin-top:.65em}
+.heti li p{margin:0}
+.heti code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:0;font-size:.83em;color:var(--text);background:var(--code);padding:.1em .26em;border-radius:4px;margin:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:anywhere}
+.heti strong code,.heti code.value{color:inherit}
+.heti strong code.value{color:var(--teal);background:none;letter-spacing:-.02em;font-size:1em;font-family:var(--sans);padding:0;white-space:normal}
+.heti a,.heti a:hover{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--step);text-underline-offset:.24em;border:0;padding-bottom:0;overflow-wrap:anywhere}
+.heti a:hover{text-decoration-color:var(--teal)}
+.heti p.sources{color:var(--muted);font-size:.86em;max-width:none;line-height:2}
+.heti .notice{--accent:var(--teal);--tint:var(--wash);padding:1.24em 1.6em 1.38em;margin:1.65em 0;border-radius:0 8px 8px 0;background:var(--tint);border-left:3px solid var(--accent)}
+.heti .IMPORTANT{margin-top:0}
+.heti .WARNING{--accent:var(--amber);--tint:var(--hot)}
+.heti .CAUTION{--accent:var(--red);--tint:var(--rose)}
+.notice .noticehead{display:block;color:var(--accent);line-height:1.55;font-size:1.08em;margin:0 0 .58em}
+.noticehead .sig{display:inline-block;vertical-align:-.19em;padding-right:.48em}
+.notice .noticehead strong,.notice li::marker{color:var(--accent)}
+.heti .notice :is(p,ol){max-width:none;margin:0}
+.heti .notice li:last-child{margin-bottom:0}
+.heti .notice code{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tablewrap{max-width:100%;overflow-x:auto;margin:1em 0 1.65em;border:1px solid var(--line);border-radius:8px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.heti table{width:100%;margin:0;border:none;font:400 max(14px,calc(var(--size) - 1.5px))/1.8 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.005em;word-break:normal;overflow-wrap:anywhere}
+.heti th,.heti td{vertical-align:top;padding:1em 1.13em;border:0;border-bottom:1px solid var(--line)}
+.heti td+td,.heti th+th{border-left:1px solid var(--line)}
+.heti th{background:var(--tablehead);font-weight:600;color:var(--ink);vertical-align:middle;padding-block:.78em;line-height:1.6;font-size:.94em}
+.heti tbody tr:last-child td{border-bottom:0}
+.heti tbody tr:hover{background:color-mix(in srgb,var(--wash) 60%,transparent)}
+.hypotheses th:first-child{width:24%}.hypotheses th:nth-child(2){width:20%}
+.hypotheses td:nth-child(-n+2)>strong:first-child{color:var(--teal)}
+.numbers table{min-width:51em;font-size:max(13px,calc(var(--size) - 2.5px))}
+.numbers :is(th,td){padding:.86em .85em;vertical-align:middle}
+.numbers th:nth-child(1){width:32%}.numbers th:nth-child(2){width:10%}.numbers th:nth-child(3){width:17%}.numbers th:nth-child(4){width:12%}.numbers th:nth-child(5){width:16%}
+.numbers tbody tr:last-child{background:var(--wash)}
+.numbers td:not(:first-child) strong{color:var(--teal)}
+.heti .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.85em 0;text-align:left;gap:2em;padding:1.4em 0;border-block:1px solid var(--rule);font:400 .92em/1.8 var(--sans)}
+.step{position:relative}
+.step time{display:block;color:var(--teal);font:600 .96em/1.5 ui-monospace,Menlo,monospace}
+.step .phase{display:block;font-weight:600;font-size:1.12em;color:var(--ink);margin:.37em 0 .35em}
+.step .sep{position:absolute;clip-path:inset(50%)}
+.step svg{position:absolute;right:-1.45em;top:2px;color:var(--teal)}
+footer{display:flex;justify-content:center;max-width:920px;margin:64px auto 0;border-top:1px solid var(--line);padding:34px 0 70px;font-size:14px;color:var(--muted)}
+#backTop{position:fixed;bottom:25px;right:18px;border-radius:50%;background:var(--paper);border:1px solid var(--line);width:38px;height:38px;color:var(--teal);box-shadow:0 2px 10px #102d2414}
+@media(max-width:1150px){main{padding-inline:4.4vw}.heti h1{min-height:130px}.subject{font-size:clamp(25px,2.6vw,30px)}.heti td{padding:.86em}.heti th{padding:.72em .85em}}
+@media(max-width:980px){
+ :root{--side:min(330px,86vw);--bar:56px}
+ #rail{transform:translateX(-100%);visibility:hidden}
+ .drawer #rail{transform:none;visibility:visible}
+ #scrim{position:fixed;z-index:7;inset:var(--bar) 0 0;background:#13262148}
+ .drawer body{overflow:hidden}
+ main{margin-left:0;padding:calc(var(--bar) + 30px) 6vw 0}
+ .docname,.crumb{display:none}
+ .heti h1{margin-bottom:24px}
+ .heti h2{font-size:1.48em}
+ .subject{font-size:clamp(24px,3.45vw,31px)}
+ #backTop{bottom:12px;right:10px}
+}
+@media(max-width:740px){
+ .heti .notice{padding:1.06em 1.1em 1.18em}
+ .heti{line-height:1.89;font-size:calc(var(--size) - 1px)}
+ .heti h1{min-height:104px;gap:9px}
+ .name{font-size:43px}.alias{font-size:16px}
+ .heti h2{font-size:1.38em;margin:0 0 .8em}.heti h3{font-size:1.14em}
+ .heti hr{margin-block:2.4em}
+ .heti .timeline{display:block;padding:1.2em 0}.step{padding-left:1.15em;border-left:2px solid var(--step)}.step+.step{margin-top:2.25em}
+ .step svg{top:auto;bottom:-1.73em;left:1em;transform:rotate(90deg)}
+ .hypotheses{border:0;border-radius:0}
+ .hypotheses :is(table,tbody,tr,td){display:block;width:100%;border:0}
+ .hypotheses thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .hypotheses tr{padding:1em 0;border-top:1px solid var(--rule)}
+ .hypotheses tr:last-child{border-bottom:1px solid var(--rule)}
+ .hypotheses td{padding:0}
+ .hypotheses td+td{margin-top:.88em}
+ .hypotheses td::before{content:attr(data-heading);display:block;font-size:.87em;color:var(--muted);font-weight:550;margin-bottom:.2em}
+ .numbers th:first-child,.numbers td:first-child{width:10em;position:sticky;left:0;box-shadow:1px 0 var(--line)}
+ .numbers td:first-child{background:var(--paper)}.numbers tr:last-child td:first-child{background:var(--wash)}
+ .heti ul,.heti ol{padding-left:1.2em}.heti li{padding-left:.04em}
+}
+@media(max-width:600px){
+ :root{--bar:54px}
+ .left{gap:9px}.brand{font-size:20px}.brand svg{display:none}
+ .tools{gap:1px}.tools .divider{margin:0 5px}
+ .toolbar{padding:0 12px 0 17px}
+ .popup{right:12px}
+ .heti h1{gap:8px;margin:0 0 23px;min-height:0}
+ .title-line{display:block;line-height:1}
+ .name{font-size:clamp(38px,10.8vw,49px);display:block}
+ .alias{font-size:14px;margin-left:-.46em;display:block;margin-top:5px}
+ .plate{top:-7px;transform:none;width:clamp(121px,37vw,168px);right:-7px}
+ .subject{font-size:clamp(19px,5.7vw,28px);letter-spacing:.018em;margin-top:6px}
+ main{padding:calc(var(--bar) + 26px) 5.3vw 0}
+ .heti .notice{padding:.94em 1em 1.03em}
+ .notice .noticehead{font-size:1.035em}
+ .heti .IMPORTANT+hr+h2{margin-top:1.65em}
+ .heti h2{font-size:1.29em}
+ .heti .tablewrap{margin-top:0}
+ .heti code{margin-inline:.035em}
+ .heti .hypotheses table{font-size:calc(var(--size) - 1px)}
+ .heti .numbers table{font-size:max(13px,calc(var(--size) - 3px))}
+ #backTop{opacity:.84}
+}
+@media(max-width:355px){#focus{display:none}.tools .divider{margin:0 2px}.notice .noticehead{font-size:1em}.noticehead .sig{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:18mm 16mm}
+ :root{--bar:0px;--paper:white!important;--ink:#172521!important;--text:#202622!important;--muted:#555!important;--teal:#005748!important;--line:#cbd7d2!important;--wash:#eff7f4!important;--sub:#fff!important;--code:#f1f3f2!important;--tablehead:#edf2f0!important;--hot:#fff8ef!important;--rose:#fcf4f2!important;--red:#943231!important;--amber:#805414!important;--size:10.5pt!important;color-scheme:light}
+ #rail,.top,#scrim,footer,#backTop{display:none!important}
+ main{margin:0;padding:0}
+ .drawer body{overflow:visible}
+ .heti{font-size:10.5pt;line-height:1.78;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .heti h1{min-height:111px}.name{font-size:38px}.subject{font-size:25px}.heti h2{font-size:16pt}
+ h1,h2,h3,hr{break-after:avoid-page}
+ tr,.notice,figure{break-inside:avoid-page}
+ .heti .tablewrap{overflow:visible}
+ .heti table,.heti .numbers table{min-width:0;font-size:9pt}
+ .heti tr :is(td,th){padding:.56em .67em}
+ .heti .numbers th:nth-child(1){width:29%}
+ .heti .numbers th:nth-child(3){width:18%}
+ .heti .numbers th:nth-child(5){width:17%}
+ .heti :is(ul,ol,p){max-width:none}
+}
+.zen .heti,.zen footer{max-width:44em}
+.zen :is(.docname,.brand,.crumb,.left .divider){display:none}
+.zen .top:not(:hover,:focus-within){background:var(--paper);border-color:transparent}
+.zen .toolbar{opacity:.15;transition:opacity .2s}.zen .top:is(:hover,:focus-within) .toolbar{opacity:1}
+@media (hover:none){.zen .toolbar{opacity:.55}}
+.numbers .field{display:block;white-space:nowrap;font-size:.91em;letter-spacing:-.01em;color:var(--muted)}
+.numbers .field code{padding:0;background:none;margin:0;color:inherit;font-size:.84em}
+.numbers th:first-child{width:29%}
+.numbers th:nth-child(3){width:18%}
+.numbers th:nth-child(5){width:17%}
+.numbers th{padding-inline:.7em}
+@media (max-width:740px){
+ .numbers table{min-width:48em}
+ .numbers th:first-child,.numbers td:first-child{width:min(10em,36vw)}
+ .numbers th:nth-child(3){width:9.2em}
+ .numbers th:nth-child(5){width:8.2em}
+ .numbers th:nth-child(6){width:7.2em}
+ .numbers th:nth-child(4){width:6.3em}
+ .numbers th:nth-child(2){width:5.2em}
+}
+@media (min-width:430px) and (max-width:600px){.plate{top:-14px}}
+@media screen and (max-width:740px){
+ .heti .hypotheses{overflow:visible}
+ .heti .hypotheses td+td{border:0}
+ .heti .hypotheses td code:not(.value){padding-inline:0;margin:0}
+}
+@media screen and (max-width:355px){.heti h2{font-size:1.15em}.heti h2 .ordinal{letter-spacing:-.12em}}
+.heti h1:not(.cover){min-height:auto;display:block;font-size:1.7em;margin:2em 0 1em}
+.heti h1.cover .single-title{font-size:clamp(31px,3.2vw,46px);font-weight:800;line-height:1.35;max-width:68%;text-wrap:pretty;overflow-wrap:anywhere}
+.heti h1.cover.long .single-title{font-size:clamp(26px,2.4vw,35px)}
+.heti :is(h4,h5,h6){line-height:1.6;font-size:1.06em}
+nav a{overflow-wrap:anywhere}
+nav a>span:last-child{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.sub a{padding-left:calc(10px + var(--depth,0)*.7em);display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-block:0;margin-block:10px}
+.sub a[aria-current]{box-shadow:0 0 0 3px var(--dim)}
+.heti :is(img,video){max-width:100%;height:auto;vertical-align:middle;border-radius:5px}
+.heti p>img:only-child{display:block;margin:1.5em auto}
+.heti pre{background:var(--sub);border:1px solid var(--line);max-width:100%;border-radius:8px;line-height:1.62;margin:1em 0 1.6em;overflow:auto}
+.heti pre code{font-size:.87em;letter-spacing:0;white-space:pre;background:none;word-break:normal}
+.heti blockquote:not(.notice){margin:1.3em 0;border-left:3px solid var(--step);background:var(--sub);padding:.85em 1.1em}
+.heti blockquote>:last-child{margin-bottom:0}
+.heti .notice .noticehead.inline{display:inline}
+.heti .task{list-style:none}
+.heti .task input{margin-left:-1.35em;margin-right:.32em;accent-color:var(--teal)}
+.heti .simple table{table-layout:auto;min-width:min(100%,24em)}
+.heti .simple table:not(.hypotheses table){min-width:min(168em,calc(var(--columns,2)*7em))}
+.heti .simple th{width:auto;min-width:4.8em}
+.heti .simple td{min-width:4.8em}
+.heti figure.timeline{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+.heti figure.vertical{display:block}
+.vertical .step+.step{margin-top:2.3em}.vertical .step svg{top:auto;bottom:-1.73em;left:1em;transform:rotate(90deg)}
+.heti .picture-link{font-size:.9em;overflow-wrap:anywhere}
+#intro:focus{outline:none}
+@media(max-width:740px){
+ .heti .hypotheses td{text-align:left!important}
+ .heti h1.cover .single-title{font-size:clamp(24px,4.9vw,31px);max-width:65%}
+ .heti h1.cover.long .single-title{font-size:clamp(22px,4.7vw,30px)}
+ .heti h1.cover:has(.single-title){min-height:21vw}
+ .heti h1.cover .single-title+.plate{top:50%;transform:translateY(-50%);width:34%}
+ .heti .title-line:has(.alias){max-width:62%}
+ .heti .title-line .name{overflow-wrap:anywhere}
+}
+</style>
+<script>
+const hosted=false;const initial={};const notify=()=>{};
+const root=document.documentElement,pref='moye:dc55e23f5b4d8c335bc3f0c6:';
+function get(k,f){if(hosted)return initial[k]||f;try{return localStorage.getItem(pref+k)||f}catch{return f}}
+function save(k,v){if(hosted){notify('setting',{k,v});return}try{localStorage.setItem(pref+k,v)}catch{}}
+root.dataset.theme=get('theme','plain');root.dataset.font=get('font','sans');root.style.setProperty('--size',get('size',17)+'px');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+</script></head><body>
+<header class="top"><div class="toolbar">
+<div class="left">
+<button id="toggle" aria-label="切换目录" title="切换目录" aria-controls="rail" aria-expanded="true"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+<span class="divider"></span>
+<a href="#intro" class="brand" title="回到开头"><svg width="21" height="21" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg><span>墨页</span></a>
+<span class="crumb">/</span><span class="docname">大陆影视与 AI 漫剧“卖番外”渠道全景拆解及 ReelFork 破局复盘</span></div>
+<div class="tools"><span id="percentage" aria-label="阅读进度">0%</span><span class="divider"></span>
+<button id="type" aria-label="字体与字号" title="字体与字号" aria-controls="fontbox" aria-expanded="false"><span class="aa">Aa</span></button>
+<button id="theme" aria-label="阅读配色" title="阅读配色" aria-controls="themebox" aria-expanded="false"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg><svg width="19" height="19" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+<button id="focus" aria-label="专注阅读" title="专注阅读" aria-pressed="false"><svg width="18" height="18" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg width="18" height="18" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div></div>
+<div class="progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+<div class="popup" id="fontbox" hidden>
+<div class="row"><label>字号</label><div class="switch adjust"><button id="smaller" aria-label="减小字号" title="减小字号" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="px"></output><button id="larger" aria-label="增大字号" title="增大字号" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div></div>
+<div class="row"><label>字体</label><div class="switch"><button data-font="sans">黑体</button><button data-font="serif">宋体</button></div></div></div>
+<div class="popup" id="themebox" hidden>
+<button data-theme="plain"><i></i>白色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button data-theme="paper"><i></i>米色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button data-theme="dark"><i></i>深色<svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div></header>
+<div id="scrim" hidden></div><aside id="rail" aria-label="文档导航"><div class="railhead">文档目录<button id="hide" aria-label="收起目录" title="收起目录" ><svg width="17" height="17" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></button></div>
+<nav aria-label="文档目录"><a href="#intro" class="toplink" aria-current="location"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span>颠覆直觉的核心尽调发现</span></a><div class="chapter"><div class="parent"><a href="#part-1" title="一、 问题一：之前大陆影视/动漫/短剧的“番外需求”是怎么解决的？（五大既有方案及致命断层）"><span class="digit">01</span><span>问题一：之前大陆影视/动漫/短剧的“番外需求”是怎么解决的？（五大既有方案及致命断层）</span></a><button class="expand" aria-controls="sub0" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub0"><a href="#part-2" title="1. 国内公域付费专区（抖音小程序 / B站包月充电 / 持牌漫剧 App）：头部作者真正的原生老家，但被审核卡死脖子" style="--depth:0">国内公域付费专区（抖音小程序 / B站包月充电 / 持牌漫剧 App）：头部作者真正的原生老家，但被审核卡死脖子</a><a href="#part-3" title="2. Patreon 模式（解剖标杆 Dream_BL）：只能赚海外英语散客的钱，大陆漏斗几乎归零" style="--depth:0">Patreon 模式（解剖标杆 Dream_BL）：只能赚海外英语散客的钱，大陆漏斗几乎归零</a><a href="#part-4" title="3. 爱发电（afdian.com）：支付和网络最顺，但成了“百度网盘售票处”" style="--depth:0">爱发电（afdian.com）：支付和网络最顺，但成了“百度网盘售票处”</a><a href="#part-5" title="4. 引力圈 UniFans（unifans.io / yinliquan.app）：被墙 + 登录墙 + 买卡兑换三重劝退" style="--depth:0">引力圈 UniFans（unifans.io / yinliquan.app）：被墙 + 登录墙 + 买卡兑换三重劝退</a><a href="#part-6" title="5. 微店收款 + 网盘打包：1% 费率虽低，但陷入“多次解压 + 秒和谐 + 盗版公海”" style="--depth:0">微店收款 + 网盘打包：1% 费率虽低，但陷入“多次解压 + 秒和谐 + 盗版公海”</a></div></div><div class="chapter"><div class="parent"><a href="#part-7" title="二、 五大渠道实测硬指标全景横向对比表"><span class="digit">02</span><span>五大渠道实测硬指标全景横向对比表</span></a></div></div><div class="chapter"><div class="parent"><a href="#part-8" title="三、 问题二：在巨头与老牌工具夹击下，刚上线的 ReelFork 凭什么能抓到这波机会？"><span class="digit">03</span><span>问题二：在巨头与老牌工具夹击下，刚上线的 ReelFork 凭什么能抓到这波机会？</span></a><button class="expand" aria-controls="sub2" aria-expanded="true" aria-label="展开或收起小节"><svg width="15" height="15" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="sub" id="sub2"><a href="#part-9" title="1. 供给侧错位：抓住了 2026 下半年“AI 漫剧百集连载化”的新物种，老平台全是“图文/单帖思维”" style="--depth:0">供给侧错位：抓住了 2026 下半年“AI 漫剧百集连载化”的新物种，老平台全是“图文/单帖思维”</a><a href="#part-10" title="2. 渠道侧套利：卡住了“大陆免翻墙 + 国区 iOS 人民币内购 + 网页伪装算力包收微信支付宝”的唯一交集" style="--depth:0">渠道侧套利：卡住了“大陆免翻墙 + 国区 iOS 人民币内购 + 网页伪装算力包收微信支付宝”的唯一交集</a><a href="#part-11" title="3. 定价与货架武器化：“二级隐藏 18+ 抽屉” + “主线故意缺号逼买高价 DLC”" style="--depth:0">定价与货架武器化：“二级隐藏 18+ 抽屉” + “主线故意缺号逼买高价 DLC”</a><a href="#part-12" title="4. 运营侧催化：在国内小程序下架潮中，官方亲自下场当“小红书导购客服”" style="--depth:0">运营侧催化：在国内小程序下架潮中，官方亲自下场当“小红书导购客服”</a></div></div><div class="chapter"><div class="parent"><a href="#part-13" title="四、 12 月 25 日最新异动揭示的终局启示：从“高危真擦边”退守“合规去雾张力戏”"><span class="digit">04</span><span>12 月 25 日最新异动揭示的终局启示：从“高危真擦边”退守“合规去雾张力戏”</span></a></div></div></nav>
+<div class="railfoot"><a href="data:text/markdown;charset=utf-8;base64,IyDlpKfpmYblvbHop4bkuI4gQUkg5ryr5Ymn4oCc5Y2W55Wq5aSW4oCd5rig6YGT5YWo5pmv5ouG6Kej5Y+KIFJlZWxGb3JrIOegtOWxgOWkjeebmAoKPiBbIUlNUE9SVEFOVF0KPiAqKumioOimhuebtOinieeahOaguOW/g+Wwveiwg+WPkeeOsCoq77ya5a6e5rWL5pWw5o2u5b275bqV5o6o57+75LqG4oCcUGF0cmVvbiAvIOeIseWPkeeUtSAvIOW8leWKm+WciOaXqeW3suWujOe+juino+WGs+Wkp+mZhueVquWkluWPmOeOsOKAneeahOihjOS4mumUmeinieKAlOKAlAo+IDEuIOaCqOS4vuS+i+eahCBQYXRyZW9uIOagh+adhiAqKmBEcmVhbV9CTGAqKu+8iFlvdVR1YmUgMi41MiDkuIfnsonjgIExNTAuNyDkuIfmkq3mlL7vvIxQYXRyZW9uIOaYvuekuiA2OTUg5Lya5ZGY77yJ77yM57uP56ys5LiJ5pa56L+96Liq5bqT5qC45p+lKirnnJ/lrp7ku5jotLnkvJrlkZjku4UgYDI5IOS6umDvvIzmnIjmgLvmtYHmsLTku4UgYFwkNTTigJNcJDI0NyDnvo7ph5FgKirvvIzkuJTlpKfpmYYgMjcg5Liq5rWL6YCf6IqC54K555u06L+e5oiQ5Yqf546H5Li6ICoqYDAvMjdgKirjgIHml6Dlvq7kv6Ev5pSv5LuY5a6d77yM5a+55aSn6ZmG5aSn5LyX5Y+X5LyX5Yeg5LmOIDEwMCUg5pat6Lev44CCCj4gMi4gUGxvdERvb3LvvIjljp8gUmVlbEZvcmvvvInnmoQgKio3IOWkp+WktOmDqOS9nOiAheWcqOeIseWPkeeUteOAgeW8leWKm+WciOOAgVBhdHJlb24g55qE5Y6G5Y+y6Laz6L+55YWo6YOo5Li6IGAwYCoq77yB5aW55Lus55yf5q2j55qE5Y6f55Sf6ICB5a625pivKirmipbpn7PotoXngrkgKyBC56uZ5YyF5pyI5YWF55S177yIMTjigJMzMCDlhYMv5pyI77yM5aaC5bCP5amJ5ryrIDEsMjA0IOS6uuWFheeUteOAgeeBq+mUheWQjOWQjeWPtyA4MzAg5Lq65YWF55S177yJKyDnuqLmnpwv5p2l54K5IEFwcCoq44CCCj4gMy4gUmVlbEZvcmsg5LmL5omA5Lul6IO95ZyoIDIwMjYg5bm0IDEw4oCTMTEg5pyI6JmO5Y+j5aS66aOf44CB5Y2V5Ymn5pKs5Yqo5q+UIGBEcmVhbV9CTGAg6auY5LiK5Y2D5YCN55qE5rWB5rC077yM5piv5Zug5Li65a6D5Zyo5LqU5p2h5rig6YGT5LitKirllK/kuIDmiZPpgJrkuobigJzlpKfpmYblhY3nv7vlopnnm7Tov57vvIgxOS8yNyDoioLngrkgKyDlm73ljLogaU9TIOWcqOaetu+8iSsg5b6u5L+hL+aUr+S7mOWuneS7mOS6uuawkeW4gSArIOi/nue7reWJp+a1geWqkuS9k+iHquWKqOmAiembhu+8iOS4jeeUqOWOu+e9keebmOino+WOi++8iSsg5oq95bGJ5byP6auY5rqi5Lu35Y2V6ZuGIERMQ+KAneeahOWbm+WQiOS4gOmXreeOryoq44CCCgoq5pys5oql5ZGK5LiA5omL5Y+W6K+B5pWw5o2u5rqQKu+8mlvkupTmlrnmuKDpgZPlsL3osIMuaHRtbF0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL3JlZWxmb3JrL+a4oOmBk+Wwveiwgy/kupTmlrnmuKDpgZPlsL3osIMuaHRtbCkgwrcgW+S6lOaWuea4oOmBk+Wwveiwgy5tZF0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL3JlZWxmb3JrL+a4oOmBk+Wwveiwgy/kupTmlrnmuKDpgZPlsL3osIMubWQpIMK3IFvnu5/orqEudHh0XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL0RyZWFtX0JML+e7n+iuoS50eHQpIMK3IFvlpKfpmYboioLngrkuY3N2XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL+e9kee7nC/lpKfpmYboioLngrkuY3N2KSDCtyBb5LiD5Lq65pe26Ze057q/LmNzdl0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL3JlZWxmb3JrL+a4oOmBk+Wwveiwgy/kuIPkurrml7bpl7Tnur8uY3N2KQoKLS0tCgojIyDkuIDjgIEg6Zeu6aKY5LiA77ya5LmL5YmN5aSn6ZmG5b2x6KeGL+WKqOa8qy/nn63liafnmoTigJznlarlpJbpnIDmsYLigJ3mmK/mgI7kuYjop6PlhrPnmoTvvJ/vvIjkupTlpKfml6LmnInmlrnmoYjlj4roh7Tlkb3mlq3lsYLvvIkKCuWQkeWkp+mZhueUqOaIt+WUruWNluKAnOacquWIoOWHjy/ml6Dpm77nlarlpJbigJ3vvIzmnKzotKjkuIrlj5fliLbkuo7kuIDkuKoqKuKAnOS4jeWPr+iDveS4ieinkuKAnSoq77yaKirikaAg5aSn6ZmG5bCP55m9572R57uc5LiO5Lq65rCR5biB5pSv5LuY6Zu26Zeo5qebKirjgIEqKuKRoSDkurLlr4Yv5pOm6L655bC65bqm5LiN6KKr56eS5bCBKirjgIEqKuKRoiDov57nu63liafov73mm7TkvZPpqozkuI7pmLLnvZHnm5jnm5fniYgqKuOAguWcqCBSZWVsRm9yayDlh7rnjrDliY3vvIzluILpnaLkuIrnmoTkupTnp43kuLvmtYHop6Pms5Xlhajpg73oh7PlsJHnmLjkuobkuIDmnaHohb/vvJoKCmBgYG1lcm1haWQKZmxvd2NoYXJ0IFRECiAgICBEZW1hbmRbIuWkp+mZhuinguS8l+S5sOKAnOacquWIoOWHjyAvIOaXoOmbvueVquWkluKAneWOhuWPsumcgOaxgiJdIC0tPiBDMVsi5pa55qGIMTog5Zu95YaF5YWs5Z+f5LuY6LS55LiT5Yy6IMK3IELnq5nljIXmnIjlhYXnlLUgLyDmipbpn7PlsI/nqIvluo8gLyDmnaXngrlBcHAiXQogICAgRGVtYW5kIC0tPiBDMlsi5pa55qGIMjog5pys5Zyf6LWe5Yqp56uZIMK3IOeIseWPkeeUtSBBZmRpYW4iXQogICAgRGVtYW5kIC0tPiBDM1si5pa55qGIMzog5Y2K5Ye65rW35LqM5qyh5YWD56uZIMK3IOW8leWKm+WciCBVbmlGYW5zIl0KICAgIERlbWFuZCAtLT4gQzRbIuaWueahiDQ6IOasp+e+juiuoumYheermSDCtyBQYXRyZW9uIOWmgiBEcmVhbV9CTCAvIEdhZ2FPT0xhbGEiXQogICAgRGVtYW5kIC0tPiBDNVsi5pa55qGINTog5Zyw5LiL56eB5Z+f6Zu25ZSuIMK3IOW+ruW6ly/lj5HljaHnvZEgKyDnmb7luqYv5aS45YWL5Yqg5a+G572R55uYIl0KCiAgICBDMSAtLT4gRjFbIuatu+eptDog5YWs5Z+f5LiO5LuY6LS55ZCM5qCH5Lq65a6hIMK3IOS6suWYtOmDveaJk+mbvi/liarmjoksIDEyMembhuegtOermeS4jei/h+WuoSJdCiAgICBDMiAtLT4gRjJbIuatu+eptDog5Lil56aB5oCn5pqX56S6IMK3IOS4jeaVouaJmOeuoeaTpui+ueinhumikSwg5rKm5Li655m+5bqm572R55uY5Y+R5Y2h5YWl5Y+jIl0KICAgIEMzIC0tPiBGM1si5q2756m0OiDkuLvln58gMC8yNyDooqvlopkgKyDmnKrnmbvlvZXlhajplIHmkJzntKIgKyDlvq7kv6HmlK/ku5jlrp3pnIDnu5XpgZPkubDljaHliLgiXQogICAgQzQgLS0+IEY0WyLmrbvnqbQ6IOWkp+mZhiAwLzI3IOiiq+WimSArIOaXoOaUr+S7mOWuneW+ruS/oSDCtyBEcmVhbV9CTCDku4UgMjkg5LuY6LS55Lya5ZGYIl0KICAgIEM1IC0tPiBGNVsi5q2756m0OiDlpJrph43op6Pljovlip3pgIAgaU9TIOWwj+eZvSArIOWuueaYk+WSjOiwkCArIOa6kOaWh+S7tiAyNGgg5rKm5Li65YWo572R55uX54mIIl0KYGBgCgojIyMgMS4g5Zu95YaF5YWs5Z+f5LuY6LS55LiT5Yy677yI5oqW6Z+z5bCP56iL5bqPIC8gQuermeWMheaciOWFheeUtSAvIOaMgeeJjOa8q+WJpyBBcHDvvInvvJrlpLTpg6jkvZzogIXnnJ/mraPnmoTljp/nlJ/ogIHlrrbvvIzkvYbooqvlrqHmoLjljaHmrbvohJblrZAK6YCa6L+H6YCQ5LiA5o6S5p+lIFBsb3REb29yIOS4g+Wkp+WktOmDqOS9nOiAheeahOermeWkluefqemYte+8iOingeermeWkluWPluivgSBb6K6w5b2VLm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL+ermeWkli/orrDlvZUubWQpIOS4jiBb5LiD5Lq65pe26Ze057q/LmNzdl0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL3JlZWxmb3JrL+a4oOmBk+Wwveiwgy/kuIPkurrml7bpl7Tnur8uY3N2Ke+8ie+8jOaIkeS7rOaKk+WIsOS6huacgOWFs+mUrueahOS+m+e7meS+p+ecn+ebuOKAlOKAlCoq6L+Z5om5IEFJIOa8q+WJp+S9nOiAheWOn+acrOWwseS4jeaYr+a3t+WQjOS6uui1nuWKqeWciOeahO+8jOiAjOaYr+mdoOWbveWGheWFrOWfn+S7mOi0uei1t+WutueahCoq77yaCi0gKipC56uZ5YyF5pyI5YWF55S15LiT5bGe5bey5oiQ5q2j54mH5Li75rWB5pS25qy+5Y+wKirvvJpg5bCP5amJ5ryrYO+8iOOAiuacneacneWFpeaipuOAi++8ieWcqCBC56uZ5oul5pyJICoqMSwyMDQg5Lq65YWF55S1KirvvIjorr4gMTgg5YWDL+aciOS4jiAzMCDlhYMv5pyI5qGj77yM5pep5ZyoIDIwMjYg5bm0IDkg5pyI5Yid5bCx5bey5byA5ZCv5YiG5qGj5pS26LS577yJ77ybYOWwj+ahg+a8q+a8q2DvvIjjgIrmi7/mjY/nlq/lpKrlrZDjgIvvvInlnKggQuermeiuviAqKjMwIOWFgy/mnIjljIXmnIjlhYXnlLUqKu+8m2DngavplIUzZOWJp+WcumAgQuermeWQjOWQjemhteS6pueVmeaciSAqKjgzMCDkurrlhYXnlLUqKuiusOW9leOAggotICoq5YWs5Z+f5a6h5qC46YC85Ye64oCc55Wq5aSW5aSW5rqi4oCdKirvvJoyMDI14oCTMjAyNiDlubTlm73lhoXku5jotLnkuJPljLrmiafooYzkuI7lhazln5/lkIzmoIfnmoTlhajph4/kurrlrqHjgIJg5bCP5qGD5ryr5ryrYCDlnKggMTIg5pyIIDE04oCTMTUg5pelIELnq5nnrKwgMTIyIOmbhuivhOiuuuWMuuS6suWPo+WQkeeyieS4neino+mHiu+8mioq4oCcMTIx5Zyo56C056uZ77yIQuerme+8ieS4jei/h+Wuoe+8jOWFtuS7lumDveS4gOagt+KAnSoq77yI6KKr6L+r5oqK6KeC5LyX5b6A5bm/55S157O75oyB54mM5bqU55SoIGDmnaXngrlgIOaMh+i3r++8ie+8m+e6ouaenOS4juaKlumfs+abtOeUmu+8jOeyieS4neebtOiogCoq4oCc57qi5p6c6L+e5Liq5Lqy5Liq5Zi06YO95Ymq5rKh5LqG4oCdKirjgILlk6rmgJXkuI3mmK/nnJ/oibLmg4XvvIzlj6ropoHmmK/pq5jlvKDlipvlkLvmiI/jgIHmtbTmsaDjgIHmtJ7miL/mi4nmia/vvIzlnKjlm73lhoXlhazln5/ku5jotLnljLropoHkuYjooqvlvLrliLbliqDmqKHns4rpm77msJTvvIjigJzmnInpm77igJ3vvInvvIzopoHkuYjmlbTpm4bljaHlrqHmlq3mm7TjgIIKCiMjIyAyLiBQYXRyZW9uIOaooeW8j++8iOino+WJluagh+adhiBgRHJlYW1fQkxg77yJ77ya5Y+q6IO96LWa5rW35aSW6Iux6K+t5pWj5a6i55qE6ZKx77yM5aSn6ZmG5ryP5paX5Yeg5LmO5b2S6Zu2CuWvuSBgcGF0cmVvbi5jb20vY3cvRHJlYW1fQkxgIOWPiuWFtuWFs+iBlOefqemYteeahOWunua1i++8iOingSBbMjTluJblhajooaguY3N2XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL0RyZWFtX0JMLzI05biW5YWo6KGoLmNzdinjgIFb6K+E6K666YCQ5p2h5Yik6K+7LmNzdl0oZmlsZTovLy9Vc2Vycy9odWFuZ2RvbmcvRG93bmxvYWRzL3JlZWxmb3JrL+a4oOmBk+Wwveiwgy9EcmVhbV9CTC/or4TorrrpgJDmnaHliKTor7suY3N2KeOAgVvnu5/orqEudHh0XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL0RyZWFtX0JML+e7n+iuoS50eHQp77yJ5b275bqV5Yi656C05LqG4oCcUGF0cmVvbiDlvojlpb3ljZblpKfpmYbnlarlpJbigJ3nmoTlubvop4nvvJoKLSAqKua1gemHj+S4jeWwj++8jOS9huS7mOi0uei9rOWMluaDqOa3oSoq77yaYERyZWFtX0JMYCDlnKggWW91VHViZSDpopHpgZPvvIjms6jlhozlnLDoi7Hlm73vvInmnIkgKioyLjUyIOS4h+iuoumYheOAgTM4IOS4quinhumikeWFsSAxNTAuNyDkuIfmrKHmkq3mlL4qKu+8iOeDremXqOmmlumbhiAxNS4zIOS4h+aSreaUvu+8ieOAglBhdHJlb24g5Li76aG15bGV56S655qE4oCcNjk1IOWQjeS8muWRmOKAneS4ree7neWkp+WkmuaVsOaYr+WFjei0ueWFs+azqOiAhe+8iEZyZWUgVGllcu+8ieKAlOKAlEdyYXBodHJlb24g5ZCM5pel6L+96Liq5pWw5o2u5pi+56S65YW2ICoq55yf5a6e5LuY6LS55Lya5ZGY77yIUGFpZCBNZW1iZXJz77yJ5LuFIGAyOSDkurpg77yI5bOw5YC85LuFIDM2IOS6uu+8ie+8jOaciOWdh+aAu+aUtuWFpemihOS8sOS7hSBgXCQ1NOKAk1wkMjQ3IOe+jumHkWAqKu+8iOaMiSBEcmVhbWVycyDmoaMgwqM1IC8gXCQ3LjUwIOaciOi0ueiuoe+8jOavm+a1geawtOS7hee6piBcJDIxNy41MC/mnIjvvIzov5jopoHmiaMgMTAlIOW5s+WPsOi0ueWPiuaUr+S7mOmAmumBk+i0ue+8ieOAggotICoq5Y+X5LyX5pys6Lqr5bCx5piv5rW35aSW6Iux6K+t55uY77yM6ICM6Z2e5aSn6ZmG55uYKirvvJrlhbYgWW91VHViZSDng63pl6jpppbpm4bliZTpmaTkvZzogIXlkI7nmoQgMjkg5p2h6aG25bGC6K+E6K665Lit77yMKiroi7Hor63ljaAgYDc5LjMxJWDvvIgyMy8yOe+8ie+8jOS4reaWh+S4uiBgMCDmnaFgKirvvIjovoXku6Xopb/or63jgIHms7Dor63jgIHms5Xor63jgIHokaHor63nrYnvvInvvJvmnIDmlrDnrKwgMTIg6ZuG5Lit5paH6K+E6K665Lmf5LuF5Y2gIDIwJe+8iDQvMjDvvInvvIzkuJQgQuermeaXoOWumOaWuei/kOiQpeWPt+OAgeWFqOe9keaXoOS7u+S9leKAnOa3mOWuneS7o+iuouaMh+W8leKAneOAggotICoq5a+55aSn6ZmG5aSn5LyX5aWz6aKR6KeC5LyX55qE5LiJ6YGT6ZOB6ZeoKirvvJrikaAg5YWo5Zu9IDI3IOS4quWkp+mZhua1i+mAn+iKgueCueiuv+mXriBgd3d3LnBhdHJlb24uY29tYCAqKuaIkOWKn+eOh+S4uiBgMC8yN2AqKu+8m+KRoSDku4XmlK/mjIHlpJbluIHljaEvUGF5UGFsL+e+juWMuumSseWMhe+8jCoq5peg5pSv5LuY5a6d5LiO5b6u5L+hKirvvJvikaIgMjQg56+H5biW5a2Q77yIMTIg5p2h5bWMIFlvdVR1YmUg5q2j54mHICsgMTEg5p2h5LuY6LS56ZSB5biW77yJ5LuN5pivKirliqjmgIHmtYEv5ZCI6ZuG5YyF5pyI5b2i5oCBKirvvIzmnKrlkK/nlKjljZXpm4botKfmnrbvvIzkuJQgUGF0cmVvbiDljp/nlJ/op4bpopHlkIzmoLfmmI7ku6TnpoHmraLoo7jpnLLnlLvpnaLjgIIKCiMjIyAzLiDniLHlj5HnlLXvvIhgYWZkaWFuLmNvbWDvvInvvJrmlK/ku5jlkoznvZHnu5zmnIDpobrvvIzkvYbmiJDkuobigJznmb7luqbnvZHnm5jllK7npajlpITigJ0K5a6e5rWL54ix5Y+R55S177yI6KeB54ix5Y+R55S15LiT56ugIFvorrDlvZUubWRdKGZpbGU6Ly8vVXNlcnMvaHVhbmdkb25nL0Rvd25sb2Fkcy9yZWVsZm9yay/muKDpgZPlsL3osIMv54ix5Y+R55S1L+iusOW9lS5tZCnvvInor4HmmI7vvIzlroPnmoTln7rnoYDorr7mlr3lhbblrp7lvojmiY7lrp7vvIzkvYbooqvlooPlhoXlkIjop4Tnu5HmrbvkuobmiYvohJrvvJoKLSAqKuS8mOWKvyoq77ya5aSn6ZmG6IqC54K5ICoqYDI2LzI3YCDnm7Tov57miJDlip8qKu+8m+acqueZu+W9leeCueKAnOWPkeeUteKAneWwseiDveebtOaOpeeci+WIsCAqKuaUr+S7mOWune+8iOaOqOiNkO+8ieS4juW+ruS/oeaUr+S7mCoq77yI5peg6Ieq5Yqo57ut6LS577yM5pSv5oyB5oyJIDEvMy82LzEyIOS4quaciOaJi+WKqOmihOS7mO+8ie+8m+aKveS9o+aegeS9ju+8iCoqNSUg5bmz5Y+w6LS5ICsgMSUg5pSv5LuY6LS577yM5L2c6ICF5a6e5ou/IDk0JSoq77yJ44CCCi0gKirmrbvnqbQqKu+8muS9v+eUqOWNj+iuriBgwqcxLjQuNmAgKirov57igJzmgKfmmpfnpLrjgIHmgKfmjJHpgJfigJ3pg73kuKXmoLzpmZDliLYqKu+8iOermeWGheaQnOKAnOaXoOmbvuKAneebtOaOpeaXoOe7k+aenO+8ieOAguWvvOiHtOWunua1i+eahCA1IOS4qua8q+WJpy/liqjnlLvkuLvpobXlh7rnjrDkuobmnoHlhbblibLoo4LnmoTkuIDluZXigJTigJTmraPnu4/lhajlubTpvoTlm73mvKvvvIjlpoIgYOeOhOiaguWKqOeUu2DvvIzmnIjlj5HnlLUgMTI1IOS6uuasoe+8jO+/pTY2L+aciO+8ieWPr+S7peeUqOermeWGhSBgeGdwbGF5ZXJgIOS4k+i+keebruW9leaSreinhumike+8m+iAjCoq5Yeh5piv5Y2W4oCc5pyq5Yig5YeP5ryr5YmnL+efreWJp+KAneeahOS9nOiAhe+8jOWFqOmDveS4jeaVouaKiuinhumikeaUvuermeWGhSoq77yaCiAgLSBg5LyK5LyKYWDvvIjvv6UxOC/mnIjvvIzlkKvkuIvmnrYgNTQg6ZuG5LiOIDY5IOmbhuacquWIoOWHj+eJiO+8ieebtOaOpeWcqOeugOS7i+WGmeaYju+8mioq4oCc5pys5LiT5qCP5YWo5Li655m+5bqm572R55uY6ZO+5o6l77yM55So5LiN5LqG572R55uY55qE5a6d5a2Q5oWO5YWF4oCdKirvvJsKICAtIGDnlLvkuI3mipXmnLrmnpznspLlpJrlpJpg77yI5paw5Ymn5Y2V5ZOBIMKlMzguMDDvvIw0NSDpm4bml6Xmm7TvvInlhpnmmI7vvJoqKuKAnOaLjeS4i+WQjuiHquWKqOWPkemAgeeZvuW6puS4juWkuOWFi+e9keebmOi1hOa6kOKAnSoq77ybCiAgLSBg5Lik5L2N5pi+55y85YyF55qE5pel5bi4YO+8iMKlMjUv5pyI5pS+5pig5a6k5pyI5Y2h77yJ5YiZ6KaB5rGC6KeC5LyX5Zyo54ix5Y+R55S15LuY5a6M6ZKx5ZCO77yMKirmiYvliqjot7Plm57kvZzogIXoh6rlu7rnmoTnq5nlpJbmlL7mmKDlrqTliLfmlrDmiJblh63orqLljZXlj7fkurrlt6XooaXpooYqKu+8gQoKIyMjIDQuIOW8leWKm+WciCBVbmlGYW5z77yIYHVuaWZhbnMuaW9gIC8gYHlpbmxpcXVhbi5hcHBg77yJ77ya6KKr5aKZICsg55m75b2V5aKZICsg5Lmw5Y2h5YWR5o2i5LiJ6YeN5Yqd6YCACuWunua1i+W8leWKm+WciO+8iOingeW8leWKm+WciOS4k+eroCBb6K6w5b2VLm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL+W8leWKm+WciC/orrDlvZUubWQp77yJ6Kej6YeK5LqG5Li65LuA5LmI5a6D5Y+q6IO955WZ5L2P5qC45b+D5LqM5qyh5YWDL+WQjOS6uuaWh+iAgeeyie+8jOWQg+S4jeS4i+aKlumfs+azm+Wls+mikea1gemHj++8mgotICoq572R57uc5LiOIEFwcCDpl6jmp5sqKu+8muWbm+S4quS4u+Wfn+WQjS/okKXplIDln5/lnKjlpKfpmYYgMjcg6IqC54K55rWL6YCf5Lit5Z2H5Li6ICoqYDAvMjdgKirvvIjku4XlpIfnlKjlupTnlKjln58gYGFwcC55aW5saXF1YW4uYXBwYCDovr4gYDIwLzI3YO+8m+WumOaWuSAxMiDmnIggMTgg5pel5Yia5pu05pawIDYg5Liq6Ziy5aSx6IGU5aSH55So5Z+f5ZCN77yM5LiU5piO56Gu5ZGK55+lICoqQXBwIFN0b3JlIOS4jeaUr+aMgeWbveWMuuS4i+i9vSoq77yJ44CCCi0gKirlj43lop7plb/nmoTlvLrliLbnmbvlvZXlopkqKu+8muiuv+WuouWcqOWPkeeOsOmhteaQnOe0ouS7u+S9leWFs+mUruivje+8iGDmvKvliadg44CBYOeVquWklmDjgIFg5peg6Zu+YO+8ieaIlueCueWHu+S6uuawlOamnOS4iueahOa8q+WJp+S9nOiAheS4u+mhte+8iOWmgiBg5Y2X5p6d5Lul5Y2XX+eXheW8seeUt+S4u+a8q+WJp2DvvInvvIwqKuacqueci+S4gOecvOS7t+agvOWSjOebruW9leWwseWFqOmDqOiiq+W8uuWItui4ouWIsOazqOWGjOeZu+W9lemhtSoq44CCCi0gKirot6jlupfkubDljaHmlK/ku5jmkanmk6YqKu+8muWumOaWueS4reaWh+i0reW4geaMh+WNl+aYjuehruaMh+W8leW+ruS/oS/mlK/ku5jlrp3nlKjmiLflnKjljaHliLjkuK3lv4PpgInigJzlhbbku5blupfpk7rigJ3vvIwqKuWFiOWOu+esrOS4ieaWueW6l+mTui/lhYXlgLzlkZjvvIjlpoLpl7LpsbzvvInotK3kubDljaHlj7fvvIzlho3lm57nq5nlhZHmjaLmiJDlvJXlipvluIHorqLpmIUqKuOAguavj+WkmuS4gOasoei3qOW5s+WPsOaKmOiFvu+8jOaKlumfs+WGsuWKqOWei+Wls+inguS8l+Wwsea1geWkseS4gOWkp+WNiuOAggoKIyMjIDUuIOW+ruW6l+aUtuasviArIOe9keebmOaJk+WMhe+8mjElIOi0ueeOh+iZveS9ju+8jOS9humZt+WFpeKAnOWkmuasoeino+WOiyArIOenkuWSjOiwkCArIOebl+eJiOWFrOa1t+KAnQrlvq7lupfoh6ogMjAyNSDlubQgMTIg5pyIIDEg5pel6LW35a+55Li76JCl5Zyo57q/6Z+z6KeG6aKR562J6Jma5ouf5bqX6ZO65pS2ICoqMSUg5omL57ut6LS5KirvvIjluLjop4QgMC42Je+8ie+8jOW5tuaYjuaWh+emgeWUruiJsuaDheinhumikeWPiui/neinhOe9keebmOi1hOa6kOOAguiAjOWcqOermeWkluWFrOW8gOa1gemAmuagt+acrO+8iFvkuInliafkvKDmkq3moLfmnKwuY3N2XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL+S4ieWJp+S8oOaSreagt+acrC5jc3Yp77yJ5Lit77yM5omT5YyF44CK5aaE5oO55pil5rex44CL44CK5pyd5pyd5YWl5qKm44CL44CK5aSr5ZCb5rGC5L2g5Yir5ryU5LqG44CL55m+5bqm572R55uY5ZCI6ZuG55qE5Y+R5biD6ICF6Ieq5bex6YO95qCH5rOoKirigJzpnIDlpJrmrKHop6PljovjgIHlrrnmmJPlkozosJDigJ0qKuKAlOKAlOaXouWKnemAgOS4jeS8muWcqCBpUGhvbmUg5LiK5pS55ZCO57yA6Kej5Y6L55qE5bCP55m96KeC5LyX77yM5Y+I6K6p5Y6f5L2c6ICF5LiA5Y+R5Ye65rqQ5paH5Lu25bCx5b275bqV5aSx5Y6754mI5p2D5o6n5Yi244CCCgotLS0KCiMjIOS6jOOAgSDkupTlpKfmuKDpgZPlrp7mtYvnoazmjIfmoIflhajmma/mqKrlkJHlr7nmr5TooagKCnwg5qC45b+D57u05bqmIHwgUGF0cmVvbiAoYERyZWFtX0JMYCkgfCDniLHlj5HnlLUgKGBhZmRpYW4uY29tYCkgfCDlvJXlipvlnIggKGBVbmlGYW5zYCkgfCDlvq7lupcgLyDnp4Hln58gKyDnvZHnm5ggfCAqKlBsb3REb29yICjljp8gUmVlbEZvcmspKiogfAp8IDotLS0gfCA6LS0tIHwgOi0tLSB8IDotLS0gfCA6LS0tIHwgOi0tLSB8CnwgKirlpKfpmYYgMjcg6IqC54K555u06L+eIChgSFRUUCAyMDBgKSoqIHwgKipgMCAvIDI3YCoq77yI5YWo6LaF5pe2L+W8guW4uO+8iSB8ICoqYDI2IC8gMjdgKirvvIjmnoHnqLPvvIkgfCDmoLnln58gKipgMCAvIDI3YCoq77yM5aSH55So5Z+fICoqYDIwIC8gMjdgKiogfCDlvq7lupcgKipgMjYgLyAyN2AqKiB8ICoqYDE5IC8gMjdgKirvvIjnm7Tov57lj6/nlKjvvIkgfAp8ICoq5Zu95Yy6IGlPUyBBcHAg5Zyo5p62KiogfCDml6Dlm73ljLrmnKzlnJ/ljJbmlK/mjIEgfCDmnIkgfCAqKuWumOaWueaYjuekuuS4jeaUr+aMgeWbveWMuuS4i+i9vSoqIHwg5b6u5bqXL+e9keebmOaciSB8ICoq5Zu95Yy65Zyo5p6277yI5pu+5Yay5aix5LmQ55WF6ZSAICMxMe+8iSoqIHwKfCAqKuW+ruS/oSAvIOaUr+S7mOWuneaRqeaTpioqIHwgKirkuI3mlK/mjIEqKu+8iOS7heWkluW4geWNoS9QYXlQYWzvvIkgfCAqKuWOn+eUn+ebtOS7mCoq77yI5omL5Yqo6aKE5LuY5aSa5pyI77yJIHwgKirpnIDljrvnrKzkuInmlrnlupcv6Zey6bG85Lmw5Y2h5YWR5o2iKirvvIjoi7HmlofmnaHmrL7liJcgQWxpcGF577yJIHwg5Y6f55Sf5pSv5oyB77yI5oyJ5omT5byA546v5aKD5YiG5rWB77yJIHwgKirlm73ljLogSUFQIOS6uuawkeW4geebtOS7mCArIOe9kemhteS8quijheeul+WKm+WMheaLiei1t+W+ruS/oS/mlK/ku5jlrp0qKiB8CnwgKirkuqflk4Hop4LnnIvkuI7ov73liafkvZPpqowqKiB8IOWNmuWuouW4luWtkOa1gSAvIOWQiOmbhu+8iOato+eJh+W1jCBZb3VUdWJl77yJIHwg5pOm6L655Ymn5pmu6YGNKirnlKnnmb7luqYv5aS45YWL572R55uYKirmiJbot7Poh6rlu7rmlL7mmKDlrqQgfCDljZXluJbliqjmgIHmtYHvvIjmr4/luJbpmZAgMSDop4bpopHmiJYgTUVHQSDlpJbpk77vvInvvIzml6DpgInpm4bmoJEgfCAqKuS4i+i9vee9keebmOWMhSArIOWkmuasoeaUueWQjue8gOino+WOiyoqIHwgKirljp/nlJ/pgInpm4bnvZHmoLwgKyDoh6rliqjov57mkq0gKyAxMCDnp5Lor5XnnIvlvLnnqpfljbPliLvop6PplIEqKiB8CnwgKirorqHotLnkuI7mpqjmsYHngbXmtLvmgKcqKiB8IFwkNy41MC/mnIjljIXmnIjkuLrkuLvvvIjmnKrlvIAgU2hvcCDljZXlk4HvvIkgfCDmnIjljaHvvIjvv6UxOOKAkzY277yJ5oiW5pW05Ymn5Y2V5ZOB77yI77+lMTbigJMzOO+8iSB8IOaciOWNoSArIOawuOS5heWMhSArIOWNleW4luino+mUge+8iDI14oCTMzAg5biB77yJIHwg5Y2V6YOo5oiW5YWo572R5aSa5Ymn5omT5YyF5LiA5Y+j5Lu3IHwgKirmlbTliafmoIflh4bljIXvvIg4MOKAkzQwMCBS77yJKyDnqb/mj5IgMTXigJM1MyDkuKrni6znq4vpq5jku7cgRExD77yIMTDigJM0MCBS77yJKyDplJnkvY3lhYXlgLzplIHkvZnpop0qKiB8CnwgKirlubPlj7DkuI7mlK/ku5jmgLvmir3kvaMqKiB8IDEwJSArIOaUr+S7mOmAmumBk+i0uSB8ICoqNiUqKu+8iDUlIOW5s+WPsCArIDElIOaUr+S7mO+8iSB8IOinhumikSAqKjEwJSoq77yI5pep5pyf6ICB5Y+3IDUl77yJKyDmj5DnjrDpgJrpgZPotLkgfCDlvq7lupfomZrmi5/lupcgKioxJSoq77yI5bi46KeEIDAuNiXvvIkgfCDlhazlvIDop4TliJkgKiozMCUqKu+8iOWktOmDqOS4pOWJp+aOpeWPo+WunuaUtiAqKjIwJSoq77yJIHwKfCAqKumYsuebl+eJiOacuuWItioqIHwg5p2D6ZmQ6ZSBICsg5LqL5ZCOIERNQ0Eg5oqV6K+JIHwg56uZ5YaF5pKt5pS+5Zmo56aB5Y+z6ZSu77yI5Y+R572R55uY5YiZKirpm7bpmLLnm5cqKu+8iSB8IOWbvuaWh+mYsueIrCArIOmZkCA1IOWPsOiuvuWkhyB8ICoq6Zu26Ziy55uXKirvvIjlj5Hlh7rljp/mlofku7bljbPlhajnvZHmianmlaPvvIkgfCAqKue6r+WcqOe6v+a1geWqkuS9k+S4jee7mea6kOaWh+S7tiArIOeUu+mdouawtOWNsCoq77yI5L+d5L2P6aaW5ZGo6buE6YeR5Y+Y546w5pyf77yJIHwKfCAqKjE4KyDlsLrluqblkIjop4TovrnnlYwqKiB8IOaIkOS6uuWIhue6p+WFgeiuuCBBSSDliqjnlLvvvIwqKuWOn+eUn+inhumikeemgeijuOmcsioqIHwgKirmnoHkuKXvvIjov57mgKfmmpfnpLrjgIHmgKfmjJHpgJflnYflj5fpmZDvvIkqKiB8IOWFgeiuuCBSMTjvvIjpnIDmoIfliIbnuqfmoLjpvoTvvIzlhazlvIDpooTop4jnpoHmiZPnoIHmgKfnlLvpnaLvvIkgfCDkuKXnpoHoibLmg4Xop4bpopHlj4rnvZHnm5jotYTmupAgfCAqKuS6jOe6p+iuvue9rumakOiXjyAxOCsg5byA5YWz77yb5YWB6K645oCn5Li76aKY5LiO5oCn5pqX56S677yM56aB6Zyy6aqo6Imy5oOFKiogfAp8ICoq5Y2V6LSm5Y+35a6e5rWL5Y+Y546w5qCH5p2GKiogfCBgRHJlYW1fQkxg77yaKioyOSDku5jotLnkvJrlkZjvvIzmnIjlhaUgXCQ1NOKAk1wkMjQ3KiogfCBg546E6JqC5Yqo55S7YCAxMjUg5Lq65qyhL+aciO+8m2Dpu5HnjKtgIDE1NSDkurrmrKEv5pyIIHwg6K6/5a6i6ZSB55m75b2V5pyq5bGV56S66K6i6ZiF5pWwIHwg55uX54mI5ZCI6ZuG5rOb5rul77yM5q2j54mI5Y2V5Lu36Zq+57u05oyBIHwgYOeBq+mUheOAiui0tOi0tOOAi2DvvJoqKjM2MSDkuIfmnInmlYjmkq3mlL7vvIzmiZPotY/ljbPotoUgXCQzLDA4Mu+8jOWNleWJp+aAu+WFheWAvOS8sOeulyBcJDQ1IOS4h+KAk1wkODUg5LiHKiogfAoKLS0tCgojIyDkuInjgIEg6Zeu6aKY5LqM77ya5Zyo5beo5aS05LiO6ICB54mM5bel5YW35aS55Ye75LiL77yM5Yia5LiK57q/55qEIFJlZWxGb3JrIOWHreS7gOS5iOiDveaKk+WIsOi/meazouacuuS8mu+8nwoK5oqK5LiK6Z2i5LqU5YiX5pS+5Zyo5LiA6LW355yL77yMUmVlbEZvcmsg6IO95ZyoIDIwMjYg5bm0IDEw4oCTMTEg5pyI56qB54S254iG5Y+R77yI5oq95L2j6auY6L6+IDIwJeKAkzMwJe+8jOaYr+eIseWPkeeUtSA2JSDnmoQgM+KAkzUg5YCN77yM5L2c6ICF5Y205L6d54S26JyC5oul6ICM6Iez77yJ77yM6Z2g55qE57ud5LiN5piv6L+Q5rCU77yM6ICM5pivKirnsr7lh4bljaHkuK3kuoblm5vkuKrigJzku6PpmYXplJnkvY3kuI7lpZfliKnoo4LnvJ3igJ0qKu+8mgoKIyMjIDEuIOS+m+e7meS+p+mUmeS9je+8muaKk+S9j+S6hiAyMDI2IOS4i+WNiuW5tOKAnEFJIOa8q+WJp+eZvumbhui/nui9veWMluKAneeahOaWsOeJqeenje+8jOiAgeW5s+WPsOWFqOaYr+KAnOWbvuaWhy/ljZXluJbmgJ3nu7TigJ0K5Lyg57uf55Wq5aSW5bmz5Y+w77yI54ix5Y+R55S144CB5byV5Yqb5ZyI44CBUGF0cmVvbu+8ieaYr+S4uioq5pyI5pu05Yeg56+H55qE55S75biI44CB5ZCM5Lq65paH5YaZ5omL44CB54us56uL55+t54mH5L2c6ICFKirorr7orqHnmoTvvIjljIXmnIjnnIvliqjmgIHmtYHvvInjgILkvYYgMjAyNiDkuIvljYrlubTniIblj5HnmoTmipbpn7MvQuermeWls+mikSBBSSDmvKvliafmmK8gKio3MOKAkzE2MCDpm4bnmoTlvLrov57ovb3lt6XkuJrlk4EqKuKAlOKAlOinguS8l+S4jeaYr+S4uuS6huKAnOi1nuWKqeafkOS4quS9nOiAheS4gOS4quaciOKAne+8jOiAjOaYryoq5Zyo5oqW6Z+z55yL5Yiw56ysIDQyIOmbhuWNoeS9j+S6huOAgeaApeedgOeci+esrCA0MyDpm4bigJzmtbTmsaDml6Dpm77niYjigJ3miJblkI7pnaIgNSDpm4botoXngrkqKu+8gQpSZWVsRm9yayDmiooqKuKAnOWJjSAzIOmbhuWFjei0uei/nuaSrSDihpIg6ZSB5a6a6ZuG5YWN6LS56K+V55yL5YmNIDEwIOenkiDihpIg5Y6f5Zyw5by556qX5Y2V6ZuGL0RMQyDop6PplIEg4oaSIOiHquWKqOaSreS4i+S4gOmbhuKAnSoq5YGa5Zyo5ZCM5LiA5byg5Ymn6ZuG6aG15LiK77yM5b275bqV5raI54Gt5LqG4oCc5LuY5a6M6ZKx6L+Y6KaB5aSN5Yi2572R55uY5o+Q5Y+W56CB44CB5Y6755m+5bqm572R55uY5Lmw5Lya5ZGY6Kej5Y6L4oCd55qE5pat5bGC44CC5a+55Yay5Yqo5raI6LS555qE5oqW6Z+z5aWz6KeC5LyX6ICM6KiA77yMKirlsJHkuInmraXot7PovawgPSDku5jotLnovazljJbnjofnv7sgNeKAkzEwIOWAjSoq77yM6Laz5Lul6K6p5L2c6ICF5b+D55SY5oOF5oS/5aSa5LqkIDIwJSDlubPlj7DnqI7jgIIKCiMjIyAyLiDmuKDpgZPkvqflpZfliKnvvJrljaHkvY/kuobigJzlpKfpmYblhY3nv7vlopkgKyDlm73ljLogaU9TIOS6uuawkeW4geWGhei0rSArIOe9kemhteS8quijheeul+WKm+WMheaUtuW+ruS/oeaUr+S7mOWuneKAneeahOWUr+S4gOS6pOmbhgrov5nmmK8gUmVlbEZvcmsg5a+55q+UIFBhdHJlb24g5ZKM5byV5Yqb5ZyI5pyA6Ie05ZG955qE5p2A5omL6ZSP77yaCi0gYERyZWFtX0JMYCDlnKggUGF0cmVvbiDnqbrmnIkgMTUwIOS4hyBZb3VUdWJlIOaSreaUvuWNtOWPquaciSAyOSDkuKrku5jotLnkvJrlkZjvvIzor4HmmI7mtbflpJborqLpmIXlopkgKyDlpJbluIHkv6HnlKjljaHpl6jmp5vnm7TmjqXnrZvmjonkuoYgOTklIOeahOWNjuivreazm+WoseS5kOWPl+S8l++8m+W8leWKm+WciOS4u+Wfn+iiq+WimSArIOacqueZu+W9lemUgeaQnOe0oiArIOmXsumxvOS5sOWNoeWFkeaNouWQjOagt+aKiui3r+i1sOeqhOS6huOAggotIFJlZWxGb3JrIOWcqCAxMOKAkzExIOaciOWQjOaXtuaLpeaciSAqKuWkp+mZhuiKgueCueebtOi/nu+8iDE5LzI377yJKirjgIEqKuiLueaenOS4reWbveWkp+mZhuWMuiBBcHAgU3RvcmUg5q2j6KeE5LiK5p6277yI5pu+5Yay5LiK5Zu95Yy65aix5LmQ5YWN6LS55qac56ysIDnjgIHnlYXplIDmppznrKwgMTHvvIHvvIkqKuOAgeS7peWPiioq572R6aG156uv5YCfIEFJIFN0dWRpbyDnrpflipvljIXlkI3kuYnmiZPpgJrnmoTlvq7kv6Ev5pSv5LuY5a6d5YWl5Y+jKirvvIznlJroh7PpgJrov4flooPlhoXlsI/lvq7kuLvkvZPvvIjljJfkuqzmsYflpJrmmJ/vvInluK7lm73lhoXkuKrkurrkvZzogIXnm7Tnu5PkurrmsJHluIHjgILlroPmiorigJzot6jlooMgMTgrIOermeeCueKAneWBmuaIkOS6huKAnOi3n+WbveWGheWwj+eoi+W6j+S4gOagt+mhuua7keeahOaUr+S7mOS9k+mqjOKAneOAggoKIyMjIDMuIOWumuS7t+S4jui0p+aetuatpuWZqOWMlu+8muKAnOS6jOe6p+makOiXjyAxOCsg5oq95bGJ4oCdICsg4oCc5Li757q/5pWF5oSP57y65Y+36YC85Lmw6auY5Lu3IERMQ+KAnQrlr7nmr5QgQuermeWMheaciOWFheeUte+8iDMwIOWFgy/mnIjnnIvlhajpm4bvvInmiJbniLHlj5HnlLXvvIjCpTE44oCTwqUzOCDkubDlhajlpZfnvZHnm5jvvInvvIxSZWVsRm9yayDnu5nkvZzogIXmj5DkvpvkuobkuIDlpZcqKuWuouWNleS7t+aUvuWkpyAzIOWAjeeahOeyvue7huWMluamqOaxgeW3peWFtyoq77yaCi0g5YWI55SoIDEzKyDlkIjop4TlpJblo7PlnKjpppbpobXlsZXnpLrvvIzop4Tpgb/lpbPpopHnlKjmiLfnmoTnvp7ogLvmhJ/kuI7lubPlj7Dlt6Hmn6XvvJsKLSDnlKjmiLfoirEgNDAwIFLvvIhcJDTvvInkubDlrozmoIflh4bljIXvvIzlj5HnjrDkuLvnur/lhbPplK7pm4blj7fvvIjlpoLnrKwgMTPjgIEyMuOAgTI544CBNDPjgIE1NSDpm4bvvInnqbrnvLrvvIzmjInogIHnsonmjIfot6/miZPlvIDkuoznuqforr7nva7ph4znmoQgYDE4KyDlhoXlrrlgIOWQju+8jDE1IOS4quWNleS7t+mrmOi+viAyMOKAkzQwIFIg55qE4oCc5rW35aSW54mIL+WIneWknC/noaznm5jokL3ngbDniYjigJ1ETEMg5omN5rWu546w5Ye65p2l77yM5YaN5Y+g5YqgIFwkNSAvIFwkMTgg6ZSZ5L2N5YWF5YC85YyF6ZSB5L2P5rKJ5rKh5L2Z6aKd77yM5oqK5Y2V55So5oi3IEFSUFUg56Gs55Sf55Sf5LuO5Y2B5Yeg5YWD5Lq65rCR5biB5ouJ5Y2H5YiwIFwkMTDigJNcJDE4IOe+jumHke+8iMKlNzLigJPCpTEyOO+8ieOAggoKIyMjIDQuIOi/kOiQpeS+p+WCrOWMlu+8muWcqOWbveWGheWwj+eoi+W6j+S4i+aetua9ruS4re+8jOWumOaWueS6suiHquS4i+WcuuW9k+KAnOWwj+e6ouS5puWvvOi0reWuouacjeKAnQrkuI3lkIzkuo7niLHlj5HnlLXlkozlvJXlipvlnIjigJzlnZDnrYnkvZzogIXoh6rlt7HluKbnp4Hln5/igJ3nmoTnuq/lt6Xlhbflp7/mgIHvvIxSZWVsRm9yayDlnKggOSDmnIjlupXigJMxMCDmnIjliJ3vvIjmgbDpgKLlm73lhoXlvq7nn63liaflsI/nqIvluo/lvLrnm5HnrqHkuI5C56uZ5Lil5a6h5Y2h6ZuG77yJ5Li75Yqo5oub5Yuf5omL5o+h5a2Y6YeP54Ot5Ymn55qE5L2c6ICF6Z2e54us5a625bmz56e777yM5bm25Yqo55So5a6Y5pa55bCP57qi5Lmm55+p6Zi177yIYFBsb3REb29yYCAvIGBQbG90RG9vcuaIj+mHjOingWDvvInpq5jpopHlj5Hliafpm4bliIfniYfjgIHnva7pobbigJzlpoLkvZXorr7nva4gMTgrIOaJvuWJp+OAgeWmguS9leWNlembhuino+mUgeKAneaVmeeoi++8iOingSBb5LiJ5L2N5L2c6ICF6LW355uY5aSN55uYLm1kXShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsvUmVlbEZvcmvnoJTnqbYv5LiJ5L2N5L2c6ICF6LW355uYL+S4ieS9jeS9nOiAhei1t+ebmOWkjeebmC5tZCnvvInvvIzmm7/kuKrkurrkvZzogIXooaXpvZDkuobot6jlubPlj7DlvJXmtYHmnIDlrrnmmJPmlq3mjonnmoTigJzmnIDlkI7kuIDlhazph4zlrqLmnI3igJ3jgIIKCi0tLQoKIyMg5Zub44CBIDEyIOaciCAyNSDml6XmnIDmlrDlvILliqjmj63npLrnmoTnu4jlsYDlkK/npLrvvJrku47igJzpq5jljbHnnJ/mk6bovrnigJ3pgIDlrojigJzlkIjop4Tljrvpm77lvKDlipvmiI/igJ0KCj4gWyFUSVBdCj4gKirku4rml6XvvIgxMiDmnIggMjUg5pel77yJ5oqT5Yiw55qE5LiA5Liq5p6B5YW35ZWG5Lia5ZCv5Y+R55qE5paw5L+h5Y+3KirvvJrlr7nmr5QgMTIg5pyIIDIzIOaXpeS4jiAxMiDmnIggMjUg5pel5Lik5qyh5Y+W6K+B77yI6KeBIFvkupHlgKbooYxfYzMyYTU3ZjYudHh0XShmaWxlOi8vL1VzZXJzL2h1YW5nZG9uZy9Eb3dubG9hZHMvcmVlbGZvcmsv5rig6YGT5bC96LCDL1Bsb3REb29yL+S6keWApuihjF9jMzJhNTdmNi50eHQp77yJ77yM44CK5aaE5oO55pil5rex44CL5Zyo55+t55+tIDQ4IOWwj+aXtuWGheWPkeeUn+S6huS4gOasoeiAkOS6uuWvu+WRs+eahOi0p+aetumHjeaehOKAlOKAlAo+IC0gKioxMiDmnIggMjMg5pelKirvvJrliJrnu4/ljobliKDnlarlpJbpo47ms6LvvIzliaflkI3mlLnkuLrjgIrlpoTmg7nmmKXmt7HvvIjkuI3mmK/nlarlpJbvvInjgIvvvIzku4UgKioyNCDpm4YqKu+8iDE5IOS4qiBETEPvvInvvJsKPiAtICoqMTIg5pyIIDI1IOaXpSoq77ya5L2c6ICF5bCG5Ymn5ZCN6YeN5paw5pS55Li65p6B5YW36K+x5oOR5Yqb55qEICoq44CK5aaE5oO55pil5rex5pyq5Yig5YeP54mI77yI6LSt5Lmw5YmN77yM5YWI55yL566A5LuL77yJ44CLKirvvIzkuIDlj6PmsJTooaXpvZDliY3luo/mraPniYfmianlhYXoh7MgKio2MSDpm4bvvIjlhbbkuK0gNTMg6ZuG5YWo6K6+5Li654us56uLIERMQ++8geWMheWQqyBg56ysMzjpm4bCt+WmhOaDueaYpea3sTEz5peg6Zu+YOOAgWDnrKw0M+mbhsK35aaE5oO55pil5rexMTjml6Dpm75g77yJKirvvIzlkIzml7blnKjnroDku4vnva7pobblhY3otKPvvJoqKuKAnOazqOaEj++8mjgwcmLlj6rljIXmi6zliafpm4bkuK3nmoTkupTpm4bigKbigKbov5nmmK/liafmg4XvvIzkuI3mmK/ogonvvIzkuI3mmK/nlarlpJbjgILmnIDlpKflsLrluqblsLHmmK/kurLlmLTjgILigJ0qKgoK6L+Z5LiA5pyA5paw5Yqo5L2c5oqK5pW05Liq6LWb6YGT55qEKirnu4jlsYDmvJTljJbop4TlvosqKuW9u+W6leaRiuW8gOS6hu+8mgoKMS4gKirkuLrku4DkuYggUmVlbEZvcmsg5pyA5Yid55qE4oCc6YeN5bqmIDE4KyDnnJ/ogonnlarlpJbigJ3lpZfliKnlj6rog73niL0gODAg5aSp77yfKioKICAg5Zug5Li64oCc5aSn6ZmG5YWN57+75aKZICsg5Zu95Yy6IEFwcCBTdG9yZSArIOW+ruS/oeaUr+S7mOWuneebtOaUtiArIOWig+WGhee7k+axh+KAneS4gOaXpuWPoOWKoCoq6Zyy6aqo6Imy5oOF5pOm6L65KirvvIzlv4XnhLbop6blj5HmlK/ku5jpgJrpgZPvvIhBaXJ3YWxsZXgvQXBwbGXvvInkuI7looPlhoXnm5HnrqHlj43lmazjgILogIHniYzlubPlj7DvvIjniLHlj5HnlLXnpoHmgKfmmpfnpLrjgIHlvJXlipvlnIjpgIDlrojlooPlpJbotK3ljaHvvInkuI3mmK/kuI3mg7PotZrov5nnrJTpkrHvvIzogIzmmK/ml6nlsLHooqvmlZnorq3ov4fkuobjgIIKMi4gKirnjrDlnKjmraPlnKjmta7njrDnmoTigJzmrKHnuqflkIjop4TlsLrluqblt67igJ3mmK/ku4DkuYjvvJ8qKgogICDnlLHkuo7lm73lhoXnuqLmnpzjgIHmipbpn7PjgIFC56uZ5b2T5YmN5a+55b6u55+t5YmnL+a8q+WJp+eahOWuoeaguOW3sue7j+S4peiLm+WIsCoq4oCc6L+e5r+A54OI5ZC75oiP44CB6ICz5oi/5by65ZC744CB5rW05rGg5pqn5pin6YO96KaB5omT6Zu+5oiW5Y2h5a6h5LiN6L+H77yI5aaC5bCP5qGD5ryr5ryrIELnq5kgMTIxIOmbhuS4jei/h+WuoeOAgeWmhOaDuSAxMy8xOCDpm4bliqDpm77vvInigJ0qKu+8jOiAjOi/meexuyAqKlBHLTEzIC8gUiDnuqfovrnnvJjnmoTigJzml6Dpm77kurLlkLvkuI7lvLrmg4XmhJ/lvKDlipvmiI/igJ3lnKjmtbflpJYgQXBwbGUgLyBTdHJpcGUgLyBBaXJ3YWxsZXggLyBQYXRyZW9uIOinhOWImeS4i+WFtuWunuaYryAxMDAlIOWQiOinhOeahCoq77yBCjMuICoq5a+55oKo55qE5ZWG5Lia5Yik5pat5pS25Y+jKirvvJoKICAgLSAqKumdouWvueWkp+mZhuW4guWcuu+8iOWHuuWPo+i9rOWGhemUgO+8iSoq77ya5ZOq5oCV6YCA5a6I5Yiw4oCc5pyA5aSn5bC65bqm5bCx5piv5Lqy5Zi055qE5peg6Zu+54mI4oCd77yM5Y+q6KaB5pS25aSn6ZmG5Lq65rCR5biB44CB6LWw5aSn6ZmG5YWN57+75aKZ5Z+f5ZCN77yM5L6d54S25pGG6ISx5LiN5LqG4oCc5Zu95YaF54mI5Y+35aSH5qGI57y65aSxICsg5pSv5LuY6YCa6YGT6Leo5aKD6aOO5o6nICsg6KeC5LyX5Lmw5a6M5Y+R546w4oCY5rKh5pyJ55yf6IKJ4oCZ5oCS5Yi3IDEuOCDmmJ/lt67or4TigJ3nmoTlhoXogJfms6Xmva3igJTigJQqKuWPr+S7peeQhuinoyBSZWVsRm9yayDkuLrku4DkuYjpnaDlroPotZrliLDkuobnrKzkuIDmobblv6vpkrHvvIzkvYbnu53kuI3lgLzlvpfku4rlpKnlho3mqKHku7/lroPljrvlu7rkuIDkuKrpkojlr7nlpKfpmYbnlKjmiLfnmoTigJznlarlpJbnq5nigJ0qKuOAggogICAtICoq55yf5q2j5Y+v5aSN55So55qE5Lqn5ZOB6LWE5LqnKirvvJpSZWVsRm9yayDpqozor4Hlh7rnmoQqKuKAnOi/nue7reWJp+mAiembhua1geWqkuS9kyArIDEwIOenkuivleeci+mSqeWtkCArIOagh+WHhuWMheS4jumrmOiDveWQjeWcuumdoiBETEMg5ouG5Y2W4oCdKirotKfmnrbmqKHlnovvvIzlrozog5wgUGF0cmVvbu+8iGBEcmVhbV9CTGAgMjkg5Lq65LuY6LS555qE5YyF5pyI5Yqo5oCB5rWB77yJ55m+5YCN77yB5aaC5p6c5oKo5oqK6L+Z5aWXKirnn63liafnuqcgRExDIOamqOaxgei0p+aetioq5pCs5Yiw55yf5q2j55qE5rW35aSW5aSa6K+t56eN5biC5Zy677yI5Y675pu/5Luj6ICB5aSW5ZKM5Lic5Y2X5Lqa6IWQ5aWzL+iogOaDheeyieato+WcqOeUqOeahOmavueUqOW+l+imgeWRveeahCBQYXRyZW9uIOWKqOaAgea1ge+8geaDs+S4gOaDs++8mmBEcmVhbV9CTGAg5ZyoIFlvdVR1YmUg5pyJIDE1MCDkuIfmkq3mlL7vvIzlj6rlm6AgUGF0cmVvbiDlj6rmnIkgXCQ3LjUwIOWMheaciOWItuS4lOaXoOmAiembhuWZqO+8jOi9rOWMlueOh+aJjeS9juWIsCAyOSDkurrvvIHvvInvvIzpgqPmiY3mmK/pmY3nu7TmiZPlh7vnmoTmraPpgZPjgIIK" download="fanwai_channel_teardown.md" title="下载原始 Markdown"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>下载原文</a>
+<button id="print"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印</button></div></aside>
+<main><article class="heti" id="article"><h1 class="cover" id="intro" tabindex="-1"><span class="single-title">大陆影视与 AI 漫剧“卖番外”渠道全景拆解及 ReelFork 破局复盘</span><svg class="plate" viewBox="0 0 320 200" aria-hidden="true" focusable="false" fill="none">
+<defs>
+<pattern id="etch" patternUnits="userSpaceOnUse" width="2.65" height="5"><path d="M0 0V5" stroke="var(--wash)" stroke-width=".94"></path></pattern>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="7" height="7"><circle r=".65" cx="1" cy="1" fill="currentColor" opacity=".38"></circle></pattern>
+<pattern id="hatch" width="7" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-18.43)"><path d="M0 0H7" stroke="currentColor" stroke-width=".9"></path></pattern>
+<linearGradient id="shadow"><stop stop-color="currentColor" stop-opacity=".75"></stop><stop offset="1" stop-color="currentColor" stop-opacity="0"></stop></linearGradient>
+<clipPath id="sky"><path d="M103 36L181 10V99L103 125Z"></path></clipPath>
+</defs>
+<path d="M33 45h68v72H33zM199 46h70v70h-70z" fill="url(#dots)" opacity=".65"></path>
+<g stroke="currentColor" stroke-width=".65" opacity=".38">
+<path d="M13 155L284 64.66M53 166L301 83.3M88 181L310 107M133 191L304 134M4 89L272 186.45M33 73L312 174.45M7 111L231 192.45M78 57L291 134.45"></path>
+<path d="M32 50L169 4M38 146.7L235 81M98 21V164M185 3V188M224 15V158M265 86V153" stroke-dasharray="2 3"></path>
+<path d="M63 98V53L90 44M77 134v8m-4-4h8M262 125h8m-4-4v8M32 90h8m-4-4v8"></path>
+</g>
+<path d="M104 125L184 98 308 143 247 155 152 139Z" fill="url(#shadow)" opacity=".25"></path>
+<g stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+<path d="M104 126L95 123V33L174 6 182 9 182 99Z" fill="var(--paper)"></path>
+<path d="M103 36L95 33V123L103 126Z" fill="currentColor"></path>
+<path d="M103 36L95 33V123L103 126Z" fill="url(#etch)"></path>
+<path d="M103 36L182 9V99L103 126Z" fill="var(--wash)"></path>
+</g>
+<g clip-path="url(#sky)">
+<circle cx="152" cy="51" r="10" fill="currentColor" opacity=".82"></circle>
+<path d="M98 93 Q117 68 133 75 T185 54" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 95.1 Q117 70.1 133 76.8 T185 56.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 97.2 Q117 72.2 133 78.6 T185 58.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 99.3 Q117 74.3 133 80.4 T185 61.2" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 101.4 Q117 76.4 133 82.2 T185 63.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 103.5 Q117 78.5 133 84 T185 66" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 105.6 Q117 80.6 133 85.8 T185 68.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 107.7 Q117 82.7 133 87.6 T185 70.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 109.8 Q117 84.8 133 89.4 T185 73.2" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 111.9 Q117 86.9 133 91.2 T185 75.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 114 Q117 89 133 93 T185 78" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 116.1 Q117 91.1 133 94.8 T185 80.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 118.2 Q117 93.2 133 96.6 T185 82.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 120.3 Q117 95.3 133 98.4 T185 85.2" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 122.4 Q117 97.4 133 100.2 T185 87.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 124.5 Q117 99.5 133 102 T185 90" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 126.6 Q117 101.6 133 103.8 T185 92.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 128.7 Q117 103.7 133 105.6 T185 94.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 130.8 Q117 105.80000000000001 133 107.4 T185 97.19999999999999" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 132.9 Q117 107.9 133 109.2 T185 99.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 135 Q117 110 133 111 T185 102" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 137.1 Q117 112.1 133 112.80000000000001 T185 104.4" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 139.2 Q117 114.2 133 114.6 T185 106.8" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 141.3 Q117 116.30000000000001 133 116.4 T185 109.19999999999999" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 143.4 Q117 118.4 133 118.2 T185 111.6" stroke="currentColor" opacity=".65" stroke-width=".64"></path><path d="M98 145.5 Q117 120.5 133 120 T185 114" stroke="currentColor" opacity=".65" stroke-width=".64"></path>
+<path d="M98 121 Q135 119 182 77" stroke="currentColor" stroke-width=".82"></path><path d="M98 120.2 Q135 117 182 77.8" stroke="currentColor" stroke-width=".82"></path><path d="M98 119.4 Q135 115 182 78.6" stroke="currentColor" stroke-width=".82"></path><path d="M98 118.6 Q135 113 182 79.4" stroke="currentColor" stroke-width=".82"></path><path d="M98 117.8 Q135 111 182 80.2" stroke="currentColor" stroke-width=".82"></path><path d="M98 117 Q135 109 182 81" stroke="currentColor" stroke-width=".82"></path><path d="M98 116.2 Q135 107 182 81.8" stroke="currentColor" stroke-width=".82"></path><path d="M98 115.4 Q135 105 182 82.6" stroke="currentColor" stroke-width=".82"></path><path d="M98 114.6 Q135 103 182 83.4" stroke="currentColor" stroke-width=".82"></path><path d="M98 113.8 Q135 101 182 84.2" stroke="currentColor" stroke-width=".82"></path><path d="M98 113 Q135 99 182 85" stroke="currentColor" stroke-width=".82"></path><path d="M98 112.2 Q135 97 182 85.8" stroke="currentColor" stroke-width=".82"></path><path d="M98 111.4 Q135 95 182 86.6" stroke="currentColor" stroke-width=".82"></path><path d="M98 110.6 Q135 93 182 87.4" stroke="currentColor" stroke-width=".82"></path><path d="M98 109.8 Q135 91 182 88.2" stroke="currentColor" stroke-width=".82"></path><path d="M98 109 Q135 89 182 89" stroke="currentColor" stroke-width=".82"></path>
+</g>
+<g stroke="currentColor" stroke-width="1.05" stroke-linejoin="round">
+<path d="M103 36L182 9V99L103 126Z" stroke-width="2.3"></path>
+<path d="M182 9L188 7 231 29V119L225 121 182 99Z" fill="var(--paper)"></path>
+<path d="M182 9L225 31V121L182 99Z" fill="currentColor"></path>
+<path d="M184 11L223 31V119L184 99Z" fill="url(#etch)" opacity=".48"></path>
+<path d="M225 121V31L231 29"></path>
+<path d="M210 70L218 74V78L210 74Z" fill="var(--wash)"></path>
+<path d="M103 126L169 150V180L103 156Z" fill="var(--paper)"></path>
+<path d="M103 126L169 150V180L103 156Z" fill="url(#hatch)"></path>
+<g transform="translate(0 0)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(11 9)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(22 18)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(33 27)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(44 36)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g><g transform="translate(55 45)"><path d="M103 126L182 99 193 103 114 130Z" fill="var(--paper)"></path><path d="M114 130L193 103V108L114 135Z" fill="var(--step)"></path></g>
+</g>
+</svg></h1>
+<blockquote class="notice IMPORTANT">
+<p><span class="noticehead"><span class="sig" title="[!IMPORTANT]" role="img" aria-label="IMPORTANT"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></svg><span class="sr">[!IMPORTANT]</span></span><strong>颠覆直觉的核心尽调发现</strong>：</span>实测数据彻底推翻了“Patreon / 爱发电 / 引力圈早已完美解决大陆番外变现”的行业错觉——</p>
+<ol>
+<li>您举例的 Patreon 标杆 <strong><code>Dream_BL</code></strong>（YouTube 2.52 万粉、150.7 万播放，Patreon 显示 695 会员），经第三方追踪库核查<strong>真实付费会员仅 <code class="value">29 人</code>，月总流水仅 <code class="value">\$54–\$247 美金</code></strong>，且大陆 27 个测速节点直连成功率为 <strong><code class="value">0/27</code></strong>、无微信/支付宝，对大陆大众受众几乎 100% 断路。</li>
+<li>PlotDoor（原 ReelFork）的 <strong>7 大头部作者在爱发电、引力圈、Patreon 的历史足迹全部为 <code class="value">0</code></strong>！她们真正的原生老家是<strong>抖音超点 + B站包月充电（18–30 元/月，如小婉漫 1,204 人充电、火锅同名号 830 人充电）+ 红果/来点 App</strong>。</li>
+<li>ReelFork 之所以能在 2026 年 10–11 月虎口夺食、单剧撬动比 <code>Dream_BL</code> 高上千倍的流水，是因为它在五条渠道中<strong>唯一打通了“大陆免翻墙直连（19/27 节点 + 国区 iOS 在架）+ 微信/支付宝付人民币 + 连续剧流媒体自动选集（不用去网盘解压）+ 抽屉式高溢价单集 DLC”的四合一闭环</strong>。</li>
+</ol>
+</blockquote>
+<p class="sources"><em>本报告一手取证数据源</em>：<a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E4%BA%94%E6%96%B9%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83.html" target="_blank" rel="noopener noreferrer">五方渠道尽调.html</a> · <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E4%BA%94%E6%96%B9%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83.md" target="_blank" rel="noopener noreferrer">五方渠道尽调.md</a> · <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/Dream_BL/%E7%BB%9F%E8%AE%A1.txt" target="_blank" rel="noopener noreferrer">统计.txt</a> · <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E7%BD%91%E7%BB%9C/%E5%A4%A7%E9%99%86%E8%8A%82%E7%82%B9.csv" target="_blank" rel="noopener noreferrer">大陆节点.csv</a> · <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E4%B8%83%E4%BA%BA%E6%97%B6%E9%97%B4%E7%BA%BF.csv" target="_blank" rel="noopener noreferrer">七人时间线.csv</a></p>
+<hr>
+<h2 id="part-1" tabindex="-1"><span class="ordinal">一、 </span>问题一：之前大陆影视/动漫/短剧的“番外需求”是怎么解决的？（五大既有方案及致命断层）</h2>
+<p>向大陆用户售卖“未删减/无雾番外”，本质上受制于一个<strong>“不可能三角”</strong>：<strong>① 大陆小白网络与人民币支付零门槛</strong>、<strong>② 亲密/擦边尺度不被秒封</strong>、<strong>③ 连续剧追更体验与防网盘盗版</strong>。在 ReelFork 出现前，市面上的五种主流解法全都至少瘸了一条腿：</p>
+<pre><code class="language-mermaid">flowchart TD
+    Demand["大陆观众买“未删减 / 无雾番外”历史需求"] --&gt; C1["方案1: 国内公域付费专区 · B站包月充电 / 抖音小程序 / 来点App"]
+    Demand --&gt; C2["方案2: 本土赞助站 · 爱发电 Afdian"]
+    Demand --&gt; C3["方案3: 半出海二次元站 · 引力圈 UniFans"]
+    Demand --&gt; C4["方案4: 欧美订阅站 · Patreon 如 Dream_BL / GagaOOLala"]
+    Demand --&gt; C5["方案5: 地下私域零售 · 微店/发卡网 + 百度/夸克加密网盘"]
+
+    C1 --&gt; F1["死穴: 公域与付费同标人审 · 亲嘴都打雾/剪掉, 121集破站不过审"]
+    C2 --&gt; F2["死穴: 严禁性暗示 · 不敢托管擦边视频, 沦为百度网盘发卡入口"]
+    C3 --&gt; F3["死穴: 主域 0/27 被墙 + 未登录全锁搜索 + 微信支付宝需绕道买卡券"]
+    C4 --&gt; F4["死穴: 大陆 0/27 被墙 + 无支付宝微信 · Dream_BL 仅 29 付费会员"]
+    C5 --&gt; F5["死穴: 多重解压劝退 iOS 小白 + 容易和谐 + 源文件 24h 沦为全网盗版"]
+</code></pre>
+<h3 id="part-2" tabindex="-1">1. 国内公域付费专区（抖音小程序 / B站包月充电 / 持牌漫剧 App）：头部作者真正的原生老家，但被审核卡死脖子</h3>
+<p>通过逐一排查 PlotDoor 七大头部作者的站外矩阵（见站外取证 <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E7%AB%99%E5%A4%96/%E8%AE%B0%E5%BD%95.md" target="_blank" rel="noopener noreferrer">记录.md</a> 与 <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E4%B8%83%E4%BA%BA%E6%97%B6%E9%97%B4%E7%BA%BF.csv" target="_blank" rel="noopener noreferrer">七人时间线.csv</a>），我们抓到了最关键的供给侧真相——<strong>这批 AI 漫剧作者原本就不是混同人赞助圈的，而是靠国内公域付费起家的</strong>：</p>
+<ul>
+<li><strong>B站包月充电专属已成正片主流收款台</strong>：<code>小婉漫</code>（《朝朝入梦》）在 B站拥有 <strong>1,204 人充电</strong>（设 18 元/月与 30 元/月档，早在 2026 年 9 月初就已开启分档收费）；<code>小桃漫漫</code>（《拿捏疯太子》）在 B站设 <strong>30 元/月包月充电</strong>；<code>火锅3d剧场</code> B站同名页亦留有 <strong>830 人充电</strong>记录。</li>
+<li><strong>公域审核逼出“番外外溢”</strong>：2025–2026 年国内付费专区执行与公域同标的全量人审。<code>小桃漫漫</code> 在 12 月 14–15 日 B站第 122 集评论区亲口向粉丝解释：<strong>“121在破站（B站）不过审，其他都一样”</strong>（被迫把观众往广电系持牌应用 <code>来点</code> 指路）；红果与抖音更甚，粉丝直言<strong>“红果连个亲个嘴都剪没了”</strong>。哪怕不是真色情，只要是高张力吻戏、浴池、洞房拉扯，在国内公域付费区要么被强制加模糊雾气（“有雾”），要么整集卡审断更。</li>
+</ul>
+<h3 id="part-3" tabindex="-1">2. Patreon 模式（解剖标杆 <code>Dream_BL</code>）：只能赚海外英语散客的钱，大陆漏斗几乎归零</h3>
+<p>对 <code>patreon.com/cw/Dream_BL</code> 及其关联矩阵的实测（见 <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/Dream_BL/24%E5%B8%96%E5%85%A8%E8%A1%A8.csv" target="_blank" rel="noopener noreferrer">24帖全表.csv</a>、<a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/Dream_BL/%E8%AF%84%E8%AE%BA%E9%80%90%E6%9D%A1%E5%88%A4%E8%AF%BB.csv" target="_blank" rel="noopener noreferrer">评论逐条判读.csv</a>、<a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/Dream_BL/%E7%BB%9F%E8%AE%A1.txt" target="_blank" rel="noopener noreferrer">统计.txt</a>）彻底刺破了“Patreon 很好卖大陆番外”的幻觉：</p>
+<ul>
+<li><strong>流量不小，但付费转化惨淡</strong>：<code>Dream_BL</code> 在 YouTube 频道（注册地英国）有 <strong>2.52 万订阅、38 个视频共 150.7 万次播放</strong>（热门首集 15.3 万播放）。Patreon 主页展示的“695 名会员”中绝大多数是免费关注者（Free Tier）——Graphtreon 同日追踪数据显示其 <strong>真实付费会员（Paid Members）仅 <code class="value">29 人</code>（峰值仅 36 人），月均总收入预估仅 <code class="value">\$54–\$247 美金</code></strong>（按 Dreamers 档 £5 / $7.50 月费计，毛流水仅约 $217.50/月，还要扣 10% 平台费及支付通道费）。</li>
+<li><strong>受众本身就是海外英语盘，而非大陆盘</strong>：其 YouTube 热门首集剔除作者后的 29 条顶层评论中，<strong>英语占 <code class="value">79.31%</code>（23/29），中文为 <code class="value">0 条</code></strong>（辅以西语、泰语、法语、葡语等）；最新第 12 集中文评论也仅占 20%（4/20），且 B站无官方运营号、全网无任何“淘宝代订指引”。</li>
+<li><strong>对大陆大众女频观众的三道铁门</strong>：① 全国 27 个大陆测速节点访问 <code>www.patreon.com</code> <strong>成功率为 <code class="value">0/27</code></strong>；② 仅支持外币卡/PayPal/美区钱包，<strong>无支付宝与微信</strong>；③ 24 篇帖子（12 条嵌 YouTube 正片 + 11 条付费锁帖）仍是<strong>动态流/合集包月形态</strong>，未启用单集货架，且 Patreon 原生视频同样明令禁止裸露画面。</li>
+</ul>
+<h3 id="part-4" tabindex="-1">3. 爱发电（<code>afdian.com</code>）：支付和网络最顺，但成了“百度网盘售票处”</h3>
+<p>实测爱发电（见爱发电专章 <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E7%88%B1%E5%8F%91%E7%94%B5/%E8%AE%B0%E5%BD%95.md" target="_blank" rel="noopener noreferrer">记录.md</a>）证明，它的基础设施其实很扎实，但被境内合规绑死了手脚：</p>
+<ul>
+<li><strong>优势</strong>：大陆节点 <strong><code class="value">26/27</code> 直连成功</strong>；未登录点“发电”就能直接看到 <strong>支付宝（推荐）与微信支付</strong>（无自动续费，支持按 1/3/6/12 个月手动预付）；抽佣极低（<strong>5% 平台费 + 1% 支付费，作者实拿 94%</strong>）。</li>
+<li><strong>死穴</strong>：使用协议 <code>§1.4.6</code> <strong>连“性暗示、性挑逗”都严格限制</strong>（站内搜“无雾”直接无结果）。导致实测的 5 个漫剧/动画主页出现了极其割裂的一幕——正经全年龄国漫（如 <code>玄蚂动画</code>，月发电 125 人次，￥66/月）可以用站内 <code>xgplayer</code> 专辑目录播视频；而<strong>凡是卖“未删减漫剧/短剧”的作者，全都不敢把视频放站内</strong>：
+<ul>
+<li><code>伊伊a</code>（￥18/月，含下架 54 集与 69 集未删减版）直接在简介写明：<strong>“本专栏全为百度网盘链接，用不了网盘的宝子慎充”</strong>；</li>
+<li><code>画不投机果粒多多</code>（新剧单品 ¥38.00，45 集日更）写明：<strong>“拍下后自动发送百度与夸克网盘资源”</strong>；</li>
+<li><code>两位显眼包的日常</code>（¥25/月放映室月卡）则要求观众在爱发电付完钱后，<strong>手动跳回作者自建的站外放映室刷新或凭订单号人工补领</strong>！</li>
+</ul>
+</li>
+</ul>
+<h3 id="part-5" tabindex="-1">4. 引力圈 UniFans（<code>unifans.io</code> / <code>yinliquan.app</code>）：被墙 + 登录墙 + 买卡兑换三重劝退</h3>
+<p>实测引力圈（见引力圈专章 <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E5%BC%95%E5%8A%9B%E5%9C%88/%E8%AE%B0%E5%BD%95.md" target="_blank" rel="noopener noreferrer">记录.md</a>）解释了为什么它只能留住核心二次元/同人文老粉，吃不下抖音泛女频流量：</p>
+<ul>
+<li><strong>网络与 App 门槛</strong>：四个主域名/营销域在大陆 27 节点测速中均为 <strong><code class="value">0/27</code></strong>（仅备用应用域 <code>app.yinliquan.app</code> 达 <code class="value">20/27</code>；官方 12 月 18 日刚更新 6 个防失联备用域名，且明确告知 <strong>App Store 不支持国区下载</strong>）。</li>
+<li><strong>反增长的强制登录墙</strong>：访客在发现页搜索任何关键词（<code>漫剧</code>、<code>番外</code>、<code>无雾</code>）或点击人气榜上的漫剧作者主页（如 <code>南枝以南_病弱男主漫剧</code>），<strong>未看一眼价格和目录就全部被强制踢到注册登录页</strong>。</li>
+<li><strong>跨店买卡支付摩擦</strong>：官方中文购币指南明确指引微信/支付宝用户在卡券中心选“其他店铺”，<strong>先去第三方店铺/充值员（如闲鱼）购买卡号，再回站兑换成引力币订阅</strong>。每多一次跨平台折腾，抖音冲动型女观众就流失一大半。</li>
+</ul>
+<h3 id="part-6" tabindex="-1">5. 微店收款 + 网盘打包：1% 费率虽低，但陷入“多次解压 + 秒和谐 + 盗版公海”</h3>
+<p>微店自 2025 年 12 月 1 日起对主营在线音视频等虚拟店铺收 <strong>1% 手续费</strong>（常规 0.6%），并明文禁售色情视频及违规网盘资源。而在站外公开流通样本（<a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/%E4%B8%89%E5%89%A7%E4%BC%A0%E6%92%AD%E6%A0%B7%E6%9C%AC.csv" target="_blank" rel="noopener noreferrer">三剧传播样本.csv</a>）中，打包《妄惹春深》《朝朝入梦》《夫君求你别演了》百度网盘合集的发布者自己都标注<strong>“需多次解压、容易和谐”</strong>——既劝退不会在 iPhone 上改后缀解压的小白观众，又让原作者一发出源文件就彻底失去版权控制。</p>
+<hr>
+<h2 id="part-7" tabindex="-1"><span class="ordinal">二、 </span>五大渠道实测硬指标全景横向对比表</h2>
+<div role="region" aria-label="核心维度 · Patreon (Dream_BL) · 爱发电 (afdian.com) · 引力圈 (UniFans) · 微店 / 私域 + 网盘 · PlotDoor (原 ReelFork)" tabindex="0" class="tablewrap simple"><table style="--columns: 6;">
+<thead>
+<tr>
+<th style="text-align:left">核心维度</th>
+<th style="text-align:left">Patreon (<code>Dream_BL</code>)</th>
+<th style="text-align:left">爱发电 (<code>afdian.com</code>)</th>
+<th style="text-align:left">引力圈 (<code>UniFans</code>)</th>
+<th style="text-align:left">微店 / 私域 + 网盘</th>
+<th style="text-align:left"><strong>PlotDoor (原 ReelFork)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>大陆 27 节点直连 (<code>HTTP 200</code>)</strong></td>
+<td style="text-align:left"><strong><code class="value">0 / 27</code></strong>（全超时/异常）</td>
+<td style="text-align:left"><strong><code class="value">26 / 27</code></strong>（极稳）</td>
+<td style="text-align:left">根域 <strong><code class="value">0 / 27</code></strong>，备用域 <strong><code class="value">20 / 27</code></strong></td>
+<td style="text-align:left">微店 <strong><code class="value">26 / 27</code></strong></td>
+<td style="text-align:left"><strong><code class="value">19 / 27</code></strong>（直连可用）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>国区 iOS App 在架</strong></td>
+<td style="text-align:left">无国区本土化支持</td>
+<td style="text-align:left">有</td>
+<td style="text-align:left"><strong>官方明示不支持国区下载</strong></td>
+<td style="text-align:left">微店/网盘有</td>
+<td style="text-align:left"><strong>国区在架（曾冲娱乐畅销 #11）</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>微信 / 支付宝摩擦</strong></td>
+<td style="text-align:left"><strong>不支持</strong>（仅外币卡/PayPal）</td>
+<td style="text-align:left"><strong>原生直付</strong>（手动预付多月）</td>
+<td style="text-align:left"><strong>需去第三方店/闲鱼买卡兑换</strong>（英文条款列 Alipay）</td>
+<td style="text-align:left">原生支持（按打开环境分流）</td>
+<td style="text-align:left"><strong>国区 IAP 人民币直付 + 网页伪装算力包拉起微信/支付宝</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>产品观看与追剧体验</strong></td>
+<td style="text-align:left">博客帖子流 / 合集（正片嵌 YouTube）</td>
+<td style="text-align:left">擦边剧普遍<strong>甩百度/夸克网盘</strong>或跳自建放映室</td>
+<td style="text-align:left">单帖动态流（每帖限 1 视频或 MEGA 外链），无选集树</td>
+<td style="text-align:left"><strong>下载网盘包 + 多次改后缀解压</strong></td>
+<td style="text-align:left"><strong>原生选集网格 + 自动连播 + 10 秒试看弹窗即刻解锁</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>计费与榨汁灵活性</strong></td>
+<td style="text-align:left">$7.50/月包月为主（未开 Shop 单品）</td>
+<td style="text-align:left">月卡（￥18–66）或整剧单品（￥16–38）</td>
+<td style="text-align:left">月卡 + 永久包 + 单帖解锁（25–30 币）</td>
+<td style="text-align:left">单部或全网多剧打包一口价</td>
+<td style="text-align:left"><strong>整剧标准包（80–400 R）+ 穿插 15–53 个独立高价 DLC（10–40 R）+ 错位充值锁余额</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>平台与支付总抽佣</strong></td>
+<td style="text-align:left">10% + 支付通道费</td>
+<td style="text-align:left"><strong>6%</strong>（5% 平台 + 1% 支付）</td>
+<td style="text-align:left">视频 <strong>10%</strong>（早期老号 5%）+ 提现通道费</td>
+<td style="text-align:left">微店虚拟店 <strong>1%</strong>（常规 0.6%）</td>
+<td style="text-align:left">公开规则 <strong>30%</strong>（头部两剧接口实收 <strong>20%</strong>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>防盗版机制</strong></td>
+<td style="text-align:left">权限锁 + 事后 DMCA 投诉</td>
+<td style="text-align:left">站内播放器禁右键（发网盘则<strong>零防盗</strong>）</td>
+<td style="text-align:left">图文防爬 + 限 5 台设备</td>
+<td style="text-align:left"><strong>零防盗</strong>（发出原文件即全网扩散）</td>
+<td style="text-align:left"><strong>纯在线流媒体不给源文件 + 画面水印</strong>（保住首周黄金变现期）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>18+ 尺度合规边界</strong></td>
+<td style="text-align:left">成人分级允许 AI 动画，<strong>原生视频禁裸露</strong></td>
+<td style="text-align:left"><strong>极严（连性暗示、性挑逗均受限）</strong></td>
+<td style="text-align:left">允许 R18（需标分级核龄，公开预览禁打码性画面）</td>
+<td style="text-align:left">严禁色情视频及网盘资源</td>
+<td style="text-align:left"><strong>二级设置隐藏 18+ 开关；允许性主题与性暗示，禁露骨色情</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>单账号实测变现标杆</strong></td>
+<td style="text-align:left"><code>Dream_BL</code>：<strong>29 付费会员，月入 $54–$247</strong></td>
+<td style="text-align:left"><code>玄蚂动画</code> 125 人次/月；<code>黑猫</code> 155 人次/月</td>
+<td style="text-align:left">访客锁登录未展示订阅数</td>
+<td style="text-align:left">盗版合集泛滥，正版单价难维持</td>
+<td style="text-align:left"><code>火锅《贴贴》</code>：<strong>361 万有效播放，打赏即超 $3,082，单剧总充值估算 $45 万–$85 万</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="part-8" tabindex="-1"><span class="ordinal">三、 </span>问题二：在巨头与老牌工具夹击下，刚上线的 ReelFork 凭什么能抓到这波机会？</h2>
+<p>把上面五列放在一起看，ReelFork 能在 2026 年 10–11 月突然爆发（抽佣高达 20%–30%，是爱发电 6% 的 3–5 倍，作者却依然蜂拥而至），靠的绝不是运气，而是<strong>精准卡中了四个“代际错位与套利裂缝”</strong>：</p>
+<h3 id="part-9" tabindex="-1">1. 供给侧错位：抓住了 2026 下半年“AI 漫剧百集连载化”的新物种，老平台全是“图文/单帖思维”</h3>
+<p>传统番外平台（爱发电、引力圈、Patreon）是为<strong>月更几篇的画师、同人文写手、独立短片作者</strong>设计的（包月看动态流）。但 2026 下半年爆发的抖音/B站女频 AI 漫剧是 <strong>70–160 集的强连载工业品</strong>——观众不是为了“赞助某个作者一个月”，而是<strong>在抖音看到第 42 集卡住了、急着看第 43 集“浴池无雾版”或后面 5 集超点</strong>！
+ReelFork 把<strong>“前 3 集免费连播 → 锁定集免费试看前 10 秒 → 原地弹窗单集/DLC 解锁 → 自动播下一集”</strong>做在同一张剧集页上，彻底消灭了“付完钱还要复制网盘提取码、去百度网盘买会员解压”的断层。对冲动消费的抖音女观众而言，<strong>少三步跳转 = 付费转化率翻 5–10 倍</strong>，足以让作者心甘情愿多交 20% 平台税。</p>
+<h3 id="part-10" tabindex="-1">2. 渠道侧套利：卡住了“大陆免翻墙 + 国区 iOS 人民币内购 + 网页伪装算力包收微信支付宝”的唯一交集</h3>
+<p>这是 ReelFork 对比 Patreon 和引力圈最致命的杀手锏：</p>
+<ul>
+<li><code>Dream_BL</code> 在 Patreon 空有 150 万 YouTube 播放却只有 29 个付费会员，证明海外订阅墙 + 外币信用卡门槛直接筛掉了 99% 的华语泛娱乐受众；引力圈主域被墙 + 未登录锁搜索 + 闲鱼买卡兑换同样把路走窄了。</li>
+<li>ReelFork 在 10–11 月同时拥有 <strong>大陆节点直连（19/27）</strong>、<strong>苹果中国大陆区 App Store 正规上架（曾冲上国区娱乐免费榜第 9、畅销榜第 11！）</strong>、以及<strong>网页端借 AI Studio 算力包名义打通的微信/支付宝入口</strong>，甚至通过境内小微主体（北京汇多星）帮国内个人作者直结人民币。它把“跨境 18+ 站点”做成了“跟国内小程序一样顺滑的支付体验”。</li>
+</ul>
+<h3 id="part-11" tabindex="-1">3. 定价与货架武器化：“二级隐藏 18+ 抽屉” + “主线故意缺号逼买高价 DLC”</h3>
+<p>对比 B站包月充电（30 元/月看全集）或爱发电（¥18–¥38 买全套网盘），ReelFork 给作者提供了一套<strong>客单价放大 3 倍的精细化榨汁工具</strong>：</p>
+<ul>
+<li>先用 13+ 合规外壳在首页展示，规避女频用户的羞耻感与平台巡查；</li>
+<li>用户花 400 R（$4）买完标准包，发现主线关键集号（如第 13、22、29、43、55 集）空缺，按老粉指路打开二级设置里的 <code class="value">18+ 内容</code> 后，15 个单价高达 20–40 R 的“海外版/初夜/硬盘落灰版”DLC 才浮现出来，再叠加 $5 / $18 错位充值包锁住沉没余额，把单用户 ARPU 硬生生从十几元人民币拉升到 $10–$18 美金（¥72–¥128）。</li>
+</ul>
+<h3 id="part-12" tabindex="-1">4. 运营侧催化：在国内小程序下架潮中，官方亲自下场当“小红书导购客服”</h3>
+<p>不同于爱发电和引力圈“坐等作者自己带私域”的纯工具姿态，ReelFork 在 9 月底–10 月初（恰逢国内微短剧小程序强监管与B站严审卡集）主动招募手握存量热剧的作者非独家平移，并动用官方小红书矩阵（<code>PlotDoor</code> / <code>PlotDoor戏里见</code>）高频发剧集切片、置顶“如何设置 18+ 找剧、如何单集解锁”教程（见 <a href="ReelFork%E7%A0%94%E7%A9%B6/%E4%B8%89%E4%BD%8D%E4%BD%9C%E8%80%85%E8%B5%B7%E7%9B%98/%E4%B8%89%E4%BD%8D%E4%BD%9C%E8%80%85%E8%B5%B7%E7%9B%98%E5%A4%8D%E7%9B%98.md" target="_blank" rel="noopener noreferrer">三位作者起盘复盘.md</a>），替个人作者补齐了跨平台引流最容易断掉的“最后一公里客服”。</p>
+<hr>
+<h2 id="part-13" tabindex="-1"><span class="ordinal">四、 </span>12 月 25 日最新异动揭示的终局启示：从“高危真擦边”退守“合规去雾张力戏”</h2>
+<blockquote class="notice TIP">
+<p><span class="noticehead"><span class="sig" title="[!TIP]" role="img" aria-label="TIP"><svg width="20" height="20" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg><span class="sr">[!TIP]</span></span><strong>今日（12 月 25 日）抓到的一个极具商业启发的新信号</strong>：</span>对比 12 月 23 日与 12 月 25 日两次取证（见 <a href="%E6%B8%A0%E9%81%93%E5%B0%BD%E8%B0%83/PlotDoor/%E4%BA%91%E5%80%A6%E8%A1%8C_c32a57f6.txt" target="_blank" rel="noopener noreferrer">云倦行_c32a57f6.txt</a>），《妄惹春深》在短短 48 小时内发生了一次耐人寻味的货架重构——</p>
+<ul>
+<li><strong>12 月 23 日</strong>：刚经历删番外风波，剧名改为《妄惹春深（不是番外）》，仅 <strong>24 集</strong>（19 个 DLC）；</li>
+<li><strong>12 月 25 日</strong>：作者将剧名重新改为极具诱惑力的 <strong>《妄惹春深未删减版（购买前，先看简介）》</strong>，一口气补齐前序正片扩充至 <strong>61 集（其中 53 集全设为独立 DLC！包含 <code>第38集·妄惹春深13无雾</code>、<code>第43集·妄惹春深18无雾</code>）</strong>，同时在简介置顶免责：<strong>“注意：80rb只包括剧集中的五集……这是剧情，不是肉，不是番外。最大尺度就是亲嘴。”</strong></li>
+</ul>
+</blockquote>
+<p>这一最新动作把整个赛道的<strong>终局演化规律</strong>彻底摊开了：</p>
+<ol>
+<li><strong>为什么 ReelFork 最初的“重度 18+ 真肉番外”套利只能爽 80 天？</strong>
+因为“大陆免翻墙 + 国区 App Store + 微信支付宝直收 + 境内结汇”一旦叠加<strong>露骨色情擦边</strong>，必然触发支付通道（Airwallex/Apple）与境内监管反噬。老牌平台（爱发电禁性暗示、引力圈退守境外购卡）不是不想赚这笔钱，而是早就被教训过了。</li>
+<li><strong>现在正在浮现的“次级合规尺度差”是什么？</strong>
+由于国内红果、抖音、B站当前对微短剧/漫剧的审核已经严苛到<strong>“连激烈吻戏、耳房强吻、浴池暧昧都要打雾或卡审不过（如小桃漫漫 B站 121 集不过审、妄惹 13/18 集加雾）”</strong>，而这类 <strong>PG-13 / R 级边缘的“无雾亲吻与强情感张力戏”在海外 Apple / Stripe / Airwallex / Patreon 规则下其实是 100% 合规的</strong>！</li>
+<li><strong>对您的商业判断收口</strong>：
+<ul>
+<li><strong>面对大陆市场（出口转内销）</strong>：哪怕退守到“最大尺度就是亲嘴的无雾版”，只要收大陆人民币、走大陆免翻墙域名，依然摆脱不了“国内版号备案缺失 + 支付通道跨境风控 + 观众买完发现‘没有真肉’怒刷 1.8 星差评”的内耗泥潭——<strong>可以理解 ReelFork 为什么靠它赚到了第一桶快钱，但绝不值得今天再模仿它去建一个针对大陆用户的“番外站”</strong>。</li>
+<li><strong>真正可复用的产品资产</strong>：ReelFork 验证出的<strong>“连续剧选集流媒体 + 10 秒试看钩子 + 标准包与高能名场面 DLC 拆卖”</strong>货架模型，完胜 Patreon（<code>Dream_BL</code> 29 人付费的包月动态流）百倍！如果您把这套<strong>短剧级 DLC 榨汁货架</strong>搬到真正的海外多语种市场（去替代老外和东南亚腐女/言情粉正在用的难用得要命的 Patreon 动态流！想一想：<code>Dream_BL</code> 在 YouTube 有 150 万播放，只因 Patreon 只有 $7.50 包月制且无选集器，转化率才低到 29 人！），那才是降维打击的正道。</li>
+</ul>
+</li>
+</ol>
+</article>
+<footer><a href="#intro"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>回到开头</a></footer></main>
+<button id="backTop" aria-label="回到开头" title="回到开头" hidden><svg width="19" height="19" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<script>(()=>{
+'use strict';
+const $=sel=>document.querySelector(sel), all=sel=>[...document.querySelectorAll(sel)], id=s=>document.getElementById(s);
+const narrow=matchMedia('(max-width:980px)'), motion=matchMedia('(prefers-reduced-motion:reduce)');
+const rail=id('rail'),nav=$('nav'),doc=$('article'),links=all('nav a'),heads=links.map(a=>id(a.hash.slice(1)));
+const anchors=all('article > *,article>ul>li,article>ol>li,article tr');
+if(!anchors.length)anchors.push(doc);
+const bar=()=>$('.top').offsetHeight,limit=()=>Math.max(root.scrollHeight-innerHeight,1);
+let active=null, pending=false,scrollTimer, ready=false;
+function lastBefore(nodes,bottom){
+ let lo=0,hi=nodes.length;
+ while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().top<=bottom)lo=mid+1;else hi=mid}
+ return Math.max(0,lo-1);
+}
+function mark(){
+ const pos=scrollY+bar()+45;
+ const i=lastBefore(anchors,pos-scrollY);
+ const offset=pos-scrollY-anchors[i].getBoundingClientRect().top;
+ return [i,offset/Math.max(1,anchors[i].offsetHeight),scrollY<3,scrollY>=limit()-2];
+}
+function resume(v){
+ if(!v)return;
+ const [i,f,start,end]=v;
+ if(!anchors[i]||!Number.isFinite(f))return;
+ const top=anchors[i].getBoundingClientRect().top+scrollY+anchors[i].offsetHeight*f-bar()-45;
+ scrollTo(0,start?0:end?limit():Math.max(0,top));
+}
+function persist(){if(ready)save('place',JSON.stringify(mark()))}
+function sync(){
+ pending=false;
+ const p=Math.max(0,Math.min(scrollY/limit(),1)),end=p>.9998;
+ const percent=end?100:Math.min(99,Math.round(p*100));
+ $('.progress div').style.transform='scaleX('+p+')';
+ $('.progress').setAttribute('aria-valuenow',percent);
+ id('percentage').textContent=percent+'%';
+ id('backTop').hidden=scrollY<innerHeight*.9||end||innerWidth<480;
+ const index=end?heads.length-1:lastBefore(heads,bar()+Math.min(72,innerHeight*.11));
+ if(active!==index){
+  active=index;
+  const dest=links[index];
+  for(const a of links)a.removeAttribute('aria-current');
+  const main=dest.closest('.sub[hidden]')?.parentElement.querySelector('a')||dest;
+  main.setAttribute('aria-current','location');
+  if(!rail.inert){
+   const rect=main.getBoundingClientRect(),list=nav.getBoundingClientRect();
+   if(rect.top<list.top+5||rect.bottom>list.bottom-5)nav.scrollTop+=rect.top-list.top-0.34*list.height;
+  }
+ }
+}
+function schedule(){
+ if(!pending){requestAnimationFrame(sync);pending=true}
+ clearTimeout(scrollTimer);scrollTimer=setTimeout(persist,230);
+}
+function jump(el){
+ if(narrow.matches)drawer(false);
+ el.focus({preventScroll:true});
+ scrollTo({top:el.id==='intro'?0:el.getBoundingClientRect().top+scrollY-bar()-30,behavior:motion.matches?'instant':'smooth'});
+}
+for(const a of all('a[href^="#"]')){
+ a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const target=id(a.hash.substring(1));if(!target)return;e.preventDefault();jump(target);
+ });
+}
+id('backTop').onclick=()=>jump(id('intro'));
+all('.expand').forEach(b=>b.onclick=()=>{
+ const sub=id(b.getAttribute('aria-controls'));
+ sub.hidden=!sub.hidden;b.setAttribute('aria-expanded',String(!sub.hidden));active=null;sync();
+});
+function layout(){
+ const show=narrow.matches?root.classList.contains('drawer'):!root.classList.contains('fold')&&!root.classList.contains('zen');
+ rail.inert=!show;id('scrim').hidden=!narrow.matches||!show;
+ $('main').inert=show&&narrow.matches;
+ id('toggle').setAttribute('aria-expanded',show);
+ id('focus').setAttribute('aria-pressed',root.classList.contains('zen'));
+ id('focus').title=root.classList.contains('zen')?'退出专注阅读':'专注阅读';
+ id('focus').setAttribute('aria-label',id('focus').title);
+ active=null;sync();
+}
+function drawer(show){
+ root.classList.toggle('drawer',show);
+ layout();
+ if(show)id('hide').focus({preventScroll:true});
+}
+function toggle(){
+ closePopup();
+ if(narrow.matches){drawer(!root.classList.contains('drawer'));return}
+ const at=mark();
+ if(root.classList.contains('zen')){root.classList.remove('zen','fold')}
+ else root.classList.toggle('fold');
+ layout();resume(at);
+}
+id('toggle').onclick=toggle;
+id('hide').onclick=()=>{toggle();id('toggle').focus({preventScroll:true})};
+id('scrim').onclick=()=>{drawer(false);id('toggle').focus({preventScroll:true})};
+narrow.addEventListener('change',()=>{root.classList.remove('drawer','zen');layout()});
+id('print').onclick=()=>{if(narrow.matches)drawer(false);if(hosted)notify('reveal');else window.print()};
+if(hosted){
+ document.querySelector('[download]').onclick=e=>{e.preventDefault();notify('original')};
+ doc.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||a.getAttribute('href').startsWith('#'))return;
+  e.preventDefault();if(e.isTrusted)notify('link',a.getAttribute('href'));
+ });
+ document.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text/plain');if(t)notify('paste',t)});
+}
+
+id('focus').onclick=()=>{
+ closePopup();
+ if(narrow.matches)drawer(false);
+ const at=mark();
+ root.classList.toggle('zen');layout();resume(at);
+};
+const size=()=>parseInt(root.style.getPropertyValue('--size'),10)||17;
+function highlight(){
+ const n=size();
+ id('px').textContent=getComputedStyle(doc).fontSize.replace('px',' px');id('smaller').disabled=n<=15;id('larger').disabled=n>=23;
+ for(const a of all('button[data-theme]'))a.setAttribute('aria-pressed',a.dataset.theme===root.dataset.theme);
+ for(const a of all('button[data-font]'))a.setAttribute('aria-pressed',a.dataset.font===root.dataset.font);
+}
+function setSize(delta){
+ const at=mark(),n=Math.min(23,Math.max(size()+delta,15));
+ root.style.setProperty('--size',n+'px');save('size',n);
+ highlight();resume(at);sync()
+}
+id('smaller').onclick=()=>setSize(-1);id('larger').onclick=()=>setSize(1);
+for(const a of all('button[data-font],button[data-theme]'))a.onclick=()=>{
+ const at=mark(),name=a.dataset.font?'font':'theme';
+ root.dataset[name]=a.dataset[name];save(name,a.dataset[name]);highlight();resume(at);sync();
+ if(name==='theme'){closePopup();id('theme').focus({preventScroll:true})}
+};
+let which=null;
+function closePopup(){
+ if(!which)return;
+ id(which.getAttribute('aria-controls')).hidden=true;which.setAttribute('aria-expanded','false');which=null;
+}
+for(const b of [id('type'),id('theme')]){
+ b.onclick=e=>{
+  const open=which!==b;closePopup();if(narrow.matches)drawer(false);
+  if(open){
+    which=b;const pop=id(b.getAttribute('aria-controls'));pop.hidden=false;b.setAttribute('aria-expanded','true');
+    if(e.detail===0)pop.querySelector('button:not(:disabled)').focus();
+  }
+ };
+}
+function outside(e){if(which&&!which.contains(e.target)&&!e.target.closest('.popup'))closePopup()}
+document.addEventListener('pointerdown',outside);document.addEventListener('focusin',outside);
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(which){const who=which;closePopup();who.focus();return}
+ if(root.classList.contains('drawer')){drawer(false);id('toggle').focus();return}
+ if(root.classList.contains('zen'))id('focus').click();
+});
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{schedule();highlight()},{passive:true});addEventListener('pagehide',persist);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+layout();highlight();
+const target=location.hash?id(location.hash.slice(1)):null;
+function init(){
+ if(target&&heads.includes(target))target.scrollIntoView();
+ else try{resume(JSON.parse(get('place','null')))}catch{}
+ ready=true;sync();
+}
+if(document.fonts.status==='loaded')init();else document.fonts.ready.then(init);
+})();
+</script></body></html>
